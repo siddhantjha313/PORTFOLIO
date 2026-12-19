@@ -1,0 +1,198 @@
+# CLAUDE.md — The Intelligence Lab
+
+## Project summary
+
+"The Intelligence Lab" is the 2027 AI/ML engineer portfolio of Siddhant Jha (B.Tech CSE AI/ML, KR Mangalam University, batch 2027), targeting fresher and internship roles in AI/ML, Generative AI, LLM engineering, full-stack and data science (Remote or Delhi NCR). It is a live AI mission-control console, not a brochure: skippable boot sequence, cursor-reactive neural field, kinetic hero headline "Turning intelligence into engineering.", a pinned horizontal Exhibit Hall (4 projects, each with its own motion graphic), Eval Lab, three Simulated playground demos, an "Under the Hood" scroll-driven diagram of how this site works, Ctrl/Cmd+K command palette, Recruiter Fast Lane, and a Light / Dark / System theme toggle. A recruiter should decide within about one second that Siddhant is worth contacting, and every claim must be true.
+
+## Source of truth
+
+**`docs/BLUEPRINT.pdf` is the source of truth. Re-read the relevant Part before every phase.**
+If anything here disagrees with the PDF, the PDF wins; report the conflict.
+Where the PDF disagrees with itself, the **Master Prompt (Part 13) is the tie-breaker** (it is the newer text).
+Exception: the user decisions recorded below (dated 2026-12-20) override the PDF where they differ.
+There is no BLUEPRINT.md; `docs/BLUEPRINT.pdf` + this file are the source of truth.
+The old single-file HTML prototype is **discarded**: idea reference only. Never reuse its fonts (Inter, Sora), colours (purple gradients) or WebGL.
+
+## Design tokens (copy exactly; re-verify contrast after any change)
+
+| Token | Dark | Light | Role |
+|---|---|---|---|
+| `--bg` | `#0E1015` | `#F4F1EA` | Page background |
+| `--surface` | `#171A22` | `#FBF9F4` | Cards and panels |
+| `--line` | `#262B36` | `#D9D4C7` | Decorative hairlines and grid only (~1.3:1, never the only cue for a control) |
+| `--line-strong` | `#6B7385` | `#7C7769` | Borders of interactive controls (toggle, buttons, inputs), 3:1 or better |
+| `--ink` | `#F1ECE2` | `#14161B` | Primary text |
+| `--mute` | `#9AA0AD` | `#5A606C` | Secondary text |
+| `--accent-fill` | `#C8FF3E` | `#C8FF3E` | Lime as a fill, with dark text on both themes |
+| `--accent-text` | `#C8FF3E` | `#3F6B00` | Lime as text (dark) / deep green text (light) |
+| `--ice` | `#7FD4FF` | `#0B6FA4` | Secondary accent: links and diagram flow |
+
+- **Token rename (decided 2026-12-20):** the PDF's dark table calls the lime accent `--lime`. That is the same token under an older name. The code uses only `--accent-fill` and `--accent-text` in both themes; never define `--lime`.
+- Text on lime fill: `#0E1015` in dark (16.16:1), `#14161B` in light (15.37:1).
+- Lime is used sparingly: one focus per screen.
+- Light theme lime buttons need a visible 1px `--line-strong` or `--ink` border (lime vs light bg is only 1.04:1).
+- Measured contrast (WCAG 2.x), dark / light: ink on bg 16.16 / 16.04; ink on surface 14.77 / 17.20; mute on bg 7.25 / 5.60; mute on surface 6.63 / 6.00; accent text on bg 16.16 / 5.62; accent text on surface 14.77 / 6.02; ice on bg 11.57 / 4.87; ice on surface 10.57 / 5.22; dark text on lime fill 16.16 / 15.37; line-strong on bg/surface 4.00 / 3.66 dark, 3.96 / 4.25 light. Targets: 4.5 text, 3.0 controls.
+- Surface: film grain overlay 4 to 6 percent opacity (CSS, no image file), faint 1px grid in hero, large radius only on cards (16 to 20px), hairline borders, no heavy shadows. No purple gradients, no emoji icons, no generic card grids.
+- Layout: mobile first, 12-column grid, max width 1120 to 1280px (about 1200), left-aligned hero, side rail on desktop, bottom dock on mobile.
+
+### Theme rules
+- Modes: Light, Dark, System. Default System. Persist in `localStorage` inside try/catch; site works if storage is blocked.
+- `localStorage` stores the user's **choice**: `"light" | "dark" | "system"`. `<html data-theme>` holds the **resolved** value: `"light" | "dark"` only.
+- In System mode a `matchMedia('(prefers-color-scheme: dark)')` listener follows live OS changes.
+- No flash: tiny inline head script sets `data-theme` on `<html>` before first paint (string lives in `src/lib/theme.ts`).
+- No-JS fallback: a `@media (prefers-color-scheme: dark)` rule applies the dark tokens to `:root:not([data-theme])`.
+- CSS variables under `:root` (light) and `[data-theme=dark]`; map in Tailwind v4 `@theme` (**not** `@theme inline`); use `@custom-variant` for data-theme; set `color-scheme` per theme.
+- Toggle: pill, SVG sun and moon (no emoji), spring thumb (Motion), visible three-state label for System, real button / radio group with aria state, 44px tap target, focus ring, tooltip.
+- Transition: View Transitions API circular reveal (clip-path) from the toggle position; feature-detect `document.startViewTransition`, plain swap fallback; instant under reduced motion.
+- Canvas, SVG, code cards, grain and the OG image all read CSS variables or a theme value. Add a "Toggle theme" palette command. Playwright smoke and axe run in both themes.
+
+## Fonts
+
+| Role | Font | Use |
+|---|---|---|
+| Display | Unbounded (variable) | Hero headline, section titles, big numbers |
+| Editorial accent | Instrument Serif Italic | One emphasized word per headline, pull quotes |
+| Body | Geist (fallback IBM Plex Sans) | Paragraphs, UI text |
+| Mono | JetBrains Mono | Labels, status bar, code, boot log |
+
+- Load with `next/font/google`; names use underscores (`Instrument_Serif`, `JetBrains_Mono`).
+- **Fallback rule:** Unbounded is unconfirmed on Google Fonts. Test the import. If it fails, use Bricolage Grotesque **and tell the user**. If Geist is unavailable, use IBM Plex Sans and tell the user. Confirm each of the four fonts exists in Phase 2.
+- **Never** use Inter, Roboto or Space Grotesk. No layout shift from fonts.
+
+## Honesty rules
+
+- Content lives only in `src/data/*.ts` and `src/content/*.mdx`. **No user-visible string hard-coded in a component.** UI strings (boot log, palette commands, nav labels, "Simulated", "Illustration", button labels) live in `src/data/meta.ts`; demo copy and corpora live in `src/data/playground.ts`.
+- **Links are supplied by the user only. Never invent a URL**, not even a plausible-looking repo path.
+- **Metrics:** no metric is displayed until the user confirms it was measured. Until then render a `TODO(you)` placeholder and **no number**. This applies to the RAG kappa (gauge renders with no value) and every other metric.
+- **Resume:** render the Resume button visibly disabled, labelled "Resume (coming soon)", with a `TODO(you)` comment pointing at `public/resume.pdf`. Never link to a missing file. Once `public/resume.pdf` exists the button must work with no code change: check for the file at build time.
+- **Phone number: not on the site and not in the repo.** Contact is email, GitHub and LinkedIn only.
+- **Cloud is a real gap.** Never imply cloud experience. It may appear honestly as a "what's next" line in About.
+- Only facts listed in the blueprint FACTS section may be stated as facts. **Never invent** metrics, links, users, awards, logos, testimonials, experience, or screenshots. No fake screenshots (real ones only, in `public/projects/`).
+- Anything not backed by a real model call is labeled **"Simulated"** (all three playground demos, visible badge).
+- Explanatory art is labeled **"Illustration"** (e.g. Gym Tracker skeleton).
+- Anything unknown is `TODO(you)`; unmeasured Lighthouse numbers are `TODO(measure)` until measured. Report measured numbers only, never estimates.
+- The unit test that fails if a featured project has a `TODO` link exists but is **skipped** (`it.skip`) with the comment `// unskip before release`, so the suite does not fail from day one.
+- `npm run check:todos` lists every `TODO(you)` in the repo and exits 1 if any remain. The user runs it manually; it is not part of `npm test`.
+- At the end, list every `TODO(you)` and every assumption made.
+
+### FACTS (the only things the site may state)
+- Name: Siddhant Jha. Education: B.Tech CSE (AI/ML), KR Mangalam University, Gurugram, 2023-2027.
+- Experience: Data Analyst Intern, Elevance (Google Play Store EDA: Pandas, NumPy, Matplotlib, Seaborn, Jupyter).
+- Certifications: IBM (Coursera): Data Analysis Using Python; Big Data Engineering.
+- Targets: fresher and internship roles in AI/ML, Generative AI, LLM engineering, full-stack, data science; Remote and Delhi NCR. Location: Faridabad / Gurugram, India.
+- Contact: siddhantjha244@gmail.com, github.com/siddhantjha313-stack, linkedin.com/in/siddhant-jha-290046403. (No phone number.)
+- P1 (flagship, featured): RAG Pipeline + LLM-as-Judge: TF-IDF/SVD, FAISS, SQLite, FastAPI; judge validated with Cohen's kappa. Kappa value: `TODO(you)`. Not displayed until the user confirms it was measured.
+- P2 (featured): AI Gym Tracker: TensorFlow, OpenCV, FastAPI, PostgreSQL, Redis, Docker, React. Accuracy: `TODO(you): accuracy metric + dataset + how measured`. The PDF's figure is removed and never displayed.
+- P3 (featured): JobSeeker + JobSubmitter: two-agent system that searches Indeed, scores roles, tailors the CV, submits; real applications logged.
+- P4 (featured): n8n + Claude MCP automation: n8n cloud instance connected to Claude through MCP.
+- P5 (compact "also built" row): Workboard: MERN, JWT, Admin/Member RBAC, REST, Railway, live at https://team-task-manager-production-da73.up.railway.app
+- P6 (compact row): Google Play Store EDA (during the Elevance internship).
+- Skill levels: `hands-on` | `building` | `exploring`. Cloud (AWS or similar), Kubernetes, LoRA fine-tuning, reranking, observability and LangGraph are `exploring` unless the user says otherwise. Ask the user to confirm all levels at the end.
+
+## Stack
+
+Next.js App Router + TypeScript (server components by default; client islands only where needed) · Tailwind CSS v4 with `@theme` tokens · `motion` (import from `motion/react`) for UI entrances/hover/toggle spring · `gsap` + `@gsap/react` + ScrollTrigger (+ SplitText) for pinned and scrubbed scroll · `lenis` smooth scroll (off under reduced motion) · Canvas 2D (neural field) and inline SVG (diagrams); no WebGL unless the budget allows · MDX case studies · `clsx` + `tailwind-merge` · Vitest · Playwright + `@axe-core/playwright` · Vercel deploy. Everything statically generated; no database. Dynamic import with `ssr: false` for canvas-heavy islands. Images via `next/image`. Pin exact versions only after install; do not copy version numbers from articles.
+
+### Motion rules
+Content complete and readable with no JavaScript and no animation. Animate transform and opacity only; 200 to 700 ms for UI. This means **never animate layout properties** (width, height, top, left, right, bottom, margin, padding).
+**Four allowed exceptions**, each with a required reduced-motion static state:
+1. `clip-path`: theme circular reveal. Reduced motion: instant swap.
+2. `stroke-dashoffset`: Journey timeline draw, pipeline paths. Reduced motion: fully drawn.
+3. `stroke` (colour/width on SVG strokes, e.g. kappa arc gauge fill). Reduced motion: final state.
+4. Text count-ups (CountUp). Reduced motion: final value shown; the final value is always in the HTML.
+
+Every animation honors `prefers-reduced-motion` with a static equivalent. Exhibit Hall is a vertical stack on mobile and reduced motion (pin only inside `gsap.matchMedia`). Canvas pauses when the tab is hidden. No auto-playing video.
+
+## Folder tree
+
+Create exactly this (the blueprint's root is `siddhant-portfolio/`; here the root is the repo root):
+
+```
+├─ docs/BLUEPRINT.pdf                source of truth (never modify)
+├─ CLAUDE.md                         repo rules
+├─ package.json  tsconfig.json  next.config.ts   (no postcss.config.mjs: see note below)
+├─ vitest.config.ts  playwright.config.ts  .github/workflows/ci.yml
+├─ public/
+│  ├─ og.png                         1200x630 social card
+│  ├─ resume.pdf                     TODO(you): user drops it in (path decided 2026-12-20; replaces PDF's resume/Siddhant-Jha-Resume.pdf)
+│  └─ projects/                      real screenshots only
+├─ src/
+│  ├─ app/
+│  │  ├─ layout.tsx                  fonts, metadata, JSON-LD Person
+│  │  ├─ page.tsx                    composes all sections in order
+│  │  ├─ globals.css                 tokens, grain, grid, reduced-motion
+│  │  ├─ opengraph-image.tsx         generated share image
+│  │  ├─ sitemap.ts   robots.ts
+│  │  └─ projects/[slug]/page.tsx    MDX case study pages
+│  ├─ components/
+│  │  ├─ shell/
+│  │  │  Boot.tsx  Nav.tsx  SectionRail.tsx  ScrollProgress.tsx
+│  │  │  CommandPalette.tsx  ThemeProvider.tsx  ThemeToggle.tsx
+│  │  │  FastLane.tsx  SmoothScroll.tsx  Footer.tsx
+│  │  ├─ sections/
+│  │  │  Hero.tsx  About.tsx  SkillMap.tsx  ExhibitHall.tsx
+│  │  │  EvalLab.tsx  Playground.tsx  UnderTheHood.tsx
+│  │  │  Journey.tsx  Resume.tsx  Contact.tsx
+│  │  ├─ exhibits/
+│  │  │  RagJudgeExhibit.tsx  GymTrackerExhibit.tsx  JobAgentsExhibit.tsx
+│  │  │  McpWorkflowExhibit.tsx  ExhibitFrame.tsx
+│  │  ├─ playground/
+│  │  │  RagExplorer.tsx  PromptLab.tsx  AgentSimulator.tsx  SimulatedBadge.tsx
+│  │  ├─ motion/
+│  │  │  NetworkCanvas.tsx  KineticHeadline.tsx  CountUp.tsx  Typewriter.tsx
+│  │  │  Reveal.tsx  Magnetic.tsx  TiltCard.tsx  Marquee.tsx
+│  │  ├─ viz/
+│  │  │  PipelineDiagram.tsx  KappaGauge.tsx  SkillConstellation.tsx
+│  │  │  LifecycleDiagram.tsx  SkeletonRep.tsx
+│  │  └─ ui/  Button.tsx  Chip.tsx  Section.tsx  Card.tsx  Kbd.tsx
+│  ├─ data/     profile.ts  projects.ts  skills.ts  journey.ts  playground.ts  meta.ts
+│  ├─ content/projects/              one MDX per featured project
+│  ├─ hooks/    useReducedMotion.ts  useInView.ts  useMediaQuery.ts
+│  └─ lib/      cn.ts  seo.ts  fuzzy.ts  theme.ts  (theme-init inline script string)
+├─ tests/
+│  ├─ unit/     data.test.ts  fuzzy.test.ts
+│  └─ e2e/      smoke.spec.ts  reduced-motion.spec.ts  a11y.spec.ts
+└─ .claude/skills/                   Claude Code skills (installed separately)
+```
+
+**Deviation from the PDF tree (Phase 0):** Next.js 16.5 builds with Turbopack, and its bundled docs (`node_modules/next/dist/docs/app/getting-started/css.md`) load Tailwind v4 through the `@tailwindcss/turbopack` loader in `next.config.ts`. `postcss.config.mjs` is only for webpack/Rspack builds, so it is not created. Next.js 16.5 has breaking changes: read `node_modules/next/dist/docs/` before using a Next API (see AGENTS.md).
+Also added beyond the tree: `AGENTS.md` (Next's own agent rules), `eslint.config.mjs`, `.npmrc` (`save-exact`), `.gitkeep` files in empty folders.
+
+Naming: components PascalCase, hooks start with `use`, data files lowercase nouns, one component per file, no default exports from data files.
+
+Section order: Boot, Hero, About, Skill Map, Exhibit Hall (4 exhibits), Eval Lab, AI Playground (3 Simulated demos), Under the Hood, Journey, Resume, Contact.
+
+## Phases (one at a time; after each: `npm run build`, `npm test`, show changes, open desktop + 390px, wait for "continue")
+
+- **Phase 0 Setup:** Next.js App Router + TS + Tailwind v4; add motion, gsap, @gsap/react, lenis, clsx, tailwind-merge; dev deps vitest, @playwright/test, @axe-core/playwright; create the folder tree with empty typed files; no copy; report installed versions.
+- **Phase 1 Content layer:** `src/data/*.ts` from FACTS exactly; `TODO(you)` for unknowns; unit test that fails if a featured project has a TODO link.
+- **Phase 2 Design system and themes:** frontend-design skill; tokens, grain, grid in globals.css; load the four fonts (confirm each); ThemeProvider + ThemeToggle; ui/ primitives; measure contrast in both themes.
+- **Phase 3 Static sections:** Hero, About, SkillMap, Journey, Resume, Contact as server components reading src/data; readable with no JS; no horizontal scroll at 390px.
+- **Phase 4 Motion layer:** NetworkCanvas, KineticHeadline, CountUp, Typewriter, Reveal, Magnetic, TiltCard, Marquee, ScrollProgress, SectionRail, Boot, CommandPalette; all reduced-motion aware; page complete before any animation runs.
+- **Phase 5 Exhibit Hall:** GSAP ScrollTrigger pin + horizontal scrub inside `gsap.matchMedia`; four exhibits (RAG + Judge, Gym Tracker [Illustration], Job Agents, n8n + MCP).
+- **Phase 6 Eval Lab, Playground, Under the Hood:** EvalLab; three Simulated demos with visible badge; scroll-scrubbed lifecycle diagram (request, edge cache, server render, static HTML, hydrate islands, Web Vitals); Lighthouse numbers stay `TODO(measure)`.
+- **Phase 7 Case studies and quality gates:** one MDX per featured project (Problem, Approach, Architecture, Evaluation, What broke, What I would change) using only given facts, missing facts as `TODO(you)`; run web-design-guidelines and vercel-react-best-practices reviews and fix findings; Playwright smoke, reduced-motion and axe tests; real Lighthouse scores.
+- **Phase 8 Ship:** sitemap, robots, OG image, JSON-LD Person; deploy to Vercel, report preview URL; replace `TODO(measure)` with measured values.
+
+Skills by phase: frontend-design (2, 3, 5); gsap-core, gsap-scrolltrigger, gsap-react, gsap-performance (4, 5, 6); web-design-guidelines (7); vercel-react-best-practices (7); deploy-to-vercel (8). If a skill is missing, say so and continue. If frontend-design is missing, flag every place it would have been used.
+
+## Quality gates (definition of done)
+
+- **Performance:** Lighthouse mobile Performance 90+; LCP under 2.5 s on throttled mobile; no layout shift from fonts or images; JS under about 200 KB gzipped on first load (excluding lazy islands). Report measured numbers.
+- **Accessibility:** Lighthouse Accessibility 100; axe no serious or critical issues; full keyboard use incl. command palette and Exhibit Hall; visible focus everywhere.
+- **Themes:** Light and Dark pass WCAG AA (re-verify after any token change); no flash of wrong theme; toggle works with keyboard and screen reader; canvas, SVG, code cards and OG image adapt; axe and smoke tests run in both themes.
+- **Reduced motion:** with the OS setting on: no boot, no pin, no parallax, all content visible, all exhibits show a static final state.
+- **Responsive:** checked at 390, 768, 1280, 1920 px; no horizontal scroll; tap targets 44px.
+- **Honesty:** zero invented numbers or links; Simulated and Illustration labels present; unit test blocks release if featured links are TODO.
+- **SEO and sharing:** title, description, OG image, JSON-LD Person, sitemap, robots; link preview verified. Lighthouse SEO 100.
+- **Content quality:** each featured project has what it does, how it was built, how it was measured, what broke, a link.
+- **Weight:** no auto-playing video; canvas pauses when tab hidden; WebGL not used unless budget allows.
+
+## Working rules
+
+- After each change run `npm run build` and `npm test`; report real results, never estimates.
+- Palette: graphite, ivory, lime accent, icy blue secondary. Mobile first. Visible keyboard focus everywhere.
+- If a font, library or skill is unavailable, say so and propose a fallback.
+- Commit at the end of each phase with a clear message. **Never push**; the user reviews before anything goes to a remote.
+- Scaffold tools that refuse a non-empty directory run in a scratch folder and are merged in. **Never delete or overwrite** `.claude/`, `.agents/`, `docs/` or `skills-lock.json`.
+- Unbounded: test the import; if it fails, use Bricolage Grotesque and report which font was used.
