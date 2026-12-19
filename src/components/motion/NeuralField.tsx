@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { REDUCED_MOTION_QUERY } from "@/lib/theme";
+import { isMotionPaused, subscribeMotionPaused } from "@/lib/motion-pause";
 
 type Node = { x: number; y: number; vx: number; vy: number; r: number };
 
@@ -20,7 +21,7 @@ function readColors() {
 
 /**
  * Cursor-reactive neural field (Canvas 2D). Decorative and aria-hidden. Reads theme colours from CSS
- * variables and re-reads them on theme change. Pauses when off-screen or the tab is hidden.
+ * variables and re-reads them on theme change. Pauses when off-screen, when the tab is hidden, or after "Pause animations".
  * Under reduced motion it draws one static frame and ignores the cursor.
  */
 export default function NeuralField() {
@@ -140,7 +141,7 @@ export default function NeuralField() {
     const sync = () => {
       cancelAnimationFrame(raf);
       raf = 0;
-      if (!motionQuery.matches && visible && !document.hidden) raf = requestAnimationFrame(loop);
+      if (!motionQuery.matches && !isMotionPaused() && visible && !document.hidden) raf = requestAnimationFrame(loop);
       else draw(); // static frame
     };
 
@@ -174,6 +175,7 @@ export default function NeuralField() {
     document.documentElement.addEventListener("pointerleave", onLeave);
     document.addEventListener("visibilitychange", sync);
     motionQuery.addEventListener("change", sync);
+    const unsubscribePause = subscribeMotionPaused(sync);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -184,6 +186,7 @@ export default function NeuralField() {
       document.documentElement.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("visibilitychange", sync);
       motionQuery.removeEventListener("change", sync);
+      unsubscribePause();
     };
   }, []);
 

@@ -8,7 +8,8 @@ function split(step: string): [string, string | undefined] {
 
 /**
  * Responsive pipeline (Eval Lab): a vertical list on phones, a row from lg. The markup is the final frame
- * (every connector filled); EvalMotion animates `[data-flow-bar]` and `[data-flow-node]` with transform/opacity.
+ * (every connector filled); EvalMotion animates `[data-flow-bar]` and `[data-flow-dot]` with transform/opacity.
+ * Text never fades, so contrast holds at every frame.
  * The last step is the evaluation step and carries the accent.
  */
 export function PipelineFlow({ steps, label }: { steps: readonly string[]; label: string }) {
@@ -22,10 +23,12 @@ export function PipelineFlow({ steps, label }: { steps: readonly string[]; label
             <div
               data-flow-node
               className={cn(
-                "w-full rounded-xl border bg-surface px-4 py-3 lg:min-h-[84px]",
+                "relative w-full rounded-xl border bg-surface px-4 py-3 lg:min-h-[84px]",
                 i === last ? "border-accent-border" : "border-line-strong",
               )}
             >
+              {/* Decorative signal marker: the only part that animates, so text keeps full contrast. */}
+              <span data-flow-dot aria-hidden="true" className="absolute top-3.5 right-3.5 size-1.5 rounded-full bg-ice" />
               <p className="font-mono text-[11px] text-mute tabular-nums">{String(i + 1).padStart(2, "0")}</p>
               <p className={cn("text-sm font-medium", i === last ? "text-accent-text" : "text-ink")}>{main}</p>
               {sub && <p className="font-mono text-[11px] leading-snug text-mute">{sub}</p>}

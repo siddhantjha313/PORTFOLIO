@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { bootCopy, ui } from "@/data/meta";
+import { ui } from "@/data/meta";
 import { BOOT_SESSION_KEY } from "@/lib/theme";
 
 function finish() {
@@ -9,10 +9,10 @@ function finish() {
 }
 
 /**
- * Boot intro overlay. It only shows when the head script added `boot` to <html> (first visit of the
- * session, motion allowed, JS on), so no-JS and reduced-motion visitors never see it. It is timed in CSS
- * and fades itself out (~2 s) even if hydration never happens. Any key, click or touch skips it.
- * It is aria-hidden and never gates content: the page underneath is complete and focusable.
+ * Boot sequence, played inside the hero's status log: the lines come in one by one with a progress hairline,
+ * once per session, only when the head script set `html.boot` (JS on, motion allowed, home page).
+ * It never covers the page, so content and LCP are not delayed. Any key, click or wheel finishes it at once.
+ * Without JS or under reduced motion the log simply shows its final state.
  */
 export function Boot() {
   useEffect(() => {
@@ -21,10 +21,10 @@ export function Boot() {
     try {
       sessionStorage.setItem(BOOT_SESSION_KEY, "1");
     } catch {
-      /* storage blocked: the intro may show again next load, which is harmless */
+      /* storage blocked: the sequence may replay next load, which is harmless */
     }
     const onAnimEnd = (e: AnimationEvent) => {
-      if (e.animationName === "boot-out") finish();
+      if (e.animationName === "boot-bar") finish();
     };
     window.addEventListener("keydown", finish, { once: true });
     window.addEventListener("pointerdown", finish, { once: true });
@@ -40,27 +40,23 @@ export function Boot() {
 
   const last = ui.boot.lines.length - 1;
   return (
-    <div aria-hidden="true" className="boot-overlay fixed inset-0 z-[80] flex-col justify-end bg-bg px-5 pb-16 md:px-12 md:pb-20">
-      <div className="mx-auto w-full max-w-[1200px]">
-        <p className="mb-6 font-mono text-xs tracking-[0.14em] text-mute uppercase">{bootCopy.label}</p>
-        <div className="space-y-2 font-mono text-sm text-mute md:text-base">
-          {ui.boot.lines.map((line, i) => (
-            <p key={line} className="boot-line flex items-center gap-3" style={{ "--i": i } as React.CSSProperties}>
-              <span className={i === last ? "size-2 rounded-full bg-accent-fill ring-1 ring-accent-border" : "size-2 rounded-full bg-line-strong"} />
-              <span className={i === last ? "text-accent-text" : "text-ink"}>{line}</span>
-              {i < last && <span className="text-ice">{ui.boot.ok}</span>}
-            </p>
-          ))}
-        </div>
-        <div className="mt-8 h-px w-full bg-line">
-          <div className="boot-bar h-px w-full bg-ice" />
-        </div>
-        <div className="mt-6 flex items-center justify-between gap-4 font-mono text-xs text-mute">
-          <span>{bootCopy.skipHint}</span>
-          <button type="button" tabIndex={-1} onClick={finish} className="min-h-11 rounded-full border border-line-strong px-4 text-ink">
-            {ui.boot.skip}
-          </button>
-        </div>
+    <div aria-hidden="true" className="font-mono text-xs text-mute">
+      <div className="space-y-1">
+        {ui.boot.lines.map((line, i) => (
+          <p key={line} className="boot-line flex items-center gap-2" style={{ "--i": i } as React.CSSProperties}>
+            <span
+              className={
+                i === last ? "size-1.5 rounded-full bg-accent-fill ring-1 ring-accent-border" : "size-1.5 rounded-full bg-line-strong"
+              }
+            />
+            <span className={i === last ? "text-accent-text" : undefined}>{line}</span>
+            {i < last && <span className="text-ice">{ui.boot.ok}</span>}
+          </p>
+        ))}
+      </div>
+      {/* Progress hairline: only drawn while the sequence plays. Fixed height, so no layout shift. */}
+      <div className="mt-2 h-px w-full">
+        <div className="boot-bar h-px w-full bg-ice" />
       </div>
     </div>
   );

@@ -51,9 +51,8 @@ export const ui = {
     paletteCommand: "Toggle theme",
   },
   boot: {
-    lines: ["loading retrieval index...", "judge calibrated...", "online"],
+    lines: ["loading retrieval index…", "judge calibrated…", "online"],
     ok: "ok",
-    skip: "Skip intro",
   },
   palette: {
     open: "Open command palette",
@@ -261,7 +260,7 @@ export const statLabels = {
 
 export const paletteCopy = {
   title: "Command palette",
-  hint: "Press Ctrl K (⌘ K on Mac) to jump anywhere.",
+  hint: "Press Ctrl\u00a0K (⌘\u00a0K on Mac) to jump anywhere.",
   trigger: "Search",
   close: "Close",
   groups: { sections: "Sections", projects: "Projects", actions: "Actions" },
@@ -276,4 +275,25 @@ export const paletteCopy = {
   instructions: "Use the arrow keys to move, Enter to choose, Escape to close.",
 } as const;
 
-export const bootCopy = { label: "Intro", skipHint: "Press any key or click to skip" } as const;
+
+/** Case-study pages (/projects/[slug]). */
+export const caseStudyCopy = {
+  eyebrow: "Case study",
+  back: "Back to the Exhibit Hall",
+  home: "Home",
+  stack: "Stack",
+  links: "Links",
+  contents: "On this page",
+  sections: ["Problem", "Approach", "Architecture", "Evaluation", "What broke", "What I would change"],
+  open: "Read the case study",
+  titleSuffix: "case study",
+} as const;
+
+/** Pause control for looping animations (WCAG 2.2.2). The button label stays fixed; aria-pressed carries state. */
+export const motionCopy = {
+  pause: "Pause animations",
+  palettePause: "Pause animations",
+  paletteResume: "Play animations",
+  paused: "Animations paused",
+  resumed: "Animations playing",
+} as const;

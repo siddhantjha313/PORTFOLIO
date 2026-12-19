@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import { useTheme } from "./ThemeProvider";
 import { THEME_CHOICES, type ThemeChoice } from "@/lib/theme";
 import { ui } from "@/data/meta";
@@ -71,7 +72,7 @@ export function ThemeToggle({ className, compact = false }: { className?: string
         onKeyDown={onKeyDown}
         className="relative inline-flex rounded-full border border-line-strong bg-surface p-[3px]"
       >
-        <motion.span
+        <m.span
           aria-hidden="true"
           className="absolute top-[3px] left-[3px] rounded-full border border-line-strong bg-bg shadow-[inset_0_1px_0_color-mix(in_oklab,var(--ink)_8%,transparent)]"
           style={{ width: SIZE, height: SIZE }}

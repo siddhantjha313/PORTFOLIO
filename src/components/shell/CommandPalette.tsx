@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Kbd } from "@/components/ui/Kbd";
-import { paletteCopy, sections, ui } from "@/data/meta";
+import { cn } from "@/lib/cn";
+import { motionCopy, paletteCopy, sections, ui } from "@/data/meta";
+import { setMotionPaused, useMotionPaused } from "@/lib/motion-pause";
 import { featuredProjects } from "@/data/projects";
 import { profile } from "@/data/profile";
 import { fuzzyFilter } from "@/lib/fuzzy";
@@ -24,6 +26,7 @@ const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userA
 export function CommandPalette() {
   const mounted = useMounted();
   const { resolved, setChoice } = useTheme();
+  const motionPaused = useMotionPaused();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -58,6 +61,17 @@ export function CommandPalette() {
         },
       },
       {
+        id: "a-motion",
+        label: motionPaused ? motionCopy.paletteResume : motionCopy.palettePause,
+        group: "actions",
+        keywords: "motion animation stop still reduce",
+        run: () => {
+          const next = !motionPaused;
+          setMotionPaused(next);
+          setStatus(next ? motionCopy.paused : motionCopy.resumed);
+        },
+      },
+      {
         id: "a-copy",
         label: paletteCopy.actions.copyEmail,
         group: "actions",
@@ -74,7 +88,7 @@ export function CommandPalette() {
     if (github) list.push({ id: "a-gh", label: paletteCopy.actions.github, group: "actions", keywords: "code repos", run: () => window.open(github.href, "_blank", "noopener,noreferrer") });
     if (linkedin) list.push({ id: "a-li", label: paletteCopy.actions.linkedin, group: "actions", keywords: "profile", run: () => window.open(linkedin.href, "_blank", "noopener,noreferrer") });
     return list;
-  }, [resolved, setChoice]);
+  }, [resolved, setChoice, motionPaused]);
 
   const [available, setAvailable] = useState<Command[]>(commands);
   const results = useMemo(() => fuzzyFilter(query, available, (c) => `${c.label} ${c.keywords ?? ""}`), [query, available]);
@@ -151,24 +165,28 @@ export function CommandPalette() {
 
   return (
     <>
-      {mounted && (
-        <button
-          type="button"
-          onClick={show}
-          aria-haspopup="dialog"
-          aria-keyshortcuts="Control+K Meta+K"
-          aria-label={ui.palette.open}
-          title={paletteCopy.hint}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-line-strong px-3 text-sm text-mute transition-colors hover:text-ink"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            <circle cx="11" cy="11" r="6.5" />
-            <path d="m16 16 4.5 4.5" />
-          </svg>
-          <span className="hidden lg:inline">{paletteCopy.trigger}</span>
-          <Kbd className="hidden lg:inline-flex">{isMac() ? "⌘ K" : "Ctrl K"}</Kbd>
-        </button>
-      )}
+      {/* Invisible until hydrated: keeps its space (no layout shift) and is never a dead control without JS. */}
+      <button
+        type="button"
+        onClick={show}
+        aria-haspopup="dialog"
+        aria-keyshortcuts="Control+K Meta+K"
+        title={paletteCopy.hint}
+        className={cn(
+          "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-line-strong px-3 text-sm text-mute transition-colors hover:text-ink",
+          !mounted && "invisible",
+        )}
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m16 16 4.5 4.5" />
+        </svg>
+        {/* Accessible name = the visible word (WCAG 2.5.3); icon-only below lg keeps the same name. */}
+        <span className="sr-only lg:not-sr-only">{paletteCopy.trigger}</span>
+        <span aria-hidden="true" className="hidden lg:inline-flex">
+          <Kbd className="w-14">{mounted && isMac() ? "⌘\u00a0K" : "Ctrl\u00a0K"}</Kbd>
+        </span>
+      </button>
 
       <p role="status" className="sr-only">
         {status}
@@ -190,7 +208,8 @@ export function CommandPalette() {
         <h2 id={`${uid}-title`} className="sr-only">
           {paletteCopy.title}
         </h2>
-        <div className="flex items-center gap-3 border-b border-line px-4">
+        {/* The input's focus indicator is this row's ice underline (focus-within). */}
+        <div className="flex items-center gap-3 border-b border-line px-4 focus-within:border-ice">
           <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 text-mute" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <circle cx="11" cy="11" r="6.5" />
             <path d="m16 16 4.5 4.5" />
@@ -206,6 +225,7 @@ export function CommandPalette() {
             aria-describedby={`${uid}-help`}
             aria-label={ui.palette.placeholder}
             placeholder={ui.palette.placeholder}
+            name="palette-query"
             autoComplete="off"
             spellCheck={false}
             value={query}

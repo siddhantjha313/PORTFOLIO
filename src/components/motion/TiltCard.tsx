@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { useMotionValue, useSpring, useTransform } from "motion/react";
+import * as m from "motion/react-m";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/cn";
 
@@ -29,7 +30,7 @@ export function TiltCard({ children, className }: { children: ReactNode; classNa
   const lightOpacity = useMotionValue(0);
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       className={cn("group/tilt relative isolate overflow-hidden", className)}
       style={tilt ? { rotateX, rotateY, transformPerspective: 900 } : undefined}
@@ -49,13 +50,13 @@ export function TiltCard({ children, className }: { children: ReactNode; classNa
       }}
     >
       {fine && (
-        <motion.span
+        <m.span
           aria-hidden="true"
           className="pointer-events-none absolute top-0 left-0 -z-10 size-80 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--ice)_14%,transparent),transparent_65%)] transition-opacity duration-300"
           style={{ x: lightX, y: lightY, opacity: lightOpacity }}
         />
       )}
       {children}
-    </motion.div>
+    </m.div>
   );
 }

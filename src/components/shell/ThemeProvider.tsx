@@ -36,7 +36,11 @@ const systemPrefersDark = () => window.matchMedia(DARK_QUERY).matches;
 
 function applyResolved(): ResolvedTheme {
   const resolved = resolveTheme(currentChoice(), systemPrefersDark());
-  document.documentElement.setAttribute("data-theme", resolved);
+  const root = document.documentElement;
+  root.setAttribute("data-theme", resolved);
+  // Browser UI colour follows the chosen theme, not only the OS setting.
+  const bg = getComputedStyle(root).getPropertyValue("--bg").trim();
+  if (bg) document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", bg));
   return resolved;
 }
 

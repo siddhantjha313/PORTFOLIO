@@ -8,23 +8,46 @@ type Part = { text: string; accent?: boolean };
  * globals.css), runs only when JavaScript has marked <html class="js"> and motion is allowed, and waits
  * for the boot intro. With no JS or reduced motion the headline is simply there.
  */
-export function KineticHeadline({ parts, className }: { parts: Part[]; className?: string }) {
+export function KineticHeadline({
+  parts,
+  className,
+  breakAfter = [],
+}: {
+  parts: Part[];
+  className?: string;
+  /** Word indices (0-based, across all parts) followed by a forced line break. Fixing the line count keeps
+   *  the headline's height identical in the fallback and the web font, so the font swap causes no layout shift. */
+  breakAfter?: number[];
+}) {
   let i = 0;
   return (
     <span className={className}>
       {parts.map((part, p) => {
         const words = part.text.split(/\s+/).filter(Boolean);
-        const content = words.map((word, w) => (
-          <Fragment key={`${p}-${w}`}>
-            <span className="kinetic-mask">
-              <span className="kinetic-word" style={{ "--i": i++ } as React.CSSProperties}>
-                {word}
+        const startIndex = i;
+        const content = words.map((word, w) => {
+          const index = i++;
+          const lineBreak = breakAfter.includes(index);
+          return (
+            <Fragment key={`${p}-${w}`}>
+              <span className="kinetic-mask">
+                <span className="kinetic-word" style={{ "--i": index } as React.CSSProperties}>
+                  {word}
+                </span>
               </span>
-            </span>
-            {w < words.length - 1 ? " " : null}
-          </Fragment>
-        ));
-        const lead = p > 0 && !/^[.,!?]/.test(part.text) ? " " : null;
+              {lineBreak ? (
+                <>
+                  {/* Keep the space in the text (copy, search, screen readers); it collapses at the line end. */}{" "}
+                  <br />
+                </>
+              ) : w < words.length - 1 ? (
+                " "
+              ) : null}
+            </Fragment>
+          );
+        });
+        const brokeBefore = breakAfter.includes(startIndex - 1);
+        const lead = p > 0 && !brokeBefore && !/^[.,!?]/.test(part.text) ? " " : null;
         return (
           <Fragment key={p}>
             {lead}

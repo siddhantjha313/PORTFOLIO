@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
-import { copy, exhibitCopy, pendingLink } from "@/data/meta";
+import { caseStudyCopy, copy, exhibitCopy, pendingLink } from "@/data/meta";
 import type { Project } from "@/data/types";
 import { isTodo } from "@/lib/todo";
 
@@ -24,6 +24,9 @@ export function ExhibitFrame({ project, index, figure }: { project: Project; ind
           <p className="mt-4 text-lg leading-relaxed text-ink">{project.tagline}</p>
 
           <div className="mt-6 flex flex-wrap gap-3" aria-label={copy.exhibits.linksLabel}>
+            <Button variant="secondary" href={`/projects/${project.slug}`}>
+              {caseStudyCopy.open}
+            </Button>
             {project.links.map((l) =>
               isTodo(l.href) ? (
                 <Button key={l.label} disabled>
@@ -49,7 +52,7 @@ export function ExhibitFrame({ project, index, figure }: { project: Project; ind
           {project.stack.length > 0 && (
             <div className="mt-6">
               <p className="sr-only">{copy.exhibits.stackLabel}</p>
-              <ul className="flex flex-wrap gap-2">
+              <ul translate="no" className="flex flex-wrap gap-2">
                 {project.stack.map((s) => (
                   <li key={s}>
                     <Chip>{s}</Chip>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif, JetBrains_Mono, Unbounded } from "next/font/google";
 import { ThemeProvider } from "@/components/shell/ThemeProvider";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { site, ui } from "@/data/meta";
 import { bootInitScript, themeInitScript } from "@/lib/theme";
 import "./globals.css";
@@ -50,7 +51,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           {ui.skipToContent}
         </a>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <MotionProvider>{children}</MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

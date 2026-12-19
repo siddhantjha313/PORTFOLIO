@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// E2E smoke, reduced-motion and axe tests are written in Phase 7.
-// Browsers are not downloaded yet: run `npx playwright install` before the first e2e run.
+// E2E: smoke (4 widths x 2 themes), axe (both themes), reduced motion, keyboard walkthrough.
+// Specs set their own viewport, theme and motion, so one Chromium project covers them.
+// First run: `npx playwright install chromium`.
 const PORT = 3100;
 
 export default defineConfig({
@@ -9,11 +10,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? "github" : "list",
   use: { baseURL: `http://localhost:${PORT}`, trace: "on-first-retry" },
-  projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["Pixel 7"] } },
-  ],
+  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
     command: `npm run build && npm run start -- -p ${PORT}`,
     url: `http://localhost:${PORT}`,

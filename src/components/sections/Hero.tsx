@@ -1,5 +1,7 @@
+import { Boot } from "@/components/shell/Boot";
 import { KineticHeadline } from "@/components/motion/KineticHeadline";
 import { Magnetic } from "@/components/motion/Magnetic";
+import { MotionToggle } from "@/components/motion/MotionToggle";
 import { NetworkCanvas } from "@/components/motion/NetworkCanvas";
 import { Button } from "@/components/ui/Button";
 import { copy, ui } from "@/data/meta";
@@ -9,7 +11,6 @@ import { resumeAvailable } from "@/lib/resume";
 export function Hero() {
   const github = profile.links.find((l) => l.label === "GitHub");
   const hasResume = resumeAvailable();
-  const lastLine = ui.boot.lines.length - 1;
 
   return (
     <section
@@ -20,41 +21,23 @@ export function Hero() {
       <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10" />
       <NetworkCanvas />
       <div className="mx-auto grid w-full max-w-[1200px] grid-cols-12 gap-x-6 px-5 md:px-8">
-        <div className="col-span-12 mb-10 flex flex-wrap items-end justify-between gap-6">
-          <p className="font-mono text-xs tracking-[0.14em] text-mute uppercase">
-            {copy.hero.eyebrow}
-          </p>
-          {/* Status log: the static end state of the boot intro. */}
-          <div
-            aria-hidden="true"
-            className="space-y-1 font-mono text-xs text-mute"
-          >
-            {ui.boot.lines.map((line, i) => (
-              <p key={line} className="flex items-center gap-2">
-                <span
-                  className={
-                    i === lastLine
-                      ? "size-1.5 rounded-full bg-accent-fill ring-1 ring-accent-border"
-                      : "size-1.5 rounded-full bg-line-strong"
-                  }
-                />
-                <span
-                  className={i === lastLine ? "text-accent-text" : undefined}
-                >
-                  {line}
-                </span>
-                {i < lastLine && <span className="text-ice">{ui.boot.ok}</span>}
-              </p>
-            ))}
+        {/* Font-independent structure (no layout shift on the font swap): eyebrow + pause on one fixed-height
+            row, status log below it on phones and to the right from md. */}
+        <div className="col-span-12 mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="flex min-h-11 items-center justify-between gap-4 md:justify-start">
+            <p className="font-mono text-xs tracking-[0.14em] whitespace-nowrap text-mute uppercase">{copy.hero.eyebrow}</p>
+            <MotionToggle />
           </div>
+          <Boot />
         </div>
 
         <h1 id="hero-title" className="col-span-12">
-          <span className="mb-5 block font-display text-[clamp(1.15rem,2.4vw,1.6rem)] font-semibold tracking-[-0.02em] text-ink">
+          <span translate="no" className="mb-5 block font-display text-[clamp(1.15rem,2.4vw,1.6rem)] font-semibold tracking-[-0.02em] text-ink">
             {profile.name}
           </span>
           <KineticHeadline
             className="block font-display text-[clamp(2.05rem,8.2vw,6.6rem)] leading-[0.96] font-bold tracking-[-0.045em] text-balance text-ink"
+            breakAfter={[0, 1]} /* Turning / intelligence / into engineering. (stable height across the font swap) */
             parts={[
               { text: profile.headline.before },
               { text: profile.headline.accent, accent: true },

@@ -120,6 +120,9 @@
     text-size-adjust: 100%;
     /* Fixed nav is 64px tall: anchors land below it. */
     scroll-padding-top: 5rem;
+    /* No double-tap zoom delay; pinch zoom stays available. Tap feedback comes from our own states. */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -216,10 +219,6 @@ html.lenis body {
     animation: kinetic-rise 0.7s var(--ease-out-soft) both;
     animation-delay: calc(80ms + var(--i, 0) * 55ms);
   }
-  /* While the boot intro plays, the headline waits for it. */
-  html.js.boot .kinetic-word {
-    animation-delay: calc(1900ms + var(--i, 0) * 55ms);
-  }
 }
 @keyframes kinetic-rise {
   from {
@@ -239,32 +238,25 @@ html.lenis body {
   transform: translateY(24px);
 }
 
-/* Boot intro: hidden unless the head script set html.boot. Timed in CSS and fades itself out. */
-.boot-overlay {
-  display: none;
-}
-html.boot .boot-overlay {
-  display: flex;
-  animation: boot-out 0.35s var(--ease-out-soft) 1.6s forwards;
-}
-.boot-line {
-  animation: boot-line 0.32s var(--ease-out-soft) both;
-  animation-delay: calc(120ms + var(--i, 0) * 380ms);
-}
+/* Boot sequence (inside the hero status log). Only while html.boot is set; never covers content. */
 .boot-bar {
+  visibility: hidden;
   transform-origin: left;
-  animation: boot-bar 1.45s cubic-bezier(0.5, 0, 0.3, 1) both;
 }
-@keyframes boot-out {
-  to {
-    opacity: 0;
-    visibility: hidden;
+@media (prefers-reduced-motion: no-preference) {
+  html.boot .boot-line {
+    animation: boot-line 0.32s var(--ease-out-soft) both;
+    animation-delay: calc(150ms + var(--i, 0) * 380ms);
+  }
+  html.boot .boot-bar {
+    visibility: visible;
+    animation: boot-bar 1.4s cubic-bezier(0.5, 0, 0.3, 1) both;
   }
 }
 @keyframes boot-line {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(6px);
   }
 }
 @keyframes boot-bar {
@@ -313,4 +305,9 @@ dialog.palette:not([open]) {
     opacity: 0;
     transform: translateY(8px) scale(0.98);
   }
+}
+
+/* Case studies: a section's missing facts show "Coming soon" once, not once per TODO line. */
+.case-list [data-pending] ~ [data-pending] {
+  display: none;
 }

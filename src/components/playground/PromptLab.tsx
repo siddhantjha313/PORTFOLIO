@@ -76,14 +76,14 @@ export function PromptLab() {
             <p className="mt-1 text-sm text-ink">{k.input}</p>
             <dl className="mt-3 grid gap-2 sm:grid-cols-2">
               {c.versions.map((v) => (
-                <div key={v.id} className="flex items-start justify-between gap-3 border-t border-line pt-2">
-                  <div>
-                    <dt className="font-mono text-xs text-mute">{v.label}</dt>
-                    <dd className="text-sm text-ink">{k.outputs[v.id].text}</dd>
-                  </div>
-                  <span className={cn("transition-opacity duration-300", i >= shown && "opacity-0")}>
-                    <Mark pass={k.outputs[v.id].pass} />
-                  </span>
+                <div key={v.id} className="border-t border-line pt-2">
+                  <dt className="font-mono text-xs text-mute">{v.label}</dt>
+                  <dd className="flex items-start justify-between gap-3 text-sm text-ink">
+                    <span>{k.outputs[v.id].text}</span>
+                    <span className={cn("shrink-0 transition-opacity duration-300", i >= shown && "opacity-0")}>
+                      <Mark pass={k.outputs[v.id].pass} />
+                    </span>
+                  </dd>
                 </div>
               ))}
             </dl>

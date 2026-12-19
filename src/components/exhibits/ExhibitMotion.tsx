@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import type { ExhibitKind } from "@/data/types";
-import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import { MOTION_OK, useGsapEffect, type Gsap } from "@/lib/gsap";
 import { useInView } from "@/hooks/useInView";
+import { useMotionPaused } from "@/lib/motion-pause";
 import { ARC_LEN, ELBOW } from "@/components/viz/SkeletonRep";
 import { LANE_W } from "./JobAgentsExhibit";
 
 type Built = { tl: gsap.core.Timeline; cleanup?: () => void };
+type Builder = (root: HTMLElement, gsap: Gsap) => Built;
 const all = (root: Element, sel: string) => Array.from(root.querySelectorAll<SVGElement | HTMLElement>(sel));
 
 /**
@@ -15,8 +17,8 @@ const all = (root: Element, sel: string) => Array.from(root.querySelectorAll<SVG
  * stroke-dashoffset and text-count exceptions) FROM a start state TO the server-rendered final
  * frame, so reverting (reduced motion, unmount) always leaves the static final frame.
  */
-const builders: Record<ExhibitKind, (root: HTMLElement) => Built> = {
-  rag(root) {
+const builders: Record<ExhibitKind, Builder> = {
+  rag(root, gsap) {
     const packet = all(root, "[data-packet]");
     const nodes = all(root, "[data-node]");
     const tokens = all(root, "[data-token]");
@@ -33,7 +35,7 @@ const builders: Record<ExhibitKind, (root: HTMLElement) => Built> = {
     return { tl };
   },
 
-  gym(root) {
+  gym(root, gsap) {
     const [forearm] = all(root, "[data-forearm]");
     const [arc] = all(root, "[data-arc]");
     const [rep] = all(root, "[data-rep]");
@@ -61,7 +63,7 @@ const builders: Record<ExhibitKind, (root: HTMLElement) => Built> = {
     return { tl, cleanup: () => rep && (rep.textContent = "1") };
   },
 
-  agents(root) {
+  agents(root, gsap) {
     const cards = all(root, "[data-card]");
     const handoff = all(root, "[data-handoff]");
     const n = cards.length;
@@ -81,7 +83,7 @@ const builders: Record<ExhibitKind, (root: HTMLElement) => Built> = {
     return { tl, cleanup: () => gsap.set(cards, { clearProps: "transform,opacity" }) };
   },
 
-  mcp(root) {
+  mcp(root, gsap) {
     const down = all(root, "[data-packet-down]");
     const up = all(root, "[data-packet-up]");
     const tl = gsap.timeline({ paused: true, repeat: -1 });
@@ -98,21 +100,23 @@ export function ExhibitMotion({ kind, children }: { kind: ExhibitKind; children:
   const timeline = useRef<gsap.core.Timeline | null>(null);
   const visible = useRef(false);
   const inView = useInView(root, "120px");
+  const paused = useMotionPaused();
+  const active = inView && !paused; // plays only on screen, and never after "Pause animations"
 
   useEffect(() => {
-    visible.current = inView;
+    visible.current = active;
     const tl = timeline.current;
     if (!tl) return;
-    if (inView) tl.play();
+    if (active) tl.play();
     else tl.pause();
-  }, [inView]);
+  }, [active]);
 
-  useGSAP(
-    () => {
+  useGsapEffect(
+    ({ gsap }) => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         if (!root.current) return;
-        const { tl, cleanup } = builders[kind](root.current);
+        const { tl, cleanup } = builders[kind](root.current, gsap);
         timeline.current = tl;
         if (visible.current) tl.play();
         return () => {
@@ -122,7 +126,8 @@ export function ExhibitMotion({ kind, children }: { kind: ExhibitKind; children:
       });
       return () => mm.revert();
     },
-    { scope: root, dependencies: [kind] },
+    [kind],
+    root,
   );
 
   return <div ref={root}>{children}</div>;

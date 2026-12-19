@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import { agentSimulator as c } from "@/data/playground";
 import { DemoHeader } from "./DemoHeader";
 
@@ -36,7 +37,7 @@ export function AgentSimulator() {
 
       <ol className="relative space-y-3 border-l border-line pl-5" aria-live={stepping ? "polite" : undefined}>
         {c.steps.slice(0, shown).map((s, i) => (
-          <motion.li
+          <m.li
             key={s.kind}
             initial={stepping && !reduced ? { opacity: 0, y: 8 } : false}
             animate={{ opacity: 1, y: 0 }}
@@ -53,7 +54,7 @@ export function AgentSimulator() {
             />
             <p className="font-mono text-xs tracking-wide text-mute uppercase">{s.kind}</p>
             <p className={"code" in s && s.code ? "mt-0.5 font-mono text-sm text-ice" : "mt-0.5 text-sm text-ink"}>{s.text}</p>
-          </motion.li>
+          </m.li>
         ))}
       </ol>
 

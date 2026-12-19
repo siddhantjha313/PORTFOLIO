@@ -49,7 +49,7 @@ export function Section({
               {title && (
                 <h2
                   id={headingId}
-                  className="font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-ink"
+                  className="font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance text-ink"
                 >
                   {title.before}
                   {title.accent && (

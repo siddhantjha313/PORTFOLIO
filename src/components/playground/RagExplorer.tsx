@@ -40,6 +40,7 @@ export function RagExplorer() {
         <input
           id={`${uid}-q`}
           type="text"
+          name="question"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           autoComplete="off"

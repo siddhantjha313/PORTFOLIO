@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -14,4 +14,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// MDX case studies (src/content/projects/*.mdx), imported by app/projects/[slug]/page.tsx.
+const withMDX = createMDX({});
+
+export default withMDX(nextConfig);

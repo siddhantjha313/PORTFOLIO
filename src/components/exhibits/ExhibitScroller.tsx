@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { jumpTo } from "@/lib/scroll";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { useGsapEffect } from "@/lib/gsap";
 
 /**
  * Pinned horizontal scroll for the Exhibit Hall. The server markup is a vertical stack (works
@@ -16,8 +16,8 @@ export function ExhibitScroller({ children }: { children: ReactNode }) {
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
+  useGsapEffect(
+    ({ gsap, ScrollTrigger }) => {
       const mm = gsap.matchMedia();
 
       mm.add(PIN_QUERY, () => {
@@ -69,7 +69,8 @@ export function ExhibitScroller({ children }: { children: ReactNode }) {
         mm.revert();
       };
     },
-    { scope: viewport },
+    [],
+    viewport,
   );
 
   return (

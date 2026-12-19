@@ -33,10 +33,10 @@ export const themeInitScript = `(function(){var c;try{c=localStorage.getItem(${J
 
 /**
  * Inline head script for the boot sequence: on the first visit of a session, with motion allowed,
- * it adds `boot` to <html> before first paint so the overlay shows from the first frame.
- * Without JavaScript the class is never added, so the overlay never appears. It also adds `js`, which
+ * on the home page it adds `boot` to <html> before first paint so the status-log sequence starts from the first frame.
+ * Without JavaScript the class is never added, so the log shows its final state. It also adds `js`, which
  * gates CSS-only entrances (kinetic headline) so no-JS visitors get static text.
  */
-export const bootInitScript = `(function(){document.documentElement.classList.add("js");try{if(!sessionStorage.getItem(${JSON.stringify(
+export const bootInitScript = `(function(){document.documentElement.classList.add("js");try{if(location.pathname==="/"&&!sessionStorage.getItem(${JSON.stringify(
   BOOT_SESSION_KEY,
 )})&&!window.matchMedia(${JSON.stringify(REDUCED_MOTION_QUERY)}).matches){document.documentElement.classList.add("boot")}}catch(e){}})();`;
