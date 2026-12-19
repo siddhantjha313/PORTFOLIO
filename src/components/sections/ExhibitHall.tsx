@@ -5,12 +5,19 @@ import { RagJudgeExhibit } from "@/components/exhibits/RagJudgeExhibit";
 import { GymTrackerExhibit } from "@/components/exhibits/GymTrackerExhibit";
 import { JobAgentsExhibit } from "@/components/exhibits/JobAgentsExhibit";
 import { McpWorkflowExhibit } from "@/components/exhibits/McpWorkflowExhibit";
+import { ExhibitScroller } from "@/components/exhibits/ExhibitScroller";
+import { ExhibitMotion } from "@/components/exhibits/ExhibitMotion";
 import { copy, eyebrowFor, pendingLink, ui } from "@/data/meta";
 import { featuredProjects, otherProjects } from "@/data/projects";
 import type { Project } from "@/data/types";
 import { isTodo } from "@/lib/todo";
 
 function figureFor(p: Project) {
+  if (!p.exhibit) return null;
+  return <ExhibitMotion kind={p.exhibit}>{staticFigure(p)}</ExhibitMotion>;
+}
+
+function staticFigure(p: Project) {
   const title = `${ui.labels.illustration}: ${p.title}`;
   switch (p.exhibit) {
     case "rag":
@@ -33,10 +40,12 @@ export function ExhibitHall() {
         <p className="max-w-[60ch] text-lg text-mute">{copy.exhibits.lead}</p>
       </Section>
 
-      <div className="exhibit-track mt-12 flex flex-col gap-20">
-        {featuredProjects.map((p, i) => (
-          <ExhibitFrame key={p.slug} project={p} index={i} figure={figureFor(p)} />
-        ))}
+      <div className="mt-12">
+        <ExhibitScroller>
+          {featuredProjects.map((p, i) => (
+            <ExhibitFrame key={p.slug} project={p} index={i} figure={figureFor(p)} />
+          ))}
+        </ExhibitScroller>
       </div>
 
       <div className="mx-auto mt-20 max-w-[1200px] px-5 md:px-8">

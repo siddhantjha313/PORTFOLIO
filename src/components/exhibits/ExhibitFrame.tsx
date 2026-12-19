@@ -9,7 +9,10 @@ import { isTodo } from "@/lib/todo";
 export function ExhibitFrame({ project, index, figure }: { project: Project; index: number; figure: ReactNode }) {
   const id = `exhibit-${project.slug}`;
   return (
-    <article aria-labelledby={id} className="exhibit-panel">
+    <article
+      aria-labelledby={id}
+      className="group-data-pinned/hall:flex group-data-pinned/hall:h-svh group-data-pinned/hall:w-full group-data-pinned/hall:shrink-0 group-data-pinned/hall:items-center group-data-pinned/hall:pt-16"
+    >
       <div className="mx-auto grid h-full max-w-[1200px] grid-cols-12 items-center gap-x-6 gap-y-10 px-5 md:px-8">
         <div className="col-span-12 md:col-span-6 lg:col-span-5">
           <p className="font-mono text-xs tracking-[0.14em] text-mute uppercase">
