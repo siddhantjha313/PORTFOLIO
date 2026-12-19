@@ -58,3 +58,25 @@ test("boot sequence plays in the hero log on a first visit and never covers the 
   await page.reload();
   await expect(page.locator("html")).not.toHaveClass(/\bboot\b/); // once per session
 });
+
+test("SEO surface: metadata, JSON-LD Person, OG image, robots, sitemap", async ({ page, request }) => {
+  await prepare(page);
+  await page.goto("/");
+  await expect(page).toHaveTitle(/Siddhant Jha/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.+/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+
+  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
+  expect(ld["@type"]).toBe("Person");
+  expect(ld.name).toBe("Siddhant Jha");
+  expect(ld).not.toHaveProperty("telephone");
+  expect(ld.sameAs.length).toBeGreaterThanOrEqual(2);
+
+  const og = await request.get("/opengraph-image");
+  expect(og.status()).toBe(200);
+  expect(og.headers()["content-type"]).toBe("image/png");
+  expect((await request.get("/robots.txt")).status()).toBe(200);
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const p of featuredProjects) expect(sitemap).toContain(`/projects/${p.slug}`);
+});

@@ -1,6 +1,12 @@
 import type { MetadataRoute } from "next";
+import { featuredProjects } from "@/data/projects";
+import { siteUrl } from "@/lib/seo";
 
-// Stub created in Phase 0; real entries (home + case studies) are added in Phase 8.
+/** Home plus one case study per featured project. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [];
+  const base = siteUrl();
+  return [
+    { url: `${base}/`, changeFrequency: "monthly", priority: 1 },
+    ...featuredProjects.map((p) => ({ url: `${base}/projects/${p.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
+  ];
 }

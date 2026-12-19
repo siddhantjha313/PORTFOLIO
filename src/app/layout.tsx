@@ -4,6 +4,8 @@ import { ThemeProvider } from "@/components/shell/ThemeProvider";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { site, ui } from "@/data/meta";
 import { bootInitScript, themeInitScript } from "@/lib/theme";
+import { jsonLdScript, personJsonLd, siteUrl } from "@/lib/seo";
+import { profile } from "@/data/profile";
 import "./globals.css";
 
 // Fonts per CLAUDE.md. Unbounded loaded successfully through next/font/google (Phase 2 check),
@@ -19,10 +21,26 @@ const serif = Instrument_Serif({
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap" });
 
-// metadataBase, Open Graph and JSON-LD Person are added in Phase 8 once site.url is known.
+// URLs resolve against siteUrl(): site.url once set, else Vercel's production domain (see src/lib/seo.ts).
 export const metadata: Metadata = {
-  title: site.name,
+  metadataBase: new URL(siteUrl()),
+  title: { default: site.name, template: `%s` },
   description: site.description,
+  applicationName: site.shortName,
+  authors: [{ name: profile.name, url: siteUrl() }],
+  creator: profile.name,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    siteName: site.shortName,
+    title: site.name,
+    description: site.description,
+    url: "/",
+    locale: "en_IN",
+  },
+  twitter: { card: "summary_large_image", title: site.name, description: site.description },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -43,6 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript + bootInitScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(personJsonLd()) }} />
       </head>
       <body>
         <a

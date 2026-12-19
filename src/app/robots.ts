@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/seo";
 
-// Stub created in Phase 0; sitemap URL and final rules are added in Phase 8.
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/" } };
+  return {
+    rules: { userAgent: "*", allow: "/", disallow: "/dev/" },
+    sitemap: `${siteUrl()}/sitemap.xml`,
+  };
 }
