@@ -164,6 +164,8 @@ Also added beyond the tree: `src/data/types.ts` (the PDF's "src/data/types" exce
 
 Exhibit Hall (Phase 5): `ExhibitScroller` pins and scrubs horizontally only when `(min-width: 768px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)` matches, and only then sets `data-pinned` (CSS turns the stack into a track). `ExhibitMotion` animates each server-rendered graphic toward its static final frame and plays only while in view. Skeleton loaders were deliberately not added: nothing loads asynchronously and every exhibit ships its final frame in HTML. Use a placeholder only for real screenshots via next/image later.
 
+Motion layer (Phase 4): `src/components/motion/NeuralField.tsx` (canvas implementation, loaded by `NetworkCanvas` with `next/dynamic` `ssr:false`) and `src/lib/scroll.ts` (shared Lenis-aware `scrollToId`/`jumpTo`) were added beyond the tree. The head script adds `html.js` (gates CSS-only entrances) and, on the first visit of a session with motion allowed, `html.boot`; the boot overlay is timed in CSS and hides itself even if hydration fails. Lenis applies `scroll-padding-top` itself, so never pass an extra -80 offset. Never wrap a pinned ScrollTrigger in `Reveal` (a transform breaks pinning). `Typewriter`, `Marquee` and `FastLane` are still stubs (not requested in Phase 4).
+
 Layout notes (Phase 3): the desktop section rail shows only at >= 1360px (narrower margins would overlap content); the mobile bottom dock shows below 768px; links to sections not yet built are omitted.
 
 Naming: components PascalCase, hooks start with `use`, data files lowercase nouns, one component per file, no default exports from data files.

@@ -182,3 +182,135 @@ html.theme-transition::view-transition-new(root) {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Lenis (smooth scroll): its recommended base rules. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ---------- Phase 4 motion layer (transform + opacity only; all static under reduced motion) ---------- */
+
+/* Kinetic headline: words rise out of a mask. Needs JS (html.js) so no-JS visitors get plain text. */
+.kinetic-mask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  vertical-align: top;
+  padding-bottom: 0.06em;
+}
+.kinetic-word {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js .kinetic-word {
+    animation: kinetic-rise 0.7s var(--ease-out-soft) both;
+    animation-delay: calc(80ms + var(--i, 0) * 55ms);
+  }
+  /* While the boot intro plays, the headline waits for it. */
+  html.js.boot .kinetic-word {
+    animation-delay: calc(1900ms + var(--i, 0) * 55ms);
+  }
+}
+@keyframes kinetic-rise {
+  from {
+    transform: translateY(105%);
+    opacity: 0;
+  }
+}
+
+/* Reveal on scroll. Only elements JS marked as below the fold are ever hidden. */
+[data-reveal] {
+  transition:
+    opacity 0.6s var(--ease-out-soft) var(--reveal-delay, 0ms),
+    transform 0.6s var(--ease-out-soft) var(--reveal-delay, 0ms);
+}
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Boot intro: hidden unless the head script set html.boot. Timed in CSS and fades itself out. */
+.boot-overlay {
+  display: none;
+}
+html.boot .boot-overlay {
+  display: flex;
+  animation: boot-out 0.35s var(--ease-out-soft) 1.6s forwards;
+}
+.boot-line {
+  animation: boot-line 0.32s var(--ease-out-soft) both;
+  animation-delay: calc(120ms + var(--i, 0) * 380ms);
+}
+.boot-bar {
+  transform-origin: left;
+  animation: boot-bar 1.45s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+@keyframes boot-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes boot-line {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes boot-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Scroll progress: CSS scroll-driven animation (no JS). Hidden where unsupported or reduced motion. */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      display: block;
+      transform-origin: left;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Command palette entrance (opacity + transform; instant under reduced motion via the global rule). */
+dialog.palette {
+  transition:
+    opacity 0.2s var(--ease-out-soft),
+    transform 0.2s var(--ease-out-soft),
+    overlay 0.2s allow-discrete,
+    display 0.2s allow-discrete;
+}
+dialog.palette:not([open]) {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+@starting-style {
+  dialog.palette[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}

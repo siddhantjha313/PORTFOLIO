@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif, JetBrains_Mono, Unbounded } from "next/font/google";
 import { ThemeProvider } from "@/components/shell/ThemeProvider";
 import { site, ui } from "@/data/meta";
-import { themeInitScript } from "@/lib/theme";
+import { bootInitScript, themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 // Fonts per CLAUDE.md. Unbounded loaded successfully through next/font/google (Phase 2 check),
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript + bootInitScript }} />
       </head>
       <body>
         <a

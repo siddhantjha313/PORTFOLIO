@@ -216,3 +216,30 @@ export const exhibitCopy = {
     pendingNote: "The verified value appears here once measured.",
   },
 } as const;
+
+/** Hero stat strip. Every value is counted from the data layer, so it is always true. */
+export const statLabels = {
+  projects: "projects built",
+  featured: "systems explained below",
+  certifications: "IBM certifications",
+  graduating: "graduating",
+} as const;
+
+export const paletteCopy = {
+  title: "Command palette",
+  hint: "Press Ctrl K (⌘ K on Mac) to jump anywhere.",
+  trigger: "Search",
+  close: "Close",
+  groups: { sections: "Sections", projects: "Projects", actions: "Actions" },
+  actions: {
+    toggleTheme: "Toggle theme",
+    copyEmail: "Copy email",
+    email: "Send an email",
+    github: "Open GitHub",
+    linkedin: "Open LinkedIn",
+  },
+  done: { copied: "Email copied", theme: "Theme changed" },
+  instructions: "Use the arrow keys to move, Enter to choose, Escape to close.",
+} as const;
+
+export const bootCopy = { label: "Intro", skipHint: "Press any key or click to skip" } as const;

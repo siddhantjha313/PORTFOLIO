@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { jumpTo } from "@/lib/scroll";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 /**
@@ -46,7 +47,7 @@ export function ExhibitScroller({ children }: { children: ReactNode }) {
           const i = panels.findIndex((p) => p.contains(e.target as Node));
           if (!st || i < 0 || panels.length < 2) return;
           const top = st.start + (st.end - st.start) * (i / (panels.length - 1));
-          if (Math.abs(window.scrollY - top) > 2) window.scrollTo({ top, behavior: "instant" });
+          if (Math.abs(window.scrollY - top) > 2) jumpTo(top);
         };
         vp.addEventListener("focusin", onFocusIn);
 

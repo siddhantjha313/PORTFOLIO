@@ -1,7 +1,8 @@
 import { nav } from "@/data/meta";
+import { CommandPalette } from "./CommandPalette";
 import { ThemeToggle } from "./ThemeToggle";
 
-/** Fixed top bar: brand, key section links (md+), theme toggle. Works without JavaScript except the toggle. */
+/** Fixed top bar: brand, key section links (md+), theme toggle. Works without JavaScript except the toggle and the command palette. */
 export function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-[color-mix(in_oklab,var(--bg)_84%,transparent)] backdrop-blur-md">
@@ -24,7 +25,10 @@ export function Nav() {
             ))}
           </ul>
         </nav>
-        <ThemeToggle compact />
+        <div className="flex items-center gap-2">
+          <CommandPalette />
+          <ThemeToggle compact />
+        </div>
       </div>
     </header>
   );
