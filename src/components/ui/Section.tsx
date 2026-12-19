@@ -9,13 +9,22 @@ type SectionProps = {
   title?: { before?: string; accent?: string; after?: string };
   children?: ReactNode;
   className?: string;
+  /** Render as a plain block inside another section (e.g. the Exhibit Hall header). */
+  as?: "section" | "div";
+  /** Override the heading id (defaults to `${id}-title`). */
+  headingId?: string;
 };
 
 /** Page section: anchor id, labelled heading, and the 12-column layout container. */
-export function Section({ id, eyebrow, title, children, className }: SectionProps) {
-  const headingId = `${id}-title`;
+export function Section({ id, eyebrow, title, children, className, as = "section", headingId: hid }: SectionProps) {
+  const headingId = hid ?? `${id}-title`;
+  const Tag = as;
   return (
-    <section id={id} aria-labelledby={title ? headingId : undefined} className={cn("py-24 md:py-32", className)}>
+    <Tag
+      id={as === "section" ? id : undefined}
+      aria-labelledby={as === "section" && title ? headingId : undefined}
+      className={cn("py-24 md:py-32", className)}
+    >
       <div className="mx-auto grid max-w-[1200px] grid-cols-12 gap-x-6 px-5 md:px-8">
         {(eyebrow || title) && (
           <header className="col-span-12 mb-10 md:col-span-10">
@@ -39,6 +48,6 @@ export function Section({ id, eyebrow, title, children, className }: SectionProp
         )}
         <div className="col-span-12">{children}</div>
       </div>
-    </section>
+    </Tag>
   );
 }

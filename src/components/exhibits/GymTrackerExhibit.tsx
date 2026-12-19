@@ -1,5 +1,11 @@
-// Exhibit 2: AI Gym Tracker skeleton rep animation, labelled Illustration.
-// Stub created in Phase 0; implemented in Phase 5.
-export function GymTrackerExhibit() {
-  return null;
+import { SkeletonRep } from "@/components/viz/SkeletonRep";
+import { exhibitCopy } from "@/data/meta";
+import { ExhibitFigure } from "./ExhibitFigure";
+
+export function GymTrackerExhibit({ title }: { title: string }) {
+  return (
+    <ExhibitFigure caption={exhibitCopy.gym.caption}>
+      <SkeletonRep title={title} />
+    </ExhibitFigure>
+  );
 }

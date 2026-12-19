@@ -1,5 +1,64 @@
-// Hero: who, role, proof, action.
-// Stub created in Phase 0; implemented in Phase 3.
+import { Boot } from "@/components/shell/Boot";
+import { Button } from "@/components/ui/Button";
+import { copy, ui } from "@/data/meta";
+import { profile } from "@/data/profile";
+import { resumeAvailable } from "@/lib/resume";
+
 export function Hero() {
-  return null;
+  const github = profile.links.find((l) => l.label === "GitHub");
+  const hasResume = resumeAvailable();
+
+  return (
+    <section id="hero" aria-labelledby="hero-title" className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden pt-28 pb-14 md:pb-20">
+      <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10" />
+      <div className="mx-auto grid w-full max-w-[1200px] grid-cols-12 gap-x-6 px-5 md:px-8">
+        <div className="col-span-12 mb-10 flex flex-wrap items-end justify-between gap-6">
+          <p className="font-mono text-xs tracking-[0.14em] text-mute uppercase">{copy.hero.eyebrow}</p>
+          <Boot />
+        </div>
+
+        <h1 id="hero-title" className="col-span-12">
+          <span className="mb-5 block font-display text-[clamp(1.15rem,2.4vw,1.6rem)] font-semibold tracking-[-0.02em] text-ink">
+            {profile.name}
+          </span>
+          <span className="block font-display text-[clamp(2.05rem,8.2vw,6.6rem)] leading-[0.96] font-bold tracking-[-0.045em] text-balance text-ink">
+            {profile.headline.before}{" "}
+            <em className="font-serif font-normal tracking-[-0.01em] italic">{profile.headline.accent}</em>
+            {profile.headline.after}
+          </span>
+        </h1>
+
+        <p className="col-span-12 mt-6 max-w-[60ch] font-mono text-sm text-mute md:col-span-8">{profile.role}</p>
+
+        <div className="col-span-12 mt-8 flex flex-wrap gap-3">
+          <Button variant="primary" href="#exhibits">
+            {ui.buttons.enterLab}
+          </Button>
+          {/* TODO(you): add public/resume.pdf; the button turns into a download with no code change. */}
+          {hasResume ? (
+            <Button href={profile.resumePath}>{ui.buttons.resume}</Button>
+          ) : (
+            <Button disabled>{ui.buttons.resumeUnavailable}</Button>
+          )}
+          {github && (
+            <Button href={github.href} external>
+              {ui.buttons.github}
+            </Button>
+          )}
+        </div>
+
+        <div className="col-span-12 mt-14 border-t border-line pt-6">
+          <h2 className="mb-4 font-mono text-xs tracking-[0.14em] text-mute uppercase">{copy.hero.proofLabel}</h2>
+          <ol className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+            {profile.proofPoints.map((p, i) => (
+              <li key={p} className="flex gap-3 text-sm leading-snug text-ink">
+                <span className="font-mono text-xs text-accent-text tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span>{p}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
 }

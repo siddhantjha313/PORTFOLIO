@@ -1,5 +1,68 @@
-// Pinned horizontal-scroll container for the four featured exhibits (vertical stack on mobile/reduced motion).
-// Stub created in Phase 0; implemented in Phase 5.
+import { Section } from "@/components/ui/Section";
+import { Button } from "@/components/ui/Button";
+import { ExhibitFrame } from "@/components/exhibits/ExhibitFrame";
+import { RagJudgeExhibit } from "@/components/exhibits/RagJudgeExhibit";
+import { GymTrackerExhibit } from "@/components/exhibits/GymTrackerExhibit";
+import { JobAgentsExhibit } from "@/components/exhibits/JobAgentsExhibit";
+import { McpWorkflowExhibit } from "@/components/exhibits/McpWorkflowExhibit";
+import { copy, eyebrowFor, pendingLink, ui } from "@/data/meta";
+import { featuredProjects, otherProjects } from "@/data/projects";
+import type { Project } from "@/data/types";
+import { isTodo } from "@/lib/todo";
+
+function figureFor(p: Project) {
+  const title = `${ui.labels.illustration}: ${p.title}`;
+  switch (p.exhibit) {
+    case "rag":
+      return <RagJudgeExhibit steps={p.exhibitSteps ?? []} title={title} />;
+    case "gym":
+      return <GymTrackerExhibit title={title} />;
+    case "agents":
+      return <JobAgentsExhibit lanes={p.exhibitSteps ?? []} title={title} />;
+    case "mcp":
+      return <McpWorkflowExhibit title={title} />;
+    default:
+      return null;
+  }
+}
+
 export function ExhibitHall() {
-  return null;
+  return (
+    <section id="exhibits" aria-labelledby="exhibits-title" className="py-24 md:py-32">
+      <Section id="exhibits-intro" eyebrow={eyebrowFor("exhibits")} title={copy.exhibits.title} className="py-0 md:py-0" headingId="exhibits-title" as="div">
+        <p className="max-w-[60ch] text-lg text-mute">{copy.exhibits.lead}</p>
+      </Section>
+
+      <div className="exhibit-track mt-12 flex flex-col gap-20">
+        {featuredProjects.map((p, i) => (
+          <ExhibitFrame key={p.slug} project={p} index={i} figure={figureFor(p)} />
+        ))}
+      </div>
+
+      <div className="mx-auto mt-20 max-w-[1200px] px-5 md:px-8">
+        <h3 className="mb-4 font-mono text-xs tracking-[0.14em] text-mute uppercase">{copy.exhibits.alsoBuilt}</h3>
+        <ul className="divide-y divide-line border-y border-line">
+          {otherProjects.map((p) => (
+            <li key={p.slug} className="grid gap-3 py-5 md:grid-cols-12 md:items-center">
+              <p className="font-display text-lg font-semibold tracking-tight text-ink md:col-span-3">{p.title}</p>
+              <p className="text-mute md:col-span-6">{p.tagline}</p>
+              <div className="flex flex-wrap gap-2 md:col-span-3 md:justify-end">
+                {p.links.map((l) =>
+                  isTodo(l.href) ? (
+                    <Button key={l.label} disabled className="min-h-11 px-4 text-sm">
+                      {pendingLink(l.label)}
+                    </Button>
+                  ) : (
+                    <Button key={l.label} href={l.href} external className="min-h-11 px-4 text-sm">
+                      {l.label}
+                    </Button>
+                  ),
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
 }

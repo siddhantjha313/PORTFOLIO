@@ -52,6 +52,7 @@ export const ui = {
   },
   boot: {
     lines: ["loading retrieval index...", "judge calibrated...", "online"],
+    ok: "ok",
     skip: "Skip intro",
   },
   palette: {
@@ -77,4 +78,141 @@ export const lighthouse = {
   accessibility: "TODO(measure)",
   bestPractices: "TODO(measure)",
   seo: "TODO(measure)",
+} as const;
+
+/** Two-digit section number for eyebrows, from the order above (e.g. "03"). */
+export function sectionNumber(id: SectionId): string {
+  return String(sections.findIndex((s) => s.id === id) + 1).padStart(2, "0");
+}
+
+/** Eyebrow text for a section, e.g. "03 / Skill Map". */
+export function eyebrowFor(id: SectionId): string {
+  return `${sectionNumber(id)} / ${sections.find((s) => s.id === id)?.label ?? ""}`;
+}
+
+export const nav = {
+  brand: "Siddhant Jha",
+  primaryLabel: "Primary",
+  links: [
+    { id: "exhibits", label: "Work" },
+    { id: "eval-lab", label: "Eval Lab" },
+    { id: "journey", label: "Journey" },
+    { id: "contact", label: "Contact" },
+  ],
+  railLabel: "Sections",
+  dockLabel: "Jump to section",
+  dock: [
+    { id: "hero", label: "Home" },
+    { id: "skills", label: "Skills" },
+    { id: "exhibits", label: "Work" },
+    { id: "journey", label: "Journey" },
+    { id: "contact", label: "Contact" },
+  ],
+} as const satisfies { links: readonly { id: SectionId; label: string }[]; dock: readonly { id: SectionId; label: string }[] } & Record<string, unknown>;
+
+/** Label for a link the user has not supplied yet. */
+export const pendingLink = (label: string) => `${label} (coming soon)`;
+
+export const copy = {
+  hero: {
+    eyebrow: "The Intelligence Lab",
+    status: "online",
+    proofLabel: "What I have built",
+    factsLabel: "Quick facts",
+  },
+  about: {
+    title: { before: "Learning by", accent: "building", after: "." },
+    body: [
+      "I'm a B.Tech CSE (AI/ML) student at KR Mangalam University in Gurugram, graduating in 2027.",
+      "I build LLM systems: a retrieval pipeline whose answers are graded by an LLM judge, two agents that automate job applications, and n8n workflows connected to Claude through MCP. I also ship full-stack apps, like Workboard, a MERN task manager live on Railway.",
+      "As a Data Analyst Intern at Elevance, I explored Google Play Store data with Pandas, NumPy, Matplotlib and Seaborn.",
+    ],
+    facts: {
+      education: "Education",
+      location: "Based in",
+      openTo: "Open to",
+      experience: "Experience",
+    },
+  },
+  skills: {
+    title: { before: "The stack,", accent: "honestly", after: "." },
+    lead: "Ordered by what 2027 AI roles ask for most. Levels are self-assessed.",
+    legend: {
+      "hands-on": "shipped in a project",
+      building: "used in a project, still deepening",
+      exploring: "studying, not yet shipped",
+    },
+    usedIn: "Used in",
+  },
+  exhibits: {
+    title: { before: "Four systems,", accent: "explained", after: "." },
+    lead: "Each exhibit shows how one project works. The moving diagrams are illustrations, not screenshots.",
+    exhibitLabel: "Exhibit",
+    stackLabel: "Stack",
+    linksLabel: "Links",
+    proofLabel: "Measured",
+    alsoBuilt: "Also built",
+  },
+  evalLab: {
+    title: { before: "Measured, not", accent: "guessed", after: "." },
+    lead: "The flagship RAG pipeline is graded by an LLM judge, and the judge itself is checked before its scores are trusted.",
+    kappaTitle: "Why Cohen's kappa",
+    kappaBody:
+      "Kappa measures how far two raters agree beyond what chance alone would produce: 1 is perfect agreement, 0 is no better than chance. A judge with low agreement is not trusted to grade anything.",
+    stepsTitle: "How a judge is validated",
+    steps: [
+      "The judge grades a set of answers.",
+      "Its grades are compared with reference labels for the same answers.",
+      "Cohen's kappa summarises the agreement.",
+    ],
+  },
+  journey: {
+    title: { before: "The", accent: "journey", after: "." },
+    kinds: { education: "Education", experience: "Experience", certification: "Certification" },
+  },
+  resume: {
+    title: { before: "Resume, on", accent: "one", after: " page." },
+    lead: "Everything a recruiter needs, readable right here.",
+    download: "Download PDF",
+    copy: "Copy as text",
+    copied: "Copied to clipboard",
+    headings: {
+      education: "Education",
+      experience: "Experience",
+      projects: "Projects",
+      certifications: "Certifications",
+      skills: "Hands-on skills",
+      contact: "Contact",
+    },
+  },
+  contact: {
+    title: { before: "Have an idea worth", accent: "building", after: "?" },
+    lead: "I'm open to fresher and internship roles in AI/ML, Generative AI, LLM engineering, full-stack and data science, remote or in Delhi NCR.",
+    copyEmail: "Copy email",
+    copied: "Email copied",
+  },
+  footer: {
+    copyright: "© 2026 Siddhant Jha",
+    built: "Built with Next.js and Claude Code.",
+    honesty: "Diagrams are illustrations. Playground demos are simulated.",
+  },
+} as const;
+
+/** Labels inside the four exhibit motion graphics. */
+export const exhibitCopy = {
+  rag: {
+    tokens: ["The", "answer", "is", "built", "from", "retrieved", "passages,", "then", "graded."],
+    streamLabel: "Generated answer (illustration)",
+  },
+  gym: {
+    angleLabel: "Elbow angle",
+    repLabel: "Rep",
+    caption: "Illustration of the idea, not footage of the app.",
+  },
+  agents: { seeker: "JobSeeker", submitter: "JobSubmitter", card: "Role", logged: "Application logged" },
+  mcp: { claude: "Claude", bridge: "MCP", n8n: "n8n", workflow: "Workflow" },
+  kappa: {
+    pending: "Measurement pending",
+    pendingNote: "The verified value appears here once measured.",
+  },
 } as const;

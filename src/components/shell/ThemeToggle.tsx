@@ -38,7 +38,7 @@ function SystemIcon() {
 
 const ICONS: Record<ThemeChoice, () => React.JSX.Element> = { light: SunIcon, dark: MoonIcon, system: SystemIcon };
 
-export function ThemeToggle({ className }: { className?: string }) {
+export function ThemeToggle({ className, compact = false }: { className?: string; compact?: boolean }) {
   const { choice, setChoice } = useTheme();
   const reduceMotion = useReducedMotion();
   // The thumb only springs after a user action, so it never animates while hydrating.
@@ -109,7 +109,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           );
         })}
       </div>
-      <span className="font-mono text-xs tracking-wide text-mute uppercase" aria-hidden="true">
+      <span className={cn("font-mono text-xs tracking-wide text-mute uppercase", compact && "hidden lg:inline")} aria-hidden="true">
         {ui.theme.options[choice]}
       </span>
     </div>

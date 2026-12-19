@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif, JetBrains_Mono, Unbounded } from "next/font/google";
 import { ThemeProvider } from "@/components/shell/ThemeProvider";
-import { site } from "@/data/meta";
+import { site, ui } from "@/data/meta";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -24,6 +24,14 @@ export const metadata: Metadata = {
   description: site.description,
 };
 
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f1ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1015" },
+  ],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-theme is set by the inline script before paint, so the server markup cannot match it.
@@ -36,6 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
+        <a
+          href="#main"
+          className="sr-only z-[70] rounded-full bg-accent-fill px-5 py-3 font-medium text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          {ui.skipToContent}
+        </a>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
