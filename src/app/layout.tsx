@@ -1,10 +1,43 @@
-// Fonts (Phase 2), metadata from src/data/meta.ts and JSON-LD Person (Phase 8) are added later.
+import type { Metadata } from "next";
+import { Geist, Instrument_Serif, JetBrains_Mono, Unbounded } from "next/font/google";
+import { ThemeProvider } from "@/components/shell/ThemeProvider";
+import { site } from "@/data/meta";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
+
+// Fonts per CLAUDE.md. Unbounded loaded successfully through next/font/google (Phase 2 check),
+// so the Bricolage Grotesque fallback is only listed in the CSS font stack.
+const display = Unbounded({ subsets: ["latin"], variable: "--font-unbounded", display: "swap" });
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap" });
+
+// metadataBase, Open Graph and JSON-LD Person are added in Phase 8 once site.url is known.
+export const metadata: Metadata = {
+  title: site.name,
+  description: site.description,
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    // data-theme is set by the inline script before paint, so the server markup cannot match it.
+    <html
+      lang={site.locale}
+      suppressHydrationWarning
+      className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

@@ -26,9 +26,12 @@ The old single-file HTML prototype is **discarded**: idea reference only. Never 
 | `--accent-fill` | `#C8FF3E` | `#C8FF3E` | Lime as a fill, with dark text on both themes |
 | `--accent-text` | `#C8FF3E` | `#3F6B00` | Lime as text (dark) / deep green text (light) |
 | `--ice` | `#7FD4FF` | `#0B6FA4` | Secondary accent: links and diagram flow |
+| `--on-accent` | `#0E1015` | `#14161B` | Derived (Phase 2): label text on lime fill |
+| `--accent-border` | `#C8FF3E` | `#14161B` | Derived (Phase 2): lime button border (light needs a visible border; ink used) |
 
 - **Token rename (decided 2026-12-20):** the PDF's dark table calls the lime accent `--lime`. That is the same token under an older name. The code uses only `--accent-fill` and `--accent-text` in both themes; never define `--lime`.
-- Text on lime fill: `#0E1015` in dark (16.16:1), `#14161B` in light (15.37:1).
+- Text on lime fill: `#0E1015` in dark (16.16:1), `#14161B` in light (15.37:1), as `--on-accent`.
+- Token values live only in `src/app/globals.css`. `npm run check:contrast` (and `tests/unit/contrast.test.ts`) parses that file and fails below 4.5:1 text / 3:1 control borders, and if the no-JS dark fallback drifts from the dark block. `/dev/tokens` (dev only, 404 in production) shows every token and pair in both themes.
 - Lime is used sparingly: one focus per screen.
 - Light theme lime buttons need a visible 1px `--line-strong` or `--ink` border (lime vs light bg is only 1.04:1).
 - Measured contrast (WCAG 2.x), dark / light: ink on bg 16.16 / 16.04; ink on surface 14.77 / 17.20; mute on bg 7.25 / 5.60; mute on surface 6.63 / 6.00; accent text on bg 16.16 / 5.62; accent text on surface 14.77 / 6.02; ice on bg 11.57 / 4.87; ice on surface 10.57 / 5.22; dark text on lime fill 16.16 / 15.37; line-strong on bg/surface 4.00 / 3.66 dark, 3.96 / 4.25 light. Targets: 4.5 text, 3.0 controls.
@@ -56,6 +59,7 @@ The old single-file HTML prototype is **discarded**: idea reference only. Never 
 | Mono | JetBrains Mono | Labels, status bar, code, boot log |
 
 - Load with `next/font/google`; names use underscores (`Instrument_Serif`, `JetBrains_Mono`).
+- **Phase 2 result:** all four load and self-host, including **Unbounded** (no fallback needed). CSS variables: `--font-unbounded`, `--font-instrument-serif`, `--font-geist`, `--font-jetbrains-mono`; Tailwind: `font-display`, `font-serif`, `font-sans`, `font-mono`.
 - **Fallback rule:** Unbounded is unconfirmed on Google Fonts. Test the import. If it fails, use Bricolage Grotesque **and tell the user**. If Geist is unavailable, use IBM Plex Sans and tell the user. Confirm each of the four fonts exists in Phase 2.
 - **Never** use Inter, Roboto or Space Grotesk. No layout shift from fonts.
 
@@ -156,7 +160,7 @@ Create exactly this (the blueprint's root is `siddhant-portfolio/`; here the roo
 ```
 
 **Deviation from the PDF tree (Phase 0):** Next.js 16.5 builds with Turbopack, and its bundled docs (`node_modules/next/dist/docs/app/getting-started/css.md`) load Tailwind v4 through the `@tailwindcss/turbopack` loader in `next.config.ts`. `postcss.config.mjs` is only for webpack/Rspack builds, so it is not created. Next.js 16.5 has breaking changes: read `node_modules/next/dist/docs/` before using a Next API (see AGENTS.md).
-Also added beyond the tree: `AGENTS.md` (Next's own agent rules), `eslint.config.mjs`, `.npmrc` (`save-exact`), `.gitkeep` files in empty folders.
+Also added beyond the tree: `src/data/types.ts` (the PDF's "src/data/types" excerpt), `src/lib/contrast.ts`, `scripts/check-todos.ts`, `scripts/check-contrast.ts`, `src/app/dev/tokens/page.tsx` (dev only), `tests/unit/contrast.test.ts`, `tests/unit/theme.test.ts`, `AGENTS.md` (Next's own agent rules), `eslint.config.mjs`, `.npmrc` (`save-exact`), `.gitkeep` files in empty folders.
 
 Naming: components PascalCase, hooks start with `use`, data files lowercase nouns, one component per file, no default exports from data files.
 
@@ -189,6 +193,8 @@ Skills by phase: frontend-design (2, 3, 5); gsap-core, gsap-scrolltrigger, gsap-
 - **Weight:** no auto-playing video; canvas pauses when tab hidden; WebGL not used unless budget allows.
 
 ## Working rules
+
+- Scripts: `dev`, `build`, `lint`, `typecheck`, `test`, `e2e`, `check:todos` (manual, exits 1 while any TODO(you)/TODO(measure) remains), `check:contrast`.
 
 - After each change run `npm run build` and `npm test`; report real results, never estimates.
 - Palette: graphite, ivory, lime accent, icy blue secondary. Mobile first. Visible keyboard focus everywhere.

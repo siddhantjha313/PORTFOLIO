@@ -1,2 +1,182 @@
-/* Tokens (light/dark), grain, grid and reduced-motion rules are added in Phase 2. */
 @import "tailwindcss";
+
+/* ------------------------------------------------------------------------------------------
+   Design tokens — copied exactly from docs/BLUEPRINT.pdf Part 3 (see CLAUDE.md).
+   Light is the base (:root); dark applies via [data-theme="dark"] (set before paint by the
+   inline head script) or, without JavaScript, via prefers-color-scheme.
+   --on-accent and --accent-border are derived tokens (CLAUDE.md, Phase 2).
+   Every text pair is gated by `npm run check:contrast` (4.5:1 text, 3:1 control borders).
+   ------------------------------------------------------------------------------------------ */
+
+:root,
+[data-theme="light"] {
+  --bg: #f4f1ea;
+  --surface: #fbf9f4;
+  --line: #d9d4c7;
+  --line-strong: #7c7769;
+  --ink: #14161b;
+  --mute: #5a606c;
+  --accent-fill: #c8ff3e;
+  --accent-text: #3f6b00;
+  --on-accent: #14161b;
+  --accent-border: #14161b;
+  --ice: #0b6fa4;
+  --grain-opacity: 0.045;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0e1015;
+  --surface: #171a22;
+  --line: #262b36;
+  --line-strong: #6b7385;
+  --ink: #f1ece2;
+  --mute: #9aa0ad;
+  --accent-fill: #c8ff3e;
+  --accent-text: #c8ff3e;
+  --on-accent: #0e1015;
+  --accent-border: #c8ff3e;
+  --ice: #7fd4ff;
+  --grain-opacity: 0.06;
+  color-scheme: dark;
+}
+
+/* No-JS fallback: follow the OS. Must stay identical to the dark block (guarded by a unit test). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0e1015;
+    --surface: #171a22;
+    --line: #262b36;
+    --line-strong: #6b7385;
+    --ink: #f1ece2;
+    --mute: #9aa0ad;
+    --accent-fill: #c8ff3e;
+    --accent-text: #c8ff3e;
+    --on-accent: #0e1015;
+    --accent-border: #c8ff3e;
+    --ice: #7fd4ff;
+    --grain-opacity: 0.06;
+    color-scheme: dark;
+  }
+}
+
+/* Tailwind v4 theme: @theme (not @theme inline). Default palette removed so only tokens exist. */
+@theme {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-accent-border: var(--accent-border);
+  --color-ice: var(--ice);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: var(--font-unbounded), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-geist), "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --radius-card: 18px;
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* With plain @theme, --color-* resolve once at :root. Re-declaring them on every themed element
+   lets a nested [data-theme] (e.g. the dark panel on /dev/tokens) switch colours correctly. */
+[data-theme] {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-accent-border: var(--accent-border);
+  --color-ice: var(--ice);
+}
+
+/* `dark:` variant follows the resolved theme, and the OS when JavaScript is off. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ice);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--accent-fill);
+    color: var(--on-accent);
+  }
+}
+
+/* Film grain: CSS only (inline SVG noise, no image file), 4–6% opacity, adapts per theme. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Faint 1px grid (hero). Uses the decorative --line token, faded out with a mask. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--line) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--line) 70%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 20% 10%, #000 30%, transparent 80%);
+}
+
+/* Theme circular reveal (View Transitions). Scoped to theme switches only. */
+html.theme-transition::view-transition-old(root),
+html.theme-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Every animation honours reduced motion. Components also provide their own static states. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

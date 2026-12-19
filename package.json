@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "check:todos": "node scripts/check-todos.ts"
+    "check:todos": "node scripts/check-todos.ts",
+    "check:contrast": "node scripts/check-contrast.ts"
   },
   "dependencies": {
     "@gsap/react": "2.1.2",
