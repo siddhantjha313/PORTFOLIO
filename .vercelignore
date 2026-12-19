@@ -1,0 +1,13 @@
+# Never upload: the blueprint (contains a phone number), agent/tooling folders, local notes and test output.
+/docs
+/.claude
+/.agents
+/skills-lock.json
+/CLAUDE.md
+/AGENTS.md
+/test-results
+/playwright-report
+/.next
+/node_modules
+/tsconfig.tsbuildinfo
+.env*
