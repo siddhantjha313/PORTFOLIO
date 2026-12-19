@@ -1,6 +1,11 @@
 // Copy and sample data for the three AI Playground demos.
 // None of them call a model: every demo is labelled "Simulated" and says what it really does.
 
+export const playgroundCopy = {
+  title: { before: "AI", accent: "playground", after: "." },
+  lead: "Three small demos of ideas from my projects. None of them calls a model, and each says exactly what it does.",
+} as const;
+
 export const ragExplorer = {
   title: "RAG Explorer",
   simulated: true,
@@ -10,6 +15,10 @@ export const ragExplorer = {
   defaultQuestion: "How does chunk size affect retrieval?",
   retrievedHeading: "Retrieved passages",
   judgeHeading: "Judge score (simulated)",
+  judgeExplain: "Share of the question's key terms found in the retrieved passages.",
+  termsLabel: "Key terms",
+  matchesLabel: "matching terms",
+  rankLabel: "Rank",
   emptyState: "No passage shares words with the question. Keyword search cannot match synonyms; embeddings can.",
   corpus: [
     {
@@ -49,6 +58,12 @@ export const promptLab = {
     },
   ],
   criteria: "Pass = the answer is supported by the context, or correctly says the context is insufficient.",
+  run: "Run evals",
+  running: "Running…",
+  inputHeading: "Input",
+  pass: "Pass",
+  fail: "Fail",
+  passedOf: "passed",
   cases: [
     {
       input: "Context mentions FAISS. Q: Which index stores the vectors?",
@@ -79,11 +94,15 @@ export const agentSimulator = {
   defaultGoal: "Summarise common RAG failure modes",
   stepLimit: 6,
   next: "Next step",
+  stepThrough: "Step through",
+  stepCounter: "Step",
+  of: "of",
+  done: "Done: final answer reached within the step limit.",
   reset: "Reset",
   limitReached: "Step limit reached.",
   steps: [
     { kind: "Plan", text: "Search the notes, extract failure modes, then summarise." },
-    { kind: "Tool call", text: 'search_notes("RAG failure modes")' },
+    { kind: "Tool call", text: 'search_notes("RAG failure modes")', code: true },
     { kind: "Observation", text: "3 sample notes returned: poor chunking, missed retrieval, ungrounded answers." },
     { kind: "Validation", text: "Rule check: the summary must cite each note it uses." },
     {

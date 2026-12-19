@@ -166,6 +166,8 @@ Exhibit Hall (Phase 5): `ExhibitScroller` pins and scrubs horizontally only when
 
 Motion layer (Phase 4): `src/components/motion/NeuralField.tsx` (canvas implementation, loaded by `NetworkCanvas` with `next/dynamic` `ssr:false`) and `src/lib/scroll.ts` (shared Lenis-aware `scrollToId`/`jumpTo`) were added beyond the tree. The head script adds `html.js` (gates CSS-only entrances) and, on the first visit of a session with motion allowed, `html.boot`; the boot overlay is timed in CSS and hides itself even if hydration fails. Lenis applies `scroll-padding-top` itself, so never pass an extra -80 offset. Never wrap a pinned ScrollTrigger in `Reveal` (a transform breaks pinning). `Typewriter`, `Marquee` and `FastLane` are still stubs (not requested in Phase 4).
 
+Phase 6: added `src/components/playground/DemoHeader.tsx`, `src/components/viz/PipelineFlow.tsx`, `src/components/viz/EvalMotion.tsx`, `src/components/viz/LifecycleScrub.tsx`, `src/lib/retrieval.ts` (TF-IDF for the Simulated RAG Explorer) and `tests/unit/retrieval.test.ts`. The PDF's motion table says the lifecycle has "7 nodes"; the Master Prompt lists 6 stages, and it wins: 6 nodes. Every demo renders its complete result in the HTML; JS only replays it. Lighthouse tiles show "Not measured yet" until `lighthouse` in meta.ts holds measured values.
+
 Layout notes (Phase 3): the desktop section rail shows only at >= 1360px (narrower margins would overlap content); the mobile bottom dock shows below 768px; links to sections not yet built are omitted.
 
 Naming: components PascalCase, hooks start with `use`, data files lowercase nouns, one component per file, no default exports from data files.

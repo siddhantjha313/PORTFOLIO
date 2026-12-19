@@ -64,13 +64,44 @@ export const ui = {
 
 /** Under the Hood: lifecycle of this website (Master Prompt, signature idea 5). */
 export const lifecycle = [
-  { id: "request", label: "Request" },
-  { id: "edge-cache", label: "Edge cache" },
-  { id: "server-render", label: "Server render" },
-  { id: "static-html", label: "Static HTML" },
-  { id: "hydrate", label: "Hydrate islands" },
-  { id: "web-vitals", label: "Web Vitals" },
+  { id: "request", label: "Request", detail: "Your browser asks the hosting edge network for the page." },
+  {
+    id: "edge-cache",
+    label: "Edge cache",
+    detail: "The page is prebuilt, so the edge can answer from its cache with HTML, fonts and images. No code runs per visit.",
+  },
+  {
+    id: "server-render",
+    label: "Server render",
+    detail: "React Server Components rendered every section once, at build time, from typed data files. There is no database.",
+  },
+  {
+    id: "static-html",
+    label: "Static HTML",
+    detail: "The HTML already holds every word on this page, so it reads in full with JavaScript turned off.",
+  },
+  {
+    id: "hydrate",
+    label: "Hydrate islands",
+    detail: "Only small client islands load JavaScript: theme toggle, command palette, neural field, Exhibit Hall and the playground.",
+  },
+  {
+    id: "web-vitals",
+    label: "Web Vitals",
+    detail: "Loading speed, layout stability and responsiveness are checked with Lighthouse on the live site.",
+  },
 ] as const;
+
+/** Under the Hood section copy. Scores render only once measured (see `lighthouse`). */
+export const underTheHoodCopy = {
+  title: { before: "Under the", accent: "hood", after: "." },
+  lead: "How this page reached you. Scroll to follow one request through the stack.",
+  diagramLabel: "Request lifecycle of this website",
+  vitalsTitle: "Lighthouse, mobile",
+  vitalsPending: "Not measured yet",
+  vitalsNote: "Scores appear here only after a real Lighthouse run on the live site.",
+  vitalsLabels: { performance: "Performance", accessibility: "Accessibility", bestPractices: "Best practices", seo: "SEO" },
+} as const;
 
 /** Lighthouse scores are filled only with measured values (Phase 8). */
 export const lighthouse = {
@@ -165,6 +196,9 @@ export const copy = {
       "Its grades are compared with reference labels for the same answers.",
       "Cohen's kappa summarises the agreement.",
     ],
+    pipelineTitle: "The pipeline under evaluation",
+    pipelineLabel: "Illustration: RAG pipeline with an LLM judge and an agreement check",
+    agreementStep: "Agreement check (Cohen's kappa)",
   },
   journey: {
     title: { before: "The", accent: "journey", after: "." },

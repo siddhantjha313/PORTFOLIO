@@ -1,4 +1,4 @@
-// Composes the page in blueprint order. Playground and Under the Hood arrive in Phase 6.
+// Composes the page in blueprint order.
 import { Boot } from "@/components/shell/Boot";
 import { Nav } from "@/components/shell/Nav";
 import { ScrollProgress } from "@/components/shell/ScrollProgress";
@@ -18,7 +18,7 @@ import { Contact } from "@/components/sections/Contact";
 import { sections, type SectionId } from "@/data/meta";
 
 /** Sections that are built; the rail and dock only link to these. */
-const LIVE: SectionId[] = ["hero", "about", "skills", "exhibits", "eval-lab", "journey", "resume", "contact"];
+const LIVE: SectionId[] = ["hero", "about", "skills", "exhibits", "eval-lab", "playground", "under-the-hood", "journey", "resume", "contact"];
 
 export default function Page() {
   const railItems = sections.filter((s) => LIVE.includes(s.id)).map((s) => ({ id: s.id, label: s.label }));

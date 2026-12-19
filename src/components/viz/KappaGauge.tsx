@@ -14,7 +14,15 @@ export function KappaGauge({ metric }: { metric: Metric }) {
   return (
     <div className="flex flex-col items-center text-center">
       <svg viewBox="0 0 240 132" className="h-auto w-full max-w-[280px]" aria-hidden="true">
-        <path d={ARC} fill="none" className="stroke-line-strong" strokeWidth="10" strokeLinecap="round" strokeDasharray={measured ? undefined : "2 9"} />
+        {/* Pending: a thin dotted track, so it never reads as a partly filled gauge. */}
+        <path
+          d={ARC}
+          fill="none"
+          className={measured ? "stroke-line" : "stroke-line-strong"}
+          strokeWidth={measured ? 10 : 2}
+          strokeLinecap="round"
+          strokeDasharray={measured ? undefined : "0.5 7"}
+        />
         {measured && (
           <path
             data-kappa-fill
@@ -30,7 +38,7 @@ export function KappaGauge({ metric }: { metric: Metric }) {
         <text x="30" y="131" fontSize="10" textAnchor="middle" className="fill-mute font-mono">0</text>
         <text x="210" y="131" fontSize="10" textAnchor="middle" className="fill-mute font-mono">1</text>
       </svg>
-      <p className="-mt-12 font-mono text-xs tracking-wide text-mute uppercase">{metric.label}</p>
+      <p className="mt-3 max-w-[30ch] font-mono text-xs tracking-wide text-mute uppercase">{metric.label}</p>
       {measured ? (
         <p className="mt-1 font-display text-3xl font-bold text-ink tabular-nums">
           {metric.prefix}
