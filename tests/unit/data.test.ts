@@ -1,6 +1,137 @@
-import { describe, it } from "vitest";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { featuredProjects, projects } from "@/data/projects";
+import { profile } from "@/data/profile";
+import { skillGroups } from "@/data/skills";
+import { journey } from "@/data/journey";
+import { sections } from "@/data/meta";
+import type { Link } from "@/data/types";
 
-// Content-layer tests are written in Phase 1.
-describe("data", () => {
-  it.todo("featured projects have no TODO links (skipped until release)");
+const TODO = /TODO\(you\)/;
+const isRealUrl = (href: string) => /^https:\/\/\S+$/.test(href) || /^mailto:\S+@\S+$/.test(href);
+
+/** All text of src/data and src/content, for honesty scans. */
+function contentFiles(): { path: string; text: string }[] {
+  const out: { path: string; text: string }[] = [];
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, entry.name);
+      if (entry.isDirectory()) walk(p);
+      else if (/\.(ts|tsx|mdx|md|json)$/.test(entry.name)) out.push({ path: p, text: readFileSync(p, "utf8") });
+    }
+  };
+  walk("src/data");
+  walk("src/content");
+  return out;
+}
+
+const allLinks: { owner: string; link: Link }[] = [
+  ...projects.flatMap((p) => p.links.map((link) => ({ owner: p.slug, link }))),
+  ...profile.links.map((link) => ({ owner: "profile", link })),
+];
+
+describe("projects", () => {
+  it("has exactly four featured projects, each mapped to its own exhibit", () => {
+    expect(featuredProjects).toHaveLength(4);
+    const exhibits = featuredProjects.map((p) => p.exhibit);
+    expect(new Set(exhibits)).toEqual(new Set(["rag", "gym", "agents", "mcp"]));
+  });
+
+  it("has unique slugs", () => {
+    const slugs = projects.map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+  });
+
+  it("gives every featured project a TODO-free summary", () => {
+    for (const p of featuredProjects) {
+      expect(p.title.trim(), p.slug).not.toBe("");
+      expect(p.tagline.trim(), p.slug).not.toBe("");
+      expect(p.tagline, p.slug).not.toMatch(TODO);
+      expect(p.highlights.length, p.slug).toBeGreaterThanOrEqual(2);
+      for (const h of p.highlights) expect(h, p.slug).not.toMatch(TODO);
+    }
+  });
+
+  it("has no empty link: every href is a real URL or an explicit TODO(you)", () => {
+    for (const { owner, link } of allLinks) {
+      expect(link.label.trim(), owner).not.toBe("");
+      expect(link.href.trim(), `${owner}: ${link.label}`).not.toBe("");
+      const ok = TODO.test(link.href) || isRealUrl(link.href);
+      expect(ok, `${owner}: "${link.label}" -> "${link.href}"`).toBe(true);
+    }
+  });
+
+  it("shows no number for an unconfirmed metric, and every measured metric says how it was measured", () => {
+    for (const p of projects) {
+      for (const m of p.proof ?? []) {
+        if (m.status === "todo") {
+          expect(m.todo, p.slug).toMatch(TODO);
+          expect("value" in m, p.slug).toBe(false);
+        } else {
+          expect(m.source.trim(), p.slug).not.toBe("");
+          expect(m.source, p.slug).not.toMatch(TODO);
+        }
+      }
+    }
+  });
+
+  // unskip before release
+  it.skip("release gate: featured projects have no TODO(you) links", () => {
+    for (const p of featuredProjects) {
+      for (const l of p.links) expect(l.href, `${p.slug}: ${l.label}`).not.toMatch(TODO);
+    }
+  });
+});
+
+describe("skills", () => {
+  const slugs = new Set(projects.map((p) => p.slug));
+  const all = skillGroups.flatMap((g) => g.skills);
+
+  it("only points at projects that exist", () => {
+    for (const s of all) for (const used of s.usedIn) expect(slugs.has(used), `${s.name} -> ${used}`).toBe(true);
+  });
+
+  it("keeps blueprint 'exploring' skills at exploring with no project behind them", () => {
+    const exploring = ["Cloud (AWS or similar)", "Kubernetes", "LoRA fine-tuning", "Reranking", "Observability", "LangGraph"];
+    for (const name of exploring) {
+      const s = all.find((x) => x.name === name);
+      expect(s, name).toBeDefined();
+      expect(s?.level, name).toBe("exploring");
+      expect(s?.usedIn, name).toEqual([]);
+    }
+  });
+
+  it("backs every hands-on or building skill with at least one project", () => {
+    for (const s of all) if (s.level !== "exploring") expect(s.usedIn.length, s.name).toBeGreaterThan(0);
+  });
+});
+
+describe("journey and meta", () => {
+  it("has education, the internship and both certifications", () => {
+    expect(journey.map((j) => j.kind).sort()).toEqual(["certification", "certification", "education", "experience"]);
+  });
+
+  it("has unique section ids", () => {
+    const ids = sections.map((s) => s.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe("honesty guards", () => {
+  const files = contentFiles();
+
+  it("contains no phone number (decision: email, GitHub and LinkedIn only)", () => {
+    for (const { path, text } of files) {
+      expect(text, path).not.toMatch(/\+91|\b\d{5}\s?\d{5}\b/);
+    }
+  });
+
+  // The PDF quotes a kappa and an accuracy figure; neither may appear until the user confirms them.
+  // When a value is confirmed, it moves into a "measured" metric and this guard is updated.
+  it("does not display the PDF's unconfirmed figures", () => {
+    for (const { path, text } of files) {
+      expect(text, path).not.toMatch(/0\.78|92\s?%/);
+    }
+  });
 });
