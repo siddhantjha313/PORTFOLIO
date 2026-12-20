@@ -76,7 +76,7 @@ function Panel({ theme, tokens }: { theme: ThemeName; tokens: Record<ThemeName, 
               <span className="font-mono text-xs tabular-nums">{r.ratio.toFixed(2)}</span>
               <span
                 className={cn(
-                  "w-20 rounded-full border px-2 py-0.5 text-center font-mono text-[11px]",
+                  "w-20 rounded-full border px-2 py-0.5 text-center font-mono text-2xs",
                   r.pass ? "border-line-strong text-accent-text" : "border-ink bg-ink text-bg",
                 )}
               >
@@ -96,7 +96,7 @@ function Panel({ theme, tokens }: { theme: ThemeName; tokens: Record<ThemeName, 
       </section>
 
       <section aria-label={`${theme} type`} className="space-y-3">
-        <p className="font-display text-[clamp(1.6rem,7vw,2.25rem)] leading-none font-bold tracking-[-0.04em]">
+        <p className="font-display text-heading font-bold">
           {profile.headline.before} <em className="font-serif font-normal tracking-normal italic">{profile.headline.accent}</em>
           {profile.headline.after}
         </p>

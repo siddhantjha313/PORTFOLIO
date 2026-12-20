@@ -65,7 +65,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               {c.eyebrow}
               {index >= 0 && ` · ${copy.exhibits.exhibitLabel} ${String(index + 1).padStart(2, "0")}`}
             </p>
-            <h1 className="mt-4 font-display text-[clamp(2rem,6vw,4.25rem)] leading-[1] font-bold tracking-[-0.04em] text-balance text-ink">
+            <h1 className="mt-4 font-display text-display font-bold text-balance text-ink">
               {p.title}
             </h1>
             <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-ink">{p.tagline}</p>

@@ -14,7 +14,7 @@ export function LifecycleDiagram({ stages, label }: { stages: readonly Stage[]; 
         <li key={s.id} data-stage className="relative pb-10 pl-14 last:pb-0">
           <span
             aria-hidden="true"
-            className="absolute top-0 left-0 grid size-7 place-items-center rounded-full border border-line-strong bg-surface font-mono text-[11px] text-ink tabular-nums"
+            className="absolute top-0 left-0 grid size-7 place-items-center rounded-full border border-line-strong bg-surface font-mono text-2xs text-ink tabular-nums"
           >
             <span data-stage-mark className="absolute -inset-1 rounded-full ring-1 ring-ice" />
             {i + 1}

@@ -21,19 +21,9 @@ jobs:
       - run: npm run test:evals
       - run: npm run check:evals
       - run: npm run check:contrast
+      # UI-2027 §3.3: `npm run build` runs check:links first (prebuild); a dead external link fails the build.
       - run: npm run build
       - run: npm run check:bundle
       # E2E: smoke (4 widths x 2 themes), axe (both themes), reduced motion, keyboard.
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
-
-  # UI-2027 §3.3: every external URL the site shows must resolve. Its own job, so a network hiccup never
-  # blocks the build or a deploy; LinkedIn refuses bots and is reported, not failed.
-  links:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: lts/*
-      - run: npm run check:links

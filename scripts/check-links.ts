@@ -2,7 +2,8 @@
 // (UI-2027 §3.3). Scans src/data and src/content (the only places content and links live). TODO markers
 // are skipped: they render as disabled "coming soon" chips, never as links.
 //
-// Runs as its own CI job, not inside `build`: a network hiccup must not block a deploy.
+// Runs before every `npm run build` (the `prebuild` script), locally, in CI and on Vercel, so a dead link
+// fails the build. Transient errors are retried (see check()).
 // Hosts that refuse automated requests are listed in NOT_CHECKABLE and reported, not failed.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -50,13 +51,21 @@ async function check(url: string): Promise<{ ok: boolean; status: number | strin
       clearTimeout(t);
     }
   };
-  try {
-    let status = await attempt("HEAD");
-    if (status >= 400) status = await attempt("GET"); // some hosts reject HEAD
-    return { ok: status >= 200 && status < 300, status };
-  } catch (e) {
-    return { ok: false, status: e instanceof Error ? e.name : "error" };
+  // A dead link fails at once; a transient failure (network error, timeout, 429, 5xx) is retried twice,
+  // so a blip cannot fail the build but a link that stays down does.
+  let last: { ok: boolean; status: number | string } = { ok: false, status: "error" };
+  for (let i = 0; i < 3; i++) {
+    if (i > 0) await new Promise((r) => setTimeout(r, 1000 * i));
+    try {
+      let status = await attempt("HEAD");
+      if (status >= 400) status = await attempt("GET"); // some hosts reject HEAD
+      last = { ok: status >= 200 && status < 300, status };
+      if (last.ok || (status < 500 && status !== 429)) return last;
+    } catch (e) {
+      last = { ok: false, status: e instanceof Error ? e.name : "error" };
+    }
   }
+  return last;
 }
 
 const urls = [...found.keys()].sort();

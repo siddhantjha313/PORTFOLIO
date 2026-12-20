@@ -29,9 +29,9 @@ export function PipelineFlow({ steps, label }: { steps: readonly string[]; label
             >
               {/* Decorative signal marker: the only part that animates, so text keeps full contrast. */}
               <span data-flow-dot aria-hidden="true" className="absolute top-3.5 right-3.5 size-1.5 rounded-full bg-ice" />
-              <p className="font-mono text-[11px] text-mute tabular-nums">{String(i + 1).padStart(2, "0")}</p>
+              <p className="font-mono text-2xs text-mute tabular-nums">{String(i + 1).padStart(2, "0")}</p>
               <p className={cn("text-sm font-medium", i === last ? "text-accent-text" : "text-ink")}>{main}</p>
-              {sub && <p className="font-mono text-[11px] leading-snug text-mute">{sub}</p>}
+              {sub && <p className="font-mono text-2xs leading-snug text-mute">{sub}</p>}
             </div>
             {i < last && (
               <span aria-hidden="true" className="relative ml-6 block h-6 w-px shrink-0 bg-line lg:mx-1 lg:ml-0 lg:h-px lg:w-5">

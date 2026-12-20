@@ -82,6 +82,27 @@
   --font-sans: var(--font-geist), "IBM Plex Sans", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
+  /* Type scale (UI-2027 §7.5): every font size on the site is one of these or a Tailwind default
+     (xs, sm, base, lg, xl, 2xl). Display steps carry their own line height and tracking.
+     tests/unit/type-scale.test.ts fails on any arbitrary text-[…] size in a component. */
+  --text-2xs: 0.6875rem; /* 11px: diagram numerals, rail labels */
+  --text-2xs--line-height: 1rem;
+  --text-subtitle: clamp(1.15rem, 2.4vw, 1.6rem); /* hero name */
+  --text-subtitle--line-height: 1.2;
+  --text-subtitle--letter-spacing: -0.02em;
+  --text-heading: clamp(1.6rem, 3.4vw, 2.4rem); /* exhibit titles, contact email */
+  --text-heading--line-height: 1.05;
+  --text-heading--letter-spacing: -0.03em;
+  --text-title: clamp(2rem, 5vw, 3.5rem); /* section titles, post titles, About stats */
+  --text-title--line-height: 1.02;
+  --text-title--letter-spacing: -0.03em;
+  --text-display: clamp(2rem, 6vw, 4.25rem); /* standalone page titles */
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.04em;
+  --text-hero: clamp(2.05rem, 8.2vw, 6.6rem); /* the hero headline only */
+  --text-hero--line-height: 0.96;
+  --text-hero--letter-spacing: -0.045em;
+
   --radius-card: 18px;
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

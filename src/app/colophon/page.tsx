@@ -50,7 +50,7 @@ export default function ColophonPage() {
   const missing = outstanding();
   return (
     <PageShell back={{ href: "/", label: c.back }}>
-      <h1 className="font-display text-[clamp(2rem,6vw,4.25rem)] leading-[1] font-bold tracking-[-0.04em] text-ink">{c.title}</h1>
+      <h1 className="font-display text-display font-bold text-ink">{c.title}</h1>
       <p className="mt-6 mb-14 max-w-[60ch] text-lg leading-relaxed text-ink">{c.lead}</p>
       <div className="space-y-14">
         <Block title={c.built.title} items={c.built.items} />

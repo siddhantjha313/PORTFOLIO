@@ -38,11 +38,11 @@ export function Hero() {
         </div>
 
         <h1 id="hero-title" className="col-span-12">
-          <span translate="no" className="mb-5 block font-display text-[clamp(1.15rem,2.4vw,1.6rem)] font-semibold tracking-[-0.02em] text-ink">
+          <span translate="no" className="mb-5 block font-display text-subtitle font-semibold text-ink">
             {profile.name}
           </span>
           <Headline
-            className="block font-display text-[clamp(2.05rem,8.2vw,6.6rem)] leading-[0.96] font-bold tracking-[-0.045em] text-balance text-ink"
+            className="block font-display text-hero font-bold text-balance text-ink"
             breakAfter={[0, 1]} /* Turning / intelligence / into engineering. (stable height across the font swap) */
             parts={[
               { text: profile.headline.before },

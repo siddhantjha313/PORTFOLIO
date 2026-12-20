@@ -21,7 +21,7 @@ type ButtonProps = {
 };
 
 const base =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-5 text-[0.95rem] font-medium whitespace-nowrap transition-[transform,background-color,border-color,color] duration-200 ease-[var(--ease-out-soft)] select-none";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-5 text-base font-medium whitespace-nowrap transition-[transform,background-color,border-color,color] duration-200 ease-[var(--ease-out-soft)] select-none";
 
 const variants: Record<Variant, string> = {
   // Lime fill with dark label on both themes; the border carries the 3:1 shape contrast in light.

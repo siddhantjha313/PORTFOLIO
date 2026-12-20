@@ -34,7 +34,7 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
         <p className="font-mono text-xs tracking-wide text-mute uppercase">
           <time dateTime={p.date}>{formatPostDate(p.date)}</time> · {c.minutes(postReadingMinutes(p.slug))}
         </p>
-        <h1 className="mt-3 font-display text-[clamp(2rem,5vw,3.4rem)] leading-[1.05] font-bold tracking-[-0.035em] text-ink">{p.title}</h1>
+        <h1 className="mt-3 font-display text-title font-bold text-ink">{p.title}</h1>
         <div className="mt-10 space-y-5 text-lg leading-relaxed text-ink">
           <Body />
         </div>

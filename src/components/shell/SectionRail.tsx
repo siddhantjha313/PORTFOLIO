@@ -45,7 +45,7 @@ export function SectionRail({ items }: { items: Item[] }) {
                   href={`#${item.id}`}
                   aria-current={current ? "location" : undefined}
                   className={cn(
-                    "group relative flex h-11 items-center gap-2 font-mono text-[11px] tracking-wide uppercase",
+                    "group relative flex h-11 items-center gap-2 font-mono text-2xs tracking-wide uppercase",
                     current ? "text-ink" : "text-mute hover:text-ink",
                   )}
                 >
@@ -80,7 +80,7 @@ export function SectionRail({ items }: { items: Item[] }) {
                   href={`#${d.id}`}
                   aria-current={current ? "location" : undefined}
                   className={cn(
-                    "relative flex min-h-14 items-center justify-center font-mono text-[11px] tracking-wide uppercase",
+                    "relative flex min-h-14 items-center justify-center font-mono text-2xs tracking-wide uppercase",
                     current ? "text-ink" : "text-mute",
                   )}
                 >

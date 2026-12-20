@@ -15,7 +15,7 @@ export function Contact() {
         <p className="relative max-w-[56ch] text-lg text-mute">{copy.contact.lead}</p>
         <a
           href={`mailto:${profile.email}`}
-          className="relative mt-8 inline-block py-1 font-display text-[clamp(0.95rem,4.1vw,2.6rem)] font-semibold tracking-[-0.03em] break-all text-ink underline decoration-line-strong decoration-1 underline-offset-8 hover:decoration-accent-text"
+          className="relative mt-8 inline-block py-1 font-display text-base font-semibold tracking-tight sm:text-heading break-all text-ink underline decoration-line-strong decoration-1 underline-offset-8 hover:decoration-accent-text"
         >
           {profile.email}
         </a>

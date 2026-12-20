@@ -21,7 +21,7 @@ export function ExhibitFrame({ project, index, figure }: { project: Project; ind
           <p className="font-mono text-xs tracking-[0.14em] text-mute uppercase">
             {copy.exhibits.exhibitLabel} {String(index + 1).padStart(2, "0")}
           </p>
-          <h3 id={id} className="mt-3 font-display text-[clamp(1.6rem,3.4vw,2.4rem)] leading-[1.05] font-bold tracking-[-0.03em] text-ink">
+          <h3 id={id} className="mt-3 font-display text-heading font-bold text-ink">
             {project.title}
           </h3>
           <p className="mt-4 text-lg leading-relaxed text-ink">{project.tagline}</p>

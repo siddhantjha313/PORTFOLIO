@@ -10,7 +10,7 @@ export function RagJudgeExhibit({ steps, title }: { steps: readonly string[]; ti
     <ExhibitFigure>
       <PipelineDiagram steps={steps} title={title} />
       <p className="mt-3 rounded-xl border border-line bg-bg px-4 py-3 font-mono text-xs leading-relaxed text-ink">
-        <span className="mb-1 block text-[10px] tracking-wide text-mute uppercase">{c.streamLabel}</span>
+        <span className="mb-1 block text-2xs tracking-wide text-mute uppercase">{c.streamLabel}</span>
         {c.tokens.map((t, i) => (
           <span key={`${t}-${i}`} data-token className="inline-block pr-[0.5ch]">
             {t}

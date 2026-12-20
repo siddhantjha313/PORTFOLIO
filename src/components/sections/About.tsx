@@ -69,7 +69,7 @@ export function About() {
             <dt className="font-mono text-xs tracking-wide text-mute uppercase">
               {s.label}
             </dt>
-            <dd className="font-display text-[clamp(2.2rem,5vw,3.4rem)] leading-none font-semibold tracking-[-0.03em] text-ink">
+            <dd className="font-display text-title leading-none font-semibold text-ink">
               <span className="tabular-nums">{s.value}</span>
             </dd>
           </div>

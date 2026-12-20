@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function WritingIndex() {
   return (
     <PageShell back={{ href: "/", label: c.back }}>
-      <h1 className="font-display text-[clamp(2.2rem,6vw,4rem)] leading-none font-bold tracking-[-0.04em] text-ink">{c.title}</h1>
+      <h1 className="font-display text-display font-bold text-ink">{c.title}</h1>
       <p className="mt-6 max-w-[60ch] text-lg text-mute">{c.lead}</p>
       {list.length === 0 ? (
         <p className="mt-14 border-t border-line pt-8 text-ink">{c.empty}</p>
