@@ -72,8 +72,9 @@ export function ExhibitFrame({ project, index, figure }: { project: Project; ind
                 {copy.exhibits.proofLabel}: {m.label}
               </span>
               <span className="text-ink">
-                {m.status === "measured" ? `${m.prefix ?? ""}${m.value.toFixed(m.decimals ?? 2)}${m.suffix ?? ""}` : exhibitCopy.kappa.pending}
+                {m.status === "measured" ? (m.display ?? `${m.prefix ?? ""}${m.value.toFixed(m.decimals ?? 2)}${m.suffix ?? ""}`) : exhibitCopy.kappa.pending}
               </span>
+              {m.status === "measured" && <span className="mt-0.5 block font-mono text-xs text-mute">{m.source}</span>}
             </p>
           ))}
         </div>

@@ -40,11 +40,13 @@ export function KappaGauge({ metric }: { metric: Metric }) {
       </svg>
       <p className="mt-3 max-w-[30ch] font-mono text-xs tracking-wide text-mute uppercase">{metric.label}</p>
       {measured ? (
-        <p className="mt-1 font-display text-3xl font-bold text-ink tabular-nums">
-          {metric.prefix}
-          {metric.value.toFixed(metric.decimals ?? 2)}
-          {metric.suffix}
-        </p>
+        <>
+          <p className="mt-1 font-display text-3xl font-bold text-ink tabular-nums">
+            {metric.display ?? `${metric.prefix ?? ""}${metric.value.toFixed(metric.decimals ?? 2)}${metric.suffix ?? ""}`}
+          </p>
+          {/* A kappa is never shown without its label count and judge (UI-2027 §1.3). */}
+          <p className="mt-1 max-w-[32ch] font-mono text-xs text-mute">{metric.source}</p>
+        </>
       ) : (
         <>
           <p className="mt-1 font-display text-lg font-semibold text-ink">{exhibitCopy.kappa.pending}</p>

@@ -1,0 +1,4 @@
+{"id":"t1","retrieved_ids":["p2","p3"],"judge":"fail"}
+{"id":"t2","retrieved_ids":["p1","p3"],"judge":"pass"}
+{"id":"t3","retrieved_ids":["p1","p2"],"judge":"fail"}
+{"id":"t4","retrieved_ids":["p1","p2"],"judge":"fail"}

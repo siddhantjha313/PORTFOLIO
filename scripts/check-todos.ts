@@ -3,10 +3,10 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
-const ROOTS = ["src", "public"];
+const ROOTS = ["src", "public", "data", "evals"];
 // types.ts defines the marker type itself, so it is not a gap.
 const IGNORE = new Set([join("src", "data", "types.ts")]);
-const TEXT = /\.(ts|tsx|js|mjs|mdx|md|css|json|txt|html|svg)$/;
+const TEXT = /\.(ts|tsx|js|mjs|mdx|md|css|json|txt|html|svg|py)$/;
 const MARKER = /TODO\((you|measure)\)[^"'`\n]*/g;
 
 type Hit = { file: string; line: number; text: string };

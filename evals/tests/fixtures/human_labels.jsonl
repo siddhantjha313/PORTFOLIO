@@ -1,0 +1,4 @@
+{"id":"t1","human":"pass"}
+{"id":"t2","human":"fail","mode":"wrong_granularity"}
+{"id":"t3","human":"fail","mode":"retrieval_miss"}
+{"id":"t4","human":"fail","mode":"retrieval_miss"}

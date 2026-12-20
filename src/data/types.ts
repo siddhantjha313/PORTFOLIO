@@ -23,7 +23,9 @@ export type Metric =
       prefix?: string;
       suffix?: string;
       decimals?: number;
-      /** How it was measured (dataset, method). Required so a number never stands alone. */
+      /** Pre-formatted value (e.g. "62.5%"), used instead of prefix/value/suffix when present. */
+      display?: string;
+      /** How it was measured (n and conditions). Required so a number never stands alone. */
       source: string;
     };
 

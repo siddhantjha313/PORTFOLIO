@@ -1,5 +1,6 @@
 // Projects. Facts only from the blueprint FACTS section (CLAUDE.md).
 // Links are supplied by the user only: anything not given is a user TODO marker. Never invent a URL.
+import { agentMetrics, gymMetrics, kappaMetric } from "./evals";
 import type { Project } from "./types";
 
 export const projects: Project[] = [
@@ -47,13 +48,8 @@ export const projects: Project[] = [
         why: "TODO(you): why you chose as you did",
       },
     ],
-    proof: [
-      {
-        status: "todo",
-        label: "Judge agreement (Cohen's kappa)",
-        todo: "TODO(you): measured kappa value, eval set size, and how it was measured",
-      },
-    ],
+    // Computed by evals/run.py into results/latest.json; never typed here (UI-2027 §1.2).
+    proof: [kappaMetric],
   },
   {
     slug: "job-agents",
@@ -101,6 +97,8 @@ export const projects: Project[] = [
         why: "TODO(you): why you chose as you did",
       },
     ],
+    // Task success and cost per task from data/agent_runs.jsonl via evals/run.py (UI-2027 §1.5).
+    proof: agentMetrics,
     exhibit: "agents",
     exhibitSteps: ["Find", "Score", "Approve", "Tailor", "Submit"],
   },
@@ -143,13 +141,8 @@ export const projects: Project[] = [
     exhibit: "gym",
     // Illustration only. TODO(you): confirm the tracker estimates joint angles and counts reps.
     exhibitSteps: ["Joint angle", "Rep counter"],
-    proof: [
-      {
-        status: "todo",
-        label: "Accuracy",
-        todo: "TODO(you): accuracy metric + dataset + how measured",
-      },
-    ],
+    // Rep-count error from data/gym_clips.jsonl via evals/run.py (UI-2027 §1.5).
+    proof: gymMetrics,
   },
   {
     slug: "n8n-claude-mcp",

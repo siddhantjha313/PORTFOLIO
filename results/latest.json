@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "command": "python evals/run.py --dataset data/golden.jsonl",
+  "inputs": {
+    "data/golden.jsonl": null,
+    "data/human_labels.jsonl": null,
+    "data/system_outputs.jsonl": null,
+    "data/corpus.jsonl": null,
+    "data/baseline_outputs.jsonl": null,
+    "data/fix.json": null,
+    "data/run_config.json": null,
+    "data/agent_runs.jsonl": null,
+    "data/gym_clips.jsonl": null
+  },
+  "measured_on": null,
+  "rag": {
+    "golden": {
+      "n": null,
+      "difficulty": null,
+      "categories": null,
+      "selection": null
+    },
+    "agreement": {
+      "kappa": null,
+      "observed_agreement": null,
+      "n_labels": null,
+      "judge": {
+        "model": null,
+        "prompt_version": null,
+        "prompt_in_repo": false
+      }
+    },
+    "taxonomy": {
+      "modes": [],
+      "n_failures": null,
+      "method": null
+    },
+    "retrieval": {
+      "k": null,
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "n": null
+    },
+    "generation": {
+      "pass_rate": null,
+      "n": null,
+      "faithfulness": null,
+      "faithfulness_n": null,
+      "answer_relevance": null,
+      "answer_relevance_n": null
+    },
+    "baseline": {
+      "name": "BM25",
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "n": null,
+      "pass_rate": null,
+      "pass_n": null
+    },
+    "fix": {
+      "description": null,
+      "metric": null,
+      "before": null,
+      "after": null,
+      "n": null
+    },
+    "latency_cost": {
+      "p50_ms": null,
+      "p95_ms": null,
+      "latency_n": null,
+      "cost_per_query": null,
+      "cost_n": null,
+      "currency": null,
+      "model": null,
+      "hardware": null
+    },
+    "pipeline_version": null
+  },
+  "agents": {
+    "success_rate": null,
+    "n_tasks": null,
+    "cost_per_task": null,
+    "cost_n": null,
+    "model": null,
+    "conditions": null
+  },
+  "gym": {
+    "mean_abs_error_reps": null,
+    "exact_rate": null,
+    "n_clips": null,
+    "failure_conditions": [],
+    "model": null,
+    "conditions": null
+  }
+}

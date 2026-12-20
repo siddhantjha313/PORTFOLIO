@@ -4,6 +4,7 @@ import { ui } from "@/data/meta";
 import { isTodo } from "@/lib/todo";
 import { ArchitectureDiagram } from "@/components/viz/ArchitectureDiagram";
 import { TradeOffs } from "@/components/projects/TradeOffs";
+import { EvalSummary } from "@/components/evals/EvalSummary";
 
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -26,6 +27,7 @@ const components: MDXComponents = {
   // Rendered from src/data, so a fact lives in one place (UI-2027 §2.2, §2.3).
   Architecture: ArchitectureDiagram,
   TradeOffs,
+  EvalSummary,
   h1: () => null, // the page renders the title from src/data
   h2: ({ children }) => (
     <h2 id={slug(textOf(children))} className="mt-14 mb-4 scroll-mt-24 font-display text-2xl font-semibold tracking-tight text-balance text-ink first:mt-0">

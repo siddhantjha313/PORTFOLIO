@@ -1,18 +1,16 @@
 import { Section } from "@/components/ui/Section";
-import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
-import { KappaGauge } from "@/components/viz/KappaGauge";
+import { EvalResults } from "@/components/evals/EvalResults";
 import { PipelineFlow } from "@/components/viz/PipelineFlow";
 import { EvalMotion } from "@/components/viz/EvalMotion";
 import { copy, eyebrowFor, pendingLink, ui } from "@/data/meta";
 import { projects } from "@/data/projects";
 import { isTodo } from "@/lib/todo";
 
-/** Eval Lab: the RAG pipeline under evaluation (animated), how the judge is validated, and the kappa gauge. */
+/** Eval Lab: the RAG pipeline under evaluation (illustration), the measured results from results/latest.json, and how a judge is validated. */
 export function EvalLab() {
   const rag = projects.find((p) => p.exhibit === "rag");
-  const kappa = rag?.proof?.[0];
   const results = rag?.links.find((l) => /result/i.test(l.label));
   const c = copy.evalLab;
   const steps = [...(rag?.exhibitSteps ?? []), c.agreementStep];
@@ -29,6 +27,8 @@ export function EvalLab() {
           </div>
           <PipelineFlow steps={steps} label={c.pipelineLabel} />
         </div>
+
+        <EvalResults />
 
         <div className="grid grid-cols-12 gap-6 md:gap-10">
           <div className="col-span-12 space-y-8 md:col-span-7">
@@ -48,8 +48,7 @@ export function EvalLab() {
               <p className="max-w-[60ch] text-mute">{c.kappaBody}</p>
             </div>
           </div>
-          <Card className="col-span-12 flex flex-col items-center justify-center gap-6 py-10 md:col-span-5">
-            {kappa && <KappaGauge metric={kappa} />}
+          <div className="col-span-12 flex items-start md:col-span-5 md:justify-end">
             {results &&
               (isTodo(results.href) ? (
                 <Button disabled>{pendingLink(results.label)}</Button>
@@ -58,7 +57,7 @@ export function EvalLab() {
                   {results.label}
                 </Button>
               ))}
-          </Card>
+          </div>
         </div>
       </EvalMotion>
     </Section>

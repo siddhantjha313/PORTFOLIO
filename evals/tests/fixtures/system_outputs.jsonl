@@ -1,0 +1,4 @@
+{"id":"t1","retrieved_ids":["p1","p2"],"judge":"pass","faithful":true,"latency_ms":100,"cost":0.002}
+{"id":"t2","retrieved_ids":["p3","p2"],"judge":"pass","faithful":true,"latency_ms":200,"cost":0.002}
+{"id":"t3","retrieved_ids":["p3","p1"],"judge":"fail","faithful":false,"latency_ms":300,"cost":0.004}
+{"id":"t4","retrieved_ids":["p1","p2"],"judge":"fail","latency_ms":400,"cost":0.004}

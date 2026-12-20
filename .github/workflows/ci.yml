@@ -17,6 +17,9 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      # Eval harness: its own tests, and results/latest.json must match what its inputs produce.
+      - run: npm run test:evals
+      - run: npm run check:evals
       - run: npm run check:contrast
       - run: npm run build
       # E2E: smoke (4 widths x 2 themes), axe (both themes), reduced motion, keyboard.
