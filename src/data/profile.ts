@@ -6,6 +6,8 @@ export const profile = {
   /** Master Prompt hero headline. The accent word is set in Instrument Serif italic. */
   headline: { before: "Turning intelligence into", accent: "engineering", after: "." },
   role: "AI/ML engineer · B.Tech CSE (AI/ML), batch of 2027",
+  /** Hero sub-line (UI-2027 §4.3): role, graduation year and where, in one glance. */
+  subline: "AI/LLM engineer · 2027 grad · Delhi NCR or remote",
   education: {
     degree: "B.Tech CSE (AI/ML)",
     school: "KR Mangalam University",
@@ -24,8 +26,8 @@ export const profile = {
     { label: "LinkedIn", href: "https://linkedin.com/in/siddhant-jha-290046403" },
   ] satisfies Link[],
   /**
-   * Resume PDF. The button stays disabled ("Resume (coming soon)") until this file exists;
-   * the check happens at build time, so dropping the file in needs no code change.
+   * Resume PDF. Until this file exists the hero button reads "Read resume" and scrolls to the HTML
+   * resume; the check happens at build time, so dropping the file in needs no code change.
    * TODO(you): add public/resume.pdf
    */
   resumePath: "/resume.pdf",

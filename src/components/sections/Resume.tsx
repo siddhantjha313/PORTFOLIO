@@ -2,7 +2,7 @@ import { Section } from "@/components/ui/Section";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { CopyButton } from "@/components/ui/CopyButton";
-import { copy, eyebrowFor, ui } from "@/data/meta";
+import { copy, eyebrowFor } from "@/data/meta";
 import { profile } from "@/data/profile";
 import { journey } from "@/data/journey";
 import { projects } from "@/data/projects";
@@ -67,13 +67,12 @@ export function Resume() {
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <p className="max-w-[60ch] text-lg text-mute">{copy.resume.lead}</p>
         <div className="flex flex-wrap gap-3">
-          {/* TODO(you): add public/resume.pdf; the download enables itself at build time. */}
-          {hasPdf ? (
+          {/* TODO(you): add public/resume.pdf; the download appears at build time. Until then no dead
+              control: this section already is the readable resume. */}
+          {hasPdf && (
             <Button variant="primary" href={profile.resumePath}>
               {copy.resume.download}
             </Button>
-          ) : (
-            <Button disabled>{ui.buttons.resumeUnavailable}</Button>
           )}
           <CopyButton text={resumeText()} label={copy.resume.copy} copiedLabel={copy.resume.copied} />
         </div>

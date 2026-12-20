@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { sections } from "../../src/data/meta";
-import { featuredProjects } from "../../src/data/projects";
+import { featuredProjects, projects } from "../../src/data/projects";
+import { profile } from "../../src/data/profile";
 import { THEMES, horizontalOverflow, prepare, trackErrors } from "./helpers";
 
 const WIDTHS = [390, 768, 1024, 1920];
@@ -79,4 +80,39 @@ test("SEO surface: metadata, JSON-LD Person, OG image, robots, sitemap", async (
   expect((await request.get("/robots.txt")).status()).toBe(200);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   for (const p of featuredProjects) expect(sitemap).toContain(`/projects/${p.slug}`);
+});
+
+test("first screen: real stat counts after hydration, working resume control, role sub-line (UI-2027 §4)", async ({ page }) => {
+  const errors = trackErrors(page);
+  await prepare(page, "dark");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+
+  // The stats are off-screen at load; the hydrated DOM (what a screen reader reads) still holds the real counts.
+  const stats = page.locator("#about dl").last();
+  await expect(stats.locator("dd").first()).toHaveText(String(projects.length));
+  for (const dd of await stats.locator("dd").all()) expect(Number(await dd.innerText())).toBeGreaterThan(0);
+
+  // Scrolled into view, every number settles in its frame (a clipped, never-revealed number was a real bug).
+  await stats.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      stats.locator("dd span span").evaluateAll((els) =>
+        els.every((el) => el.getAnimations().length === 0 && getComputedStyle(el).transform === "none"),
+      ),
+    )
+    .toBe(true);
+
+  await expect(page.locator("#hero")).toContainText(profile.subline);
+
+  const hero = page.locator("#hero");
+  await expect(hero.locator("[aria-disabled='true']")).toHaveCount(0);
+  const resume = hero.getByRole("link", { name: /resume/i });
+  await expect(resume).toHaveAttribute("href", /^(#resume|\/resume\.pdf)$/);
+  if ((await resume.getAttribute("href")) === "#resume") {
+    await resume.click();
+    await expect(page.locator("#resume")).toBeInViewport();
+  }
+  expect(errors).toEqual([]);
 });

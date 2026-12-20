@@ -2,49 +2,51 @@
 
 import { useEffect, useRef } from "react";
 import { REDUCED_MOTION_QUERY } from "@/lib/theme";
+import { isMotionPaused } from "@/lib/motion-pause";
 
 /**
- * Count-up number. The final value is rendered in the HTML and stays there for no-JS, reduced motion,
- * and anything already on screen at load. Only a number that starts off-screen is reset to 0 and counts
- * up (text change only, one of the four motion exceptions) the first time it scrolls into view.
+ * Stat number. The true value is in the HTML and is never replaced: no-JS, screen readers, crawlers and
+ * the hydrated DOM all read the real count, at every moment (UI-2027 §4.2). The only motion is a short
+ * odometer-style roll of that same text into view (transform only), and only for a number that starts
+ * off-screen, so the hidden starting position is never seen. Reduced motion or "Pause animations": none.
  */
-export function CountUp({ value, duration = 1100 }: { value: number; duration?: number }) {
+export function CountUp({ value, duration = 600 }: { value: number; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia(REDUCED_MOTION_QUERY).matches) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) return; // already visible: leave the final value
-    const final = String(value);
-    el.textContent = "0";
-    let raf = 0;
+    const frame = el?.parentElement;
+    if (!el || !frame || window.matchMedia(REDUCED_MOTION_QUERY).matches || isMotionPaused()) return;
+    if (typeof el.animate !== "function") return;
+    const rect = frame.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) return; // already visible: no motion
+    el.style.transform = "translateY(105%)";
+    let anim: Animation | undefined;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         io.disconnect();
-        const start = performance.now();
-        const tick = (now: number) => {
-          const t = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - t, 3);
-          el.textContent = t < 1 ? String(Math.round(value * eased)) : final;
-          if (t < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
+        anim = el.animate([{ transform: "translateY(105%)" }, { transform: "translateY(0)" }], {
+          duration,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        });
+        el.style.transform = "";
       },
       { threshold: 0.6 },
     );
-    io.observe(el);
+    io.observe(frame); // the clipping frame, not the shifted text: a clipped target never intersects
     return () => {
       io.disconnect();
-      cancelAnimationFrame(raf);
-      el.textContent = final;
+      anim?.cancel();
+      el.style.transform = "";
     };
-  }, [value, duration]);
+  }, [duration]);
 
   return (
-    <span ref={ref} className="tabular-nums" style={{ minWidth: `${String(value).length}ch`, display: "inline-block" }}>
-      {value}
+    <span className="inline-block overflow-hidden align-bottom">
+      <span ref={ref} className="inline-block tabular-nums">
+        {value}
+      </span>
     </span>
   );
 }

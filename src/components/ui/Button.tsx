@@ -11,7 +11,7 @@ type ButtonProps = {
   /** External links open in a new tab with rel="noopener". */
   external?: boolean;
   /**
-   * Visibly disabled but still focusable and announced (aria-disabled), e.g. "Resume (coming soon)".
+   * Visibly disabled but still focusable and announced (aria-disabled), e.g. a link not supplied yet.
    * A disabled button never links anywhere.
    */
   disabled?: boolean;

@@ -47,20 +47,21 @@ export function Hero() {
         </h1>
 
         <p className="col-span-12 mt-6 max-w-[60ch] font-mono text-sm text-mute md:col-span-8">
-          {profile.role}
+          {profile.subline}
         </p>
 
         <div className="col-span-12 mt-8 flex flex-wrap gap-3">
           <Magnetic>
             <Button variant="primary" href="#exhibits">
-              {ui.buttons.enterLab}
+              {ui.buttons.work}
             </Button>
           </Magnetic>
-          {/* TODO(you): add public/resume.pdf; the button turns into a download with no code change. */}
+          {/* TODO(you): add public/resume.pdf; this becomes "Resume" and opens the PDF with no code change.
+              Until then it is a working control: it scrolls to the readable HTML resume. */}
           {hasResume ? (
             <Button href={profile.resumePath}>{ui.buttons.resume}</Button>
           ) : (
-            <Button disabled>{ui.buttons.resumeUnavailable}</Button>
+            <Button href="#resume">{ui.buttons.readResume}</Button>
           )}
           {github && (
             <Magnetic>

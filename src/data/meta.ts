@@ -35,9 +35,10 @@ export const ui = {
   },
   levels: { "hands-on": "Hands-on", building: "Building", exploring: "Exploring" },
   buttons: {
-    enterLab: "Enter the lab",
+    work: "Work",
     resume: "Resume",
-    resumeUnavailable: "Resume (coming soon)",
+    /** Shown while public/resume.pdf is missing: scrolls to the HTML resume instead of a dead control. */
+    readResume: "Read resume",
     github: "GitHub",
     email: "Email me",
     copyEmail: "Copy email",
