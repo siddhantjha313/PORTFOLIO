@@ -76,7 +76,7 @@ test("1.4.10 reflow: no horizontal scroll at 320px or at 200% zoom (640x400)", a
       await page.waitForLoadState("networkidle");
       expect(await horizontalOverflow(page), `${url} at ${w}x${h}`).toBe(0);
     }
-    // 200% zoom on a laptop is far below the pin's height gate: the hall is a plain stack.
+    // 200% zoom on a laptop is below the pin's 768px width gate: the hall is a plain stack.
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     await expect(page.locator("[data-pinned]")).toHaveCount(0);
@@ -103,9 +103,9 @@ test.describe("Exhibit Hall anchors and the all-projects list", () => {
     await expect(page.locator(`#exhibit-${target.slug}`)).toBeInViewport();
   });
 
-  test("tablet width is a plain vertical stack with working anchors", async ({ page }) => {
+  test("below 768px wide the hall is a plain vertical stack with working anchors", async ({ page }) => {
     await prepare(page);
-    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.setViewportSize({ width: 767, height: 1024 });
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     await expect(page.locator("[data-pinned]")).toHaveCount(0);
@@ -114,12 +114,38 @@ test.describe("Exhibit Hall anchors and the all-projects list", () => {
     await expect(page.locator(`#${projectAnchor(target)}`)).toBeInViewport();
   });
 
-  test("a short desktop window never pins (panels would not fit)", async ({ page }) => {
+  test("tablet portrait (768x1024) pins, and every panel fits below the nav", async ({ page }) => {
     await prepare(page);
-    await page.setViewportSize({ width: 1280, height: 700 });
+    await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto("/");
     await page.waitForLoadState("networkidle");
-    await expect(page.locator("[data-pinned]")).toHaveCount(0);
+    await expect(page.locator("[data-pinned]")).toHaveCount(1);
+    const panels = page.locator("#exhibits article");
+    for (let i = 0; i < (await panels.count()); i++) {
+      await panels.nth(i).locator("a, button").first().focus();
+      await expect(panels.nth(i).locator("h3")).toBeInViewport();
+      const clipped = await panels.nth(i).evaluate((el) => {
+        const navBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+        return Array.from(el.querySelectorAll("h3, p, a, button, figure")).some((c) => {
+          const r = c.getBoundingClientRect();
+          return r.width > 0 && (r.bottom > innerHeight + 1 || r.top < navBottom - 1);
+        });
+      });
+      expect(clipped, `panel ${i} content clipped`).toBe(false);
+    }
+  });
+
+  test("a window too short for the panels never pins, even when wide enough", async ({ page }) => {
+    await prepare(page);
+    for (const [width, height] of [
+      [768, 640],
+      [1024, 700],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      await page.waitForLoadState("networkidle");
+      await expect(page.locator("[data-pinned]"), `${width}x${height}`).toHaveCount(0);
+    }
   });
 });
 

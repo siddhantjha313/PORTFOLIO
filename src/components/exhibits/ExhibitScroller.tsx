@@ -11,8 +11,10 @@ import { useGsapEffect } from "@/lib/gsap";
  * horizontal track, so a GSAP failure or a short window can never hide part of an exhibit.
  * The pin itself is created inside gsap.matchMedia, so under reduced motion there is no pin at all
  * (never a frozen pin with only the tweens skipped).
+ * The query is the UI-2027 §6.1 gate; height is not in it because `panelsFit` decides that from the real
+ * content (measured 2026-12-20: 768x640 and 1024x700 stay a stack, 768x1024 and 1280x700 pin, nothing clipped).
  */
-export const PIN_QUERY = "(min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)";
+export const PIN_QUERY = "(prefers-reduced-motion: no-preference) and (min-width: 768px)";
 
 /** Fixed nav height plus a little air: a pinned panel's content must fit below it. */
 const NAV_ALLOWANCE = 80;
