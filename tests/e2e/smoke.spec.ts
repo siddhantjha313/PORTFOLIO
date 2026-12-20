@@ -87,6 +87,7 @@ test("SEO surface: metadata, JSON-LD Person, OG image, robots, sitemap", async (
   expect((await request.get("/robots.txt")).status()).toBe(200);
   const sitemap = await (await request.get("/sitemap.xml")).text();
   for (const p of caseStudyProjects) expect(sitemap).toContain(`/projects/${p.slug}`);
+  expect(sitemap).toContain("/colophon");
 });
 
 test("first screen: real stat counts after hydration, working resume control, role sub-line (UI-2027 §4)", async ({ page }) => {
@@ -122,4 +123,22 @@ test("first screen: real stat counts after hydration, working resume control, ro
     await expect(page.locator("#resume")).toBeInViewport();
   }
   expect(errors).toEqual([]);
+});
+
+test("credibility surface: links row on every card, source line on every demo, colophon from the footer (UI-2027 §3)", async ({ page }) => {
+  await prepare(page);
+  await page.goto("/");
+  // Every project card (3 exhibits + other builds) has its Repo · Live demo · Case study row.
+  const rows = page.getByRole("list", { name: /^Project links: / });
+  await expect(rows).toHaveCount(projects.length);
+  // No link on the page points at a TODO marker.
+  expect(await page.locator('a[href*="TODO"]').count()).toBe(0);
+  // Each Simulated demo says it is example data and links the eval results.
+  const demos = page.locator("#playground").getByText("example data written for this site, not output from the real pipeline");
+  await expect(demos).toHaveCount(3);
+  // The colophon is one click away, and lists what is still missing.
+  await page.getByRole("contentinfo").getByRole("link", { name: "Colophon" }).click();
+  await expect(page).toHaveURL(/\/colophon$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Colophon" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Still missing" })).toBeVisible();
 });

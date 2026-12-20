@@ -42,7 +42,7 @@ export const profile = {
   ],
   otherBuilds: [
     { slug: "n8n-claude-mcp", text: "n8n workflows connected to Claude through MCP" },
-    { slug: "workboard", text: "Workboard, a MERN task manager live on Railway" },
+    { slug: "workboard", text: "Workboard, a MERN team task manager with role-based access" },
   ],
   /** Honest "what's next" line for About. Cloud is a real gap; never implied as experience. */
   next: "Next: deploying a project on a cloud platform (AWS or similar).",

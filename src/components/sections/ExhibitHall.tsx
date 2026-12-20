@@ -1,5 +1,5 @@
 import { Section } from "@/components/ui/Section";
-import { Button } from "@/components/ui/Button";
+import { ProjectLinks } from "@/components/projects/ProjectLinks";
 import { ExhibitFrame } from "@/components/exhibits/ExhibitFrame";
 import { RagJudgeExhibit } from "@/components/exhibits/RagJudgeExhibit";
 import { GymTrackerExhibit } from "@/components/exhibits/GymTrackerExhibit";
@@ -7,10 +7,9 @@ import { JobAgentsExhibit } from "@/components/exhibits/JobAgentsExhibit";
 import { McpWorkflowExhibit } from "@/components/exhibits/McpWorkflowExhibit";
 import { ExhibitScroller } from "@/components/exhibits/ExhibitScroller";
 import { ExhibitMotion } from "@/components/exhibits/ExhibitMotion";
-import { caseStudyCopy, copy, eyebrowFor, pendingLink, ui } from "@/data/meta";
+import { copy, eyebrowFor, ui } from "@/data/meta";
 import { featuredProjects, otherProjects } from "@/data/projects";
 import type { Project } from "@/data/types";
-import { isTodo } from "@/lib/todo";
 import { projectAnchor } from "@/lib/anchors";
 
 function figureFor(p: Project) {
@@ -76,24 +75,7 @@ export function ExhibitHall() {
             <li key={p.slug} id={projectAnchor(p)} tabIndex={-1} className="grid gap-3 py-5 md:grid-cols-12 md:items-center">
               <p className="font-display text-lg font-semibold tracking-tight text-ink md:col-span-3">{p.title}</p>
               <p className="text-mute md:col-span-5">{p.tagline}</p>
-              <div className="flex flex-wrap gap-2 md:col-span-4 md:justify-end">
-                {p.caseStudy && (
-                  <Button href={`/projects/${p.slug}`} className="min-h-11 px-4 text-sm">
-                    {caseStudyCopy.open}
-                  </Button>
-                )}
-                {p.links.map((l) =>
-                  isTodo(l.href) ? (
-                    <Button key={l.label} disabled className="min-h-11 px-4 text-sm">
-                      {pendingLink(l.label)}
-                    </Button>
-                  ) : (
-                    <Button key={l.label} href={l.href} external className="min-h-11 px-4 text-sm">
-                      {l.label}
-                    </Button>
-                  ),
-                )}
-              </div>
+              <ProjectLinks project={p} small className="md:col-span-4 md:justify-end" />
             </li>
           ))}
         </ul>

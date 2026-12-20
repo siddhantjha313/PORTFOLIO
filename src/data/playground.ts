@@ -1,5 +1,6 @@
 // Copy and sample data for the three AI Playground demos.
-// None of them call a model: every demo is labelled "Simulated" and says what it really does.
+// None of them call a model: every demo is labelled "Simulated", says what it really does, and links the real
+// project's repo and the Eval Lab results. The data is example data written for the site, not recorded output.
 
 export const playgroundCopy = {
   title: { before: "AI", accent: "playground", after: "." },
@@ -7,6 +8,8 @@ export const playgroundCopy = {
 } as const;
 
 export const ragExplorer = {
+  /** The real project this demo illustrates: its repo is linked from the demo (UI-2027 §3.1). */
+  project: "rag-llm-judge",
   title: "RAG Explorer",
   simulated: true,
   disclosure:
@@ -45,6 +48,8 @@ export const ragExplorer = {
 } as const;
 
 export const promptLab = {
+  /** The real project this demo illustrates: its repo is linked from the demo (UI-2027 §3.1). */
+  project: "rag-llm-judge",
   title: "Prompt Lab",
   simulated: true,
   disclosure:
@@ -87,6 +92,8 @@ export const promptLab = {
 } as const;
 
 export const agentSimulator = {
+  /** The real project this demo illustrates: its repo is linked from the demo (UI-2027 §3.1). */
+  project: "job-agents",
   title: "Agent Simulator",
   simulated: true,
   disclosure: "A scripted tool-calling loop with sample tools. Nothing external runs.",

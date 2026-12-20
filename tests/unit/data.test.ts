@@ -28,6 +28,8 @@ function contentFiles(): { path: string; text: string }[] {
 
 const allLinks: { owner: string; link: Link }[] = [
   ...projects.flatMap((p) => p.links.map((link) => ({ owner: p.slug, link }))),
+  ...projects.map((p) => ({ owner: p.slug, link: { label: "Repo", href: p.repo } })),
+  ...projects.flatMap((p) => (p.demo === null ? [] : [{ owner: p.slug, link: { label: "Live demo", href: p.demo } }])),
   ...profile.links.map((link) => ({ owner: "profile", link })),
 ];
 
@@ -130,6 +132,8 @@ describe("projects", () => {
   it.skip("release gate: featured projects have no TODO(you) links", () => {
     for (const p of featuredProjects) {
       for (const l of p.links) expect(l.href, `${p.slug}: ${l.label}`).not.toMatch(TODO);
+      expect(p.repo, `${p.slug}: repo`).not.toMatch(TODO);
+      if (p.demo !== null) expect(p.demo, `${p.slug}: live demo`).not.toMatch(TODO);
     }
   });
 });

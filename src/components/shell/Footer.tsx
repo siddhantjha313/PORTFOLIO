@@ -1,4 +1,5 @@
-import { copy } from "@/data/meta";
+import Link from "next/link";
+import { colophonCopy, copy } from "@/data/meta";
 
 export function Footer() {
   return (
@@ -6,7 +7,11 @@ export function Footer() {
       <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-10 font-mono text-xs text-mute md:flex-row md:justify-between md:px-8">
         <p>{copy.footer.copyright}</p>
         <p>
-          {copy.footer.built} {copy.footer.honesty}
+          {copy.footer.built} {copy.footer.honesty}{" "}
+          {/* UI-2027 §3.4: what is real, illustrative, simulated and still missing. */}
+          <Link href="/colophon" className="inline-flex min-h-6 items-center text-ink underline underline-offset-4 hover:text-accent-text">
+            {colophonCopy.footerLink}
+          </Link>
         </p>
       </div>
     </footer>

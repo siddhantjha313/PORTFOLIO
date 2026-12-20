@@ -3,12 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
 import { Footer } from "@/components/shell/Footer";
-import { Button } from "@/components/ui/Button";
+import { ProjectLinks } from "@/components/projects/ProjectLinks";
 import { Chip } from "@/components/ui/Chip";
-import { caseStudyCopy as c, copy, nav, pendingLink, site } from "@/data/meta";
+import { caseStudyCopy as c, copy, nav, site } from "@/data/meta";
 import { caseStudyProjects, featuredProjects } from "@/data/projects";
 import { projectAnchor } from "@/lib/anchors";
-import { isTodo } from "@/lib/todo";
 
 // One MDX case study per project with `caseStudy: true` (src/content/projects/<slug>.mdx).
 // Unknown slugs: notFound() here, and src/proxy.ts makes the HTTP status a real 404.
@@ -86,19 +85,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
             <div className="mt-8">
               <h2 className="mb-3 font-mono text-xs tracking-[0.14em] text-mute uppercase">{c.links}</h2>
-              <div className="flex flex-wrap gap-3">
-                {p.links.map((l) =>
-                  isTodo(l.href) ? (
-                    <Button key={l.label} disabled>
-                      {pendingLink(l.label)}
-                    </Button>
-                  ) : (
-                    <Button key={l.label} href={l.href} external>
-                      {l.label}
-                    </Button>
-                  ),
-                )}
-              </div>
+              <ProjectLinks project={p} />
             </div>
           </header>
 

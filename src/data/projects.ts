@@ -17,9 +17,13 @@ export const projects: Project[] = [
       "LLM-as-judge evaluation, with judge agreement checked using Cohen's kappa.",
     ],
     stack: ["TF-IDF / SVD", "FAISS", "SQLite", "FastAPI"],
+    repo: "TODO(you): GitHub repo URL",
+    // OWNER-INPUTS item 9: one rate-limited live demo, the RAG pipeline is the right choice.
+    demo: "TODO(you): live demo URL (rate-limited)",
     links: [
-      { label: "Source code", href: "TODO(you): GitHub repo URL" },
       { label: "Eval results table", href: "TODO(you): link to the results table in the repo" },
+      // OWNER-INPUTS item 10: 60-90 s screen recording of the real system, unlisted.
+      { label: "Walkthrough video", href: "TODO(you): unlisted walkthrough video URL" },
     ],
     exhibit: "rag",
     exhibitSteps: ["Question", "Retrieve (TF-IDF/SVD + FAISS)", "Context", "Generate", "Judge"],
@@ -68,7 +72,10 @@ export const projects: Project[] = [
     ],
     // TODO(you): tech stack (language, LLM, scraping/automation tools). Left empty rather than guessed.
     stack: [],
-    links: [{ label: "Source code", href: "TODO(you): GitHub repo URL" }],
+    repo: "TODO(you): GitHub repo URL",
+    // No public live demo: the agents act on a real job-search account.
+    demo: null,
+    links: [],
     architecture: {
       kind: "flow",
       summary:
@@ -115,7 +122,9 @@ export const projects: Project[] = [
       "React front end.",
     ],
     stack: ["TensorFlow", "OpenCV", "FastAPI", "PostgreSQL", "Redis", "Docker", "React"],
-    links: [{ label: "Source code", href: "TODO(you): GitHub repo URL" }],
+    repo: "TODO(you): GitHub repo URL",
+    demo: "TODO(you): live demo URL, or set to null if there will not be one",
+    links: [],
     architecture: {
       kind: "components",
       summary:
@@ -152,7 +161,10 @@ export const projects: Project[] = [
     tagline: "Automation workflows on an n8n cloud instance, connected to Claude through MCP.",
     highlights: ["An n8n cloud instance runs the workflows.", "Claude connects to them through MCP."],
     stack: ["n8n", "Claude", "MCP"],
-    links: [{ label: "Source code or write-up", href: "TODO(you): repo or write-up URL" }],
+    repo: "TODO(you): repo URL (workflow exports)",
+    // No public live demo: the workflows run on a private n8n cloud instance.
+    demo: null,
+    links: [{ label: "Write-up", href: "TODO(you): write-up URL" }],
     exhibit: "mcp",
     exhibitSteps: ["Claude", "MCP bridge", "n8n workflows"],
   },
@@ -160,13 +172,14 @@ export const projects: Project[] = [
     slug: "workboard",
     title: "Workboard",
     featured: false,
-    tagline: "A MERN team task manager with JWT auth and Admin/Member roles, live on Railway.",
+    tagline: "A MERN team task manager with JWT auth and Admin/Member roles, deployed on Railway.",
     highlights: ["JWT authentication with Admin/Member role-based access control.", "REST API, deployed on Railway."],
     stack: ["MongoDB", "Express", "React", "Node.js", "JWT", "REST"],
-    links: [
-      { label: "Live app", href: "https://team-task-manager-production-da73.up.railway.app" },
-      { label: "Source code", href: "TODO(you): GitHub repo URL" },
-    ],
+    repo: "TODO(you): GitHub repo URL",
+    // check:links 2026-12-20: https://team-task-manager-production-da73.up.railway.app returns 404
+    // ("Application not found" from Railway). Not linked until it is back: no dead links, no "live" claim.
+    demo: "TODO(you): redeploy Workboard (or give its new URL); the Railway URL returned 404 on 2026-12-20",
+    links: [],
   },
   {
     slug: "play-store-eda",
@@ -175,7 +188,10 @@ export const projects: Project[] = [
     tagline: "Exploratory analysis of Google Play Store data, done during the Elevance internship.",
     highlights: ["Analysis in Jupyter with Pandas and NumPy, charts with Matplotlib and Seaborn."],
     stack: ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Jupyter"],
-    links: [{ label: "Notebook", href: "TODO(you): notebook or repo URL" }],
+    repo: "TODO(you): notebook or repo URL",
+    // A notebook analysis: there is no app to demo.
+    demo: null,
+    links: [],
   },
 ];
 

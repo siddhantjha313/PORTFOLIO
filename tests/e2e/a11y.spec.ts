@@ -45,6 +45,13 @@ for (const theme of THEMES) {
       expect(blocking).toEqual([]);
     });
 
+    test(`colophon page`, async ({ page }) => {
+      await prepare(page, theme);
+      await page.goto("/colophon");
+      const { blocking } = await audit(page);
+      expect(blocking).toEqual([]);
+    });
+
     test(`case study page`, async ({ page }) => {
       await prepare(page, theme);
       await page.goto("/projects/rag-llm-judge");

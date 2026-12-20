@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
-import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
-import { caseStudyCopy, copy, exhibitCopy, pendingLink } from "@/data/meta";
+import { copy, exhibitCopy } from "@/data/meta";
+import { ProjectLinks } from "@/components/projects/ProjectLinks";
 import type { Project } from "@/data/types";
-import { isTodo } from "@/lib/todo";
 import { projectAnchor } from "@/lib/anchors";
 
 /** Shared exhibit layout: number, title, tagline, links (above the fold), highlights, stack, proof, graphic. */
@@ -27,22 +26,8 @@ export function ExhibitFrame({ project, index, figure }: { project: Project; ind
           </h3>
           <p className="mt-4 text-lg leading-relaxed text-ink">{project.tagline}</p>
 
-          <div className="mt-6 flex flex-wrap gap-3" aria-label={copy.exhibits.linksLabel}>
-            <Button variant="secondary" href={`/projects/${project.slug}`}>
-              {caseStudyCopy.open}
-            </Button>
-            {project.links.map((l) =>
-              isTodo(l.href) ? (
-                <Button key={l.label} disabled>
-                  {pendingLink(l.label)}
-                </Button>
-              ) : (
-                <Button key={l.label} href={l.href} external>
-                  {l.label}
-                </Button>
-              ),
-            )}
-          </div>
+          {/* Repo · Live demo · Case study, visible without hovering (UI-2027 §3.2). */}
+          <ProjectLinks project={project} className="mt-6" />
 
           <ul className="mt-6 space-y-2 text-mute">
             {project.highlights.map((h) => (

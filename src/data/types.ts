@@ -80,6 +80,14 @@ export type Project = {
   /** 2 to 3 factual bullets. */
   highlights: string[];
   stack: string[];
+  /**
+   * The links row on every card (UI-2027 §3.2): Repo · Live demo · Case study (from `caseStudy`).
+   * A TODO renders as a disabled "(coming soon)" chip, never a dead link.
+   */
+  repo: string | Todo;
+  /** Live demo URL, a TODO while one is planned, or null when the project has no live demo by nature. */
+  demo: string | Todo | null;
+  /** Extra links beyond the row (e.g. an eval results table, a walkthrough video). */
   links: Link[];
   /** Which motion exhibit to render. */
   exhibit?: ExhibitKind;

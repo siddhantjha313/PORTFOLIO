@@ -45,7 +45,7 @@ export function PromptLab() {
 
   return (
     <section aria-labelledby={`${uid}-t`}>
-      <DemoHeader id={`${uid}-t`} title={c.title} disclosure={c.disclosure} />
+      <DemoHeader id={`${uid}-t`} title={c.title} disclosure={c.disclosure} project={c.project} />
 
       <div className="grid gap-3 sm:grid-cols-2">
         {c.versions.map((v) => (

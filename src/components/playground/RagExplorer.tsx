@@ -32,7 +32,7 @@ export function RagExplorer() {
 
   return (
     <section aria-labelledby={`${uid}-t`}>
-      <DemoHeader id={`${uid}-t`} title={c.title} disclosure={c.disclosure} />
+      <DemoHeader id={`${uid}-t`} title={c.title} disclosure={c.disclosure} project={c.project} />
       <form onSubmit={(e) => e.preventDefault()} className="mb-6">
         <label htmlFor={`${uid}-q`} className="mb-2 block font-mono text-xs tracking-wide text-mute uppercase">
           {c.questionLabel}

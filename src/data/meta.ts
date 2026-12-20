@@ -144,6 +144,72 @@ export const nav = {
 /** Label for a link the user has not supplied yet. */
 export const pendingLink = (label: string) => `${label} (coming soon)`;
 
+/** Links row on every project card (UI-2027 §3.2) and the source line on every demo (§3.1). */
+export const linkRowCopy = {
+  label: "Project links",
+  repo: "Repo",
+  demo: "Live demo",
+  caseStudy: "Case study",
+  noDemo: "No live demo",
+  noCaseStudy: "No case study",
+} as const;
+
+/** /colophon (UI-2027 §3.4): how the site is built, what is real, illustrative, simulated, and still missing. */
+export const colophonCopy = {
+  title: "Colophon",
+  metaDescription: "How this portfolio is built, what on it is real, what is illustrated or simulated, and what is still missing.",
+  back: "Home",
+  lead: "How this site is built, and an honest account of what on it is real, what is an illustration or a simulation, and what is still missing.",
+  built: {
+    title: "How it is built",
+    items: [
+      "Next.js App Router and TypeScript, statically generated: every page is plain HTML before any JavaScript runs.",
+      "Tailwind CSS with design tokens for a light and a dark theme, both checked for WCAG AA contrast in CI.",
+      "Fonts are self-hosted. No analytics, no tracking, no cookies. The theme and the animation setting are kept in your browser only.",
+      "Tested with Vitest, Playwright and axe in both themes, at phone to desktop widths, with reduced motion and keyboard only.",
+      "Built with Claude Code as a pair programmer.",
+    ],
+  },
+  real: {
+    title: "What is real",
+    items: [
+      "Every fact about me, my education, internship, certifications and projects comes from my own records.",
+      "The eval numbers are computed by a script in the repository from my own files. A number appears only with how many cases it comes from and what it was measured under.",
+      "The contact links go to my real email, GitHub and LinkedIn.",
+    ],
+  },
+  illustrative: {
+    title: "What is illustrated",
+    items: [
+      "The moving graphics in the Exhibit Hall and the pipeline in the Eval Lab are illustrations of how each system works, not screenshots or recordings.",
+      "Architecture diagrams show confirmed facts only. A stage that may not exist is dashed, and anything not yet confirmed is marked \"To confirm\".",
+    ],
+  },
+  simulated: {
+    title: "What is simulated",
+    items: [
+      "The three AI Playground demos call no model. They run on example data written for this site, and each one is labelled \"Simulated\" on the demo itself.",
+    ],
+  },
+  outstanding: {
+    title: "Still missing",
+    lead: "Counted from the site's own data when it was built.",
+    links: (n: number) => `${n} project ${n === 1 ? "link is" : "links are"} not published yet (shown as "coming soon", never as a dead link).`,
+    metrics: (n: number, total: number) => `${n} of ${total} eval figures are not measured yet (shown as "Not measured yet").`,
+    resume: "The resume PDF is not uploaded yet; the resume section on the home page is the readable version.",
+    lighthouse: "Lighthouse scores for the live site are not measured yet.",
+    workboard: "Workboard's Railway deployment was not reachable on 20 December 2026, so its live demo is not linked until it is back.",
+  },
+  footerLink: "Colophon",
+} as const;
+
+export const demoSourceCopy = {
+  note: "Simulated: example data written for this site, not output from the real pipeline.",
+  basedOn: "Real project",
+  repo: "Repo",
+  evalRun: "Eval Lab results",
+} as const;
+
 export const copy = {
   hero: {
     eyebrow: "The Intelligence Lab",
@@ -156,7 +222,7 @@ export const copy = {
     title: { before: "Learning by", accent: "building", after: "." },
     body: [
       "I'm a B.Tech CSE (AI/ML) student at KR Mangalam University in Gurugram, graduating in 2027.",
-      "I build LLM systems: a retrieval pipeline whose answers are graded by an LLM judge, two agents that find and apply to jobs once I approve each role, and n8n workflows connected to Claude through MCP. I also ship full-stack apps, like Workboard, a MERN task manager live on Railway.",
+      "I build LLM systems: a retrieval pipeline whose answers are graded by an LLM judge, two agents that find and apply to jobs once I approve each role, and n8n workflows connected to Claude through MCP. I also build full-stack apps, like Workboard, a MERN team task manager with role-based access.",
       "As a Data Analyst Intern at Elevance, I explored Google Play Store data with Pandas, NumPy, Matplotlib and Seaborn.",
     ],
     facts: {

@@ -29,7 +29,7 @@ export function AgentSimulator() {
 
   return (
     <section aria-labelledby={`${uid}-t`}>
-      <DemoHeader id={`${uid}-t`} title={c.title} disclosure={c.disclosure} />
+      <DemoHeader id={`${uid}-t`} title={c.title} disclosure={c.disclosure} project={c.project} />
       <p className="mb-4 text-sm text-ink">
         <span className="font-mono text-xs tracking-wide text-mute uppercase">{c.goalLabel}: </span>
         {c.defaultGoal}

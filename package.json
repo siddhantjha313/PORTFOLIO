@@ -12,6 +12,7 @@
     "e2e": "playwright test",
     "check:todos": "node scripts/check-todos.ts",
     "check:contrast": "node scripts/check-contrast.ts",
+    "check:links": "node scripts/check-links.ts",
     "evals": "python3 evals/run.py --dataset data/golden.jsonl",
     "test:evals": "python3 -m unittest discover -s evals/tests",
     "check:evals": "python3 evals/run.py --dataset data/golden.jsonl > /dev/null && git diff --exit-code -- results/latest.json"
