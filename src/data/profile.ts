@@ -37,7 +37,7 @@ export const profile = {
    */
   proofPoints: [
     { slug: "rag-llm-judge", text: "RAG pipeline with an LLM judge validated by Cohen's kappa" },
-    { slug: "job-agents", text: "Two-agent job automation with real applications logged" },
+    { slug: "job-agents", text: "Two-agent job search with my approval on every role, real applications logged" },
     { slug: "ai-gym-tracker", text: "Computer-vision gym tracker with TensorFlow and OpenCV" },
   ],
   otherBuilds: [

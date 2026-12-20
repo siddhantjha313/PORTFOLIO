@@ -156,7 +156,7 @@ export const copy = {
     title: { before: "Learning by", accent: "building", after: "." },
     body: [
       "I'm a B.Tech CSE (AI/ML) student at KR Mangalam University in Gurugram, graduating in 2027.",
-      "I build LLM systems: a retrieval pipeline whose answers are graded by an LLM judge, two agents that automate job applications, and n8n workflows connected to Claude through MCP. I also ship full-stack apps, like Workboard, a MERN task manager live on Railway.",
+      "I build LLM systems: a retrieval pipeline whose answers are graded by an LLM judge, two agents that find and apply to jobs once I approve each role, and n8n workflows connected to Claude through MCP. I also ship full-stack apps, like Workboard, a MERN task manager live on Railway.",
       "As a Data Analyst Intern at Elevance, I explored Google Play Store data with Pandas, NumPy, Matplotlib and Seaborn.",
     ],
     facts: {
@@ -246,7 +246,16 @@ export const exhibitCopy = {
     repLabel: "Rep",
     caption: "Illustration of the idea, not footage of the app.",
   },
-  agents: { seeker: "JobSeeker", submitter: "JobSubmitter", card: "Role", logged: "Application logged" },
+  agents: {
+    /** Who owns each lane, left to right. `lanes` must add up to the project's exhibitSteps (unit-tested). */
+    groups: [
+      { label: "JobSeeker", lanes: 2 },
+      { label: "Me", lanes: 1, human: true },
+      { label: "JobSubmitter", lanes: 2 },
+    ],
+    card: "Role",
+    logged: "Application logged",
+  },
   mcp: { claude: "Claude", bridge: "MCP", n8n: "n8n", workflow: "Workflow" },
   kappa: {
     pending: "Measurement pending",
@@ -295,6 +304,8 @@ export const caseStudyCopy = {
     label: "Architecture",
     toConfirm: "To confirm",
     unconfirmedStage: "Not confirmed: this stage may not exist",
+    notConfirmedShort: "not confirmed",
+    humanStage: "Human in the loop: done by me, not by an agent",
     flowNote: "Stages in order",
     componentsNote: "Parts of the system. How data moves between them is not confirmed yet.",
   },

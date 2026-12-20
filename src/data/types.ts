@@ -41,6 +41,8 @@ export type ArchNode = {
   facts: string[];
   todo?: Todo;
   unconfirmed?: boolean;
+  /** A step a person performs (human in the loop), drawn distinctly from the automated stages. */
+  human?: boolean;
 };
 
 export type Architecture = {

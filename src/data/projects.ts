@@ -60,28 +60,34 @@ export const projects: Project[] = [
     title: "JobSeeker + JobSubmitter",
     featured: true,
     caseStudy: true,
+    // Human in the loop (owner confirmed 2026-12-20): after JobSeeker scores roles, Siddhant approves which
+    // ones go ahead; only then does JobSubmitter tailor the CV and submit. Decision support, not mass applying.
+    // Compliance with Indeed's terms is deliberately NOT claimed anywhere (owner decision 2026-12-20).
     tagline:
-      "A two-agent system that searches Indeed, scores roles, tailors the CV and submits applications, with real applications logged.",
+      "Decision support for a job search: one agent finds and scores roles on Indeed, I approve the ones worth applying to, and a second agent tailors the CV and submits.",
     highlights: [
-      "JobSeeker searches Indeed and scores roles.",
-      "JobSubmitter tailors the CV and submits the application.",
-      "Real applications are logged.",
+      "JobSeeker searches Indeed and scores each role for fit.",
+      "I approve which roles go ahead. Nothing is tailored or submitted without that approval.",
+      "JobSubmitter tailors the CV for approved roles, submits, and every real application is logged.",
     ],
     // TODO(you): tech stack (language, LLM, scraping/automation tools). Left empty rather than guessed.
     stack: [],
     links: [{ label: "Source code", href: "TODO(you): GitHub repo URL" }],
-    // TODO(you): UI-2027 §2.5 asks to show a human approval step and to state that Indeed's terms are
-    // respected. Neither is a confirmed fact, so the site does not claim either until you confirm it.
     architecture: {
       kind: "flow",
       summary:
-        "JobSeeker searches Indeed and scores roles; JobSubmitter tailors the CV and submits the application; every real application is logged.",
+        "JobSeeker searches Indeed and scores roles; I approve which roles go ahead; JobSubmitter tailors the CV and submits only for approved roles; every real application is logged.",
       nodes: [
         { label: "Search Indeed", owner: "JobSeeker", facts: ["Finds open roles on Indeed"], todo: "TODO(you): how search is done" },
         { label: "Score roles", owner: "JobSeeker", facts: ["Ranks each role for fit"], todo: "TODO(you): how roles are scored" },
-        // TODO(you): keep this stage only if you approve each application by hand; otherwise delete it.
-        { label: "Human approval", facts: [], todo: "TODO(you): whether each application is approved by hand before it is sent", unconfirmed: true },
-        { label: "Tailor CV", owner: "JobSubmitter", facts: ["Adapts the CV to the role"], todo: "TODO(you): how the CV is tailored (model, prompt)" },
+        {
+          label: "Approve",
+          owner: "Me",
+          human: true,
+          facts: ["I decide which scored roles go ahead", "Nothing is tailored or submitted without approval"],
+          todo: "TODO(you): how you review a role (what you see, how you approve or reject it)",
+        },
+        { label: "Tailor CV", owner: "JobSubmitter", facts: ["Adapts the CV to an approved role"], todo: "TODO(you): how the CV is tailored (model, prompt)" },
         { label: "Submit", owner: "JobSubmitter", facts: ["Sends the application"] },
         { label: "Log", facts: ["Every real application is logged"] },
       ],
@@ -89,13 +95,14 @@ export const projects: Project[] = [
     tradeoffs: [
       {
         topic: "How much of the apply step is automated",
-        decision: "TODO(you): what is automatic and what you review by hand",
+        decision:
+          "A human approves every role before anything is sent. The agents search, score, tailor and submit; I decide which roles get an application.",
         measured: "TODO(you): what you measured (task success, cost per task) or that it is not measured yet",
         why: "TODO(you): why you chose as you did",
       },
     ],
     exhibit: "agents",
-    exhibitSteps: ["Find", "Score", "Tailor", "Submit"],
+    exhibitSteps: ["Find", "Score", "Approve", "Tailor", "Submit"],
   },
   {
     slug: "ai-gym-tracker",

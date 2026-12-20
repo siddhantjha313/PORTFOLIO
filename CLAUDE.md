@@ -85,9 +85,9 @@ The old single-file HTML prototype is **discarded**: idea reference only. Never 
 - Certifications: IBM (Coursera): Data Analysis Using Python; Big Data Engineering.
 - Targets: fresher and internship roles in AI/ML, Generative AI, LLM engineering, full-stack, data science; Remote and Delhi NCR. Location: Faridabad / Gurugram, India.
 - Contact: siddhantjha244@gmail.com, github.com/siddhantjha313-stack, linkedin.com/in/siddhant-jha-290046403. (No phone number.)
-- P1 (flagship, featured): RAG Pipeline + LLM-as-Judge: TF-IDF/SVD, FAISS, SQLite, FastAPI; judge validated with Cohen's kappa. Kappa value: `TODO(you)`. Not displayed until the user confirms it was measured.
+- P1 (flagship, featured): RAG Pipeline + LLM-as-Judge: TF-IDF/SVD, FAISS, SQLite, FastAPI; judge validated with Cohen's kappa (user confirmed 2026-12-20 that kappa was computed). Kappa value and label count: `TODO(you)`. No value is displayed until the user supplies it with its n.
 - P2 (featured): AI Gym Tracker: TensorFlow, OpenCV, FastAPI, PostgreSQL, Redis, Docker, React. Accuracy: `TODO(you): accuracy metric + dataset + how measured`. The PDF's figure is removed and never displayed.
-- P3 (featured): JobSeeker + JobSubmitter: two-agent system that searches Indeed, scores roles, tailors the CV, submits; real applications logged.
+- P3 (featured): JobSeeker + JobSubmitter: two-agent system that searches Indeed, scores roles, tailors the CV, submits; real applications logged. **Human in the loop (user confirmed 2026-12-20):** after JobSeeker scores roles, Siddhant approves which go ahead; only then does JobSubmitter tailor the CV and submit. Framed as decision support. Compliance with Indeed's terms is **never claimed** (user decision 2026-12-20).
 - P4 (other build since UI-2027 §2.1, keeps its case study): n8n + Claude MCP automation: n8n cloud instance connected to Claude through MCP.
 - P5 (compact "also built" row): Workboard: MERN, JWT, Admin/Member RBAC, REST, Railway, live at https://team-task-manager-production-da73.up.railway.app
 - P6 (compact row): Google Play Store EDA (during the Elevance internship).

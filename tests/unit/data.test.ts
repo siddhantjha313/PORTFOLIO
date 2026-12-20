@@ -5,7 +5,7 @@ import { caseStudyProjects, featuredProjects, otherProjects, projects } from "@/
 import { profile } from "@/data/profile";
 import { skillGroups } from "@/data/skills";
 import { journey } from "@/data/journey";
-import { caseStudyCopy, sections } from "@/data/meta";
+import { caseStudyCopy, exhibitCopy, sections } from "@/data/meta";
 import type { Link } from "@/data/types";
 
 const TODO = /TODO\(you\)/;
@@ -66,6 +66,26 @@ describe("projects", () => {
       expect(headings, p.slug).toEqual(order);
     }
     for (const p of featuredProjects) expect(p.caseStudy, p.slug).toBe(true);
+  });
+
+  it("shows the job agents' human approval as a confirmed step between scoring and tailoring (owner, 2026-12-20)", () => {
+    const p = projects.find((x) => x.slug === "job-agents")!;
+    const labels = p.architecture!.nodes.map((n) => n.label);
+    const approve = p.architecture!.nodes.find((n) => n.human)!;
+    expect(approve, "human stage").toBeDefined();
+    expect(approve.unconfirmed, "approval is confirmed").toBeFalsy();
+    expect(labels.indexOf(approve.label)).toBe(labels.indexOf("Score roles") + 1);
+    expect(labels.indexOf("Tailor CV")).toBe(labels.indexOf(approve.label) + 1);
+    // The exhibit draws the same order, and its owner headers cover every lane exactly once.
+    expect(p.exhibitSteps).toEqual(["Find", "Score", "Approve", "Tailor", "Submit"]);
+    expect(exhibitCopy.agents.groups.reduce((s, g) => s + g.lanes, 0)).toBe(p.exhibitSteps!.length);
+  });
+
+  it("never claims compliance with Indeed's terms (owner decision 2026-12-20: not stated)", () => {
+    for (const f of contentFiles()) {
+      const prose = f.text.replace(/^\s*(\/\/|\*|\{\/\*).*$/gm, ""); // code comments may explain the decision
+      expect(prose, f.path).not.toMatch(/\b(terms of (service|use)|site terms|ToS)\b|\bterms\b[^.]*\b(respected|complian\w*|comply)/i);
+    }
   });
 
   it("has unique slugs", () => {
