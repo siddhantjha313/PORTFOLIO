@@ -7,6 +7,14 @@ import { Button } from "@/components/ui/Button";
 import { copy, ui } from "@/data/meta";
 import { profile } from "@/data/profile";
 import { resumeAvailable } from "@/lib/resume";
+import { projects } from "@/data/projects";
+import { projectAnchor } from "@/lib/anchors";
+
+const anchorFor = (slug: string) => {
+  const p = projects.find((x) => x.slug === slug);
+  if (!p) throw new Error(`profile lists an unknown project: ${slug}`);
+  return projectAnchor(p);
+};
 
 export function Hero() {
   const github = profile.links.find((l) => l.label === "GitHub");
@@ -76,16 +84,36 @@ export function Hero() {
           <h2 className="mb-4 font-mono text-xs tracking-[0.14em] text-mute uppercase">
             {copy.hero.proofLabel}
           </h2>
-          <ol className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid gap-x-8 gap-y-1 sm:grid-cols-3">
             {profile.proofPoints.map((p, i) => (
-              <li key={p} className="flex gap-3 text-sm leading-snug text-ink">
-                <span className="font-mono text-xs text-accent-text tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span>{p}</span>
+              <li key={p.slug}>
+                <a
+                  href={`#${anchorFor(p.slug)}`}
+                  className="flex min-h-11 gap-3 py-1 text-sm leading-snug text-ink underline-offset-4 hover:underline"
+                >
+                  <span className="font-mono text-xs text-accent-text tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <span>{p.text}</span>
+                </a>
               </li>
             ))}
           </ol>
+          <div className="mt-3 flex flex-col gap-x-3 text-sm text-mute sm:flex-row sm:flex-wrap sm:items-center">
+            <h3 className="font-mono text-xs tracking-[0.14em] uppercase">{copy.hero.otherLabel}</h3>
+            <ul className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
+              {profile.otherBuilds.map((p, i) => (
+                <li key={p.slug} className="flex items-center gap-3">
+                  {i > 0 && (
+                    <span aria-hidden="true" className="hidden sm:inline">
+                      ·
+                    </span>
+                  )}
+                  <a href={`#${anchorFor(p.slug)}`} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">
+                    {p.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

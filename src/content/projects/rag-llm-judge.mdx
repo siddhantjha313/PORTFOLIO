@@ -1,4 +1,6 @@
-{/* Case study. Facts only (CLAUDE.md FACTS); every missing fact is a TODO(you) line, which never renders. */}
+{/* Case study. Facts only (CLAUDE.md FACTS); every missing fact is a TODO(you) line, which never renders.
+    Section order (UI-2027 §2.4): Problem, Approach, Architecture, Evaluation, Results, What broke, Trade-offs,
+    What I would change next. Architecture and Trade-offs render from src/data/projects.ts. */}
 
 
 ## Problem
@@ -13,18 +15,26 @@
 
 ## Architecture
 
-- TODO(you): architecture notes (or link to the repo README).
+<Architecture slug="rag-llm-judge" />
 
 ## Evaluation
 
 - The judge's agreement is checked with Cohen's kappa.
-- TODO(you): measured kappa value, eval set size and how it was measured. No number is shown until you confirm it.
+- TODO(you): golden set (size, how cases were chosen), human label count, and how the judge was run. No number is shown until you confirm it.
 - TODO(you): link to the eval results table.
+
+## Results
+
+- TODO(you): measured results with their n and conditions (kappa with label count, baseline comparison, latency and cost).
 
 ## What broke
 
-- TODO(you): what broke and how you fixed it.
+- TODO(you): the thing that failed, why, what you did about it, what you would do differently. Do not sand it down.
 
-## What I would change
+## Trade-offs
+
+<TradeOffs slug="rag-llm-judge" />
+
+## What I would change next
 
 - TODO(you): what you would change next time.

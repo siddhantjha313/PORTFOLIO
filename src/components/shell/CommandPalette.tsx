@@ -5,7 +5,8 @@ import { Kbd } from "@/components/ui/Kbd";
 import { cn } from "@/lib/cn";
 import { motionCopy, paletteCopy, sections, ui } from "@/data/meta";
 import { setMotionPaused, useMotionPaused } from "@/lib/motion-pause";
-import { featuredProjects } from "@/data/projects";
+import { projects } from "@/data/projects";
+import { projectAnchor } from "@/lib/anchors";
 import { profile } from "@/data/profile";
 import { fuzzyFilter } from "@/lib/fuzzy";
 import { scrollToId } from "@/lib/scroll";
@@ -42,12 +43,12 @@ export function CommandPalette() {
     const list: Command[] = [
       // Only sections that exist on the page (unbuilt ones are skipped at open time, see `available`).
       ...sections.map((s) => ({ id: `s-${s.id}`, label: s.label, group: "sections" as const, run: () => scrollToId(s.id) })),
-      ...featuredProjects.map((p) => ({
+      ...projects.map((p) => ({
         id: `p-${p.slug}`,
         label: p.title,
         group: "projects" as const,
         keywords: p.stack.join(" "),
-        run: () => scrollToId(`exhibit-${p.slug}`),
+        run: () => scrollToId(projectAnchor(p)),
       })),
       {
         id: "a-theme",

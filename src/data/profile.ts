@@ -31,12 +31,18 @@ export const profile = {
    * TODO(you): add public/resume.pdf
    */
   resumePath: "/resume.pdf",
-  /** Four proof points for the hero and the Recruiter Fast Lane. Facts only, no numbers. */
+  /**
+   * Hero project list (UI-2027 §2.1): the three flagships in Exhibit Hall order, then the smaller
+   * "other builds". Facts only, no numbers. `slug` links each line to its project anchor.
+   */
   proofPoints: [
-    "RAG pipeline with an LLM judge validated by Cohen's kappa",
-    "Two-agent job automation with real applications logged",
-    "n8n workflows connected to Claude through MCP",
-    "Workboard, a MERN team task manager live on Railway",
+    { slug: "rag-llm-judge", text: "RAG pipeline with an LLM judge validated by Cohen's kappa" },
+    { slug: "job-agents", text: "Two-agent job automation with real applications logged" },
+    { slug: "ai-gym-tracker", text: "Computer-vision gym tracker with TensorFlow and OpenCV" },
+  ],
+  otherBuilds: [
+    { slug: "n8n-claude-mcp", text: "n8n workflows connected to Claude through MCP" },
+    { slug: "workboard", text: "Workboard, a MERN task manager live on Railway" },
   ],
   /** Honest "what's next" line for About. Cloud is a real gap; never implied as experience. */
   next: "Next: deploying a project on a cloud platform (AWS or similar).",

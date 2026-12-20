@@ -6,13 +6,14 @@ import { Footer } from "@/components/shell/Footer";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { caseStudyCopy as c, copy, nav, pendingLink, site } from "@/data/meta";
-import { featuredProjects } from "@/data/projects";
+import { caseStudyProjects, featuredProjects } from "@/data/projects";
+import { projectAnchor } from "@/lib/anchors";
 import { isTodo } from "@/lib/todo";
 
-// One MDX case study per featured project (src/content/projects/<slug>.mdx).
+// One MDX case study per project with `caseStudy: true` (src/content/projects/<slug>.mdx).
 // Unknown slugs: notFound() here, and src/proxy.ts makes the HTTP status a real 404.
 
-const slugs = featuredProjects.map((p) => p.slug);
+const slugs = caseStudyProjects.map((p) => p.slug);
 const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export function generateStaticParams() {
@@ -21,7 +22,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const p = featuredProjects.find((x) => x.slug === slug);
+  const p = caseStudyProjects.find((x) => x.slug === slug);
   if (!p) return { robots: { index: false } };
   return {
     title: `${p.title}: ${c.titleSuffix} · ${site.name}`,
@@ -32,9 +33,9 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
-  const index = featuredProjects.findIndex((x) => x.slug === slug);
-  if (index < 0) notFound();
-  const p = featuredProjects[index];
+  const p = caseStudyProjects.find((x) => x.slug === slug);
+  if (!p) notFound();
+  const index = featuredProjects.indexOf(p); // -1 for an "other build"
   const { default: Body } = await import(`@/content/projects/${slug}.mdx`);
 
   return (
@@ -53,7 +54,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <div className="mx-auto grid max-w-[1200px] grid-cols-12 gap-x-6 px-5 pt-28 pb-24 md:px-8 md:pt-36">
           <div className="col-span-12 mb-10">
             <Link
-              href={`/#exhibit-${p.slug}`}
+              href={`/#${projectAnchor(p)}`}
               className="inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wide text-mute uppercase hover:text-ink"
             >
               <span aria-hidden="true">←</span> {c.back}
@@ -62,7 +63,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
           <header className="col-span-12 md:col-span-10">
             <p className="font-mono text-xs tracking-[0.14em] text-mute uppercase">
-              {c.eyebrow} · {copy.exhibits.exhibitLabel} {String(index + 1).padStart(2, "0")}
+              {c.eyebrow}
+              {index >= 0 && ` · ${copy.exhibits.exhibitLabel} ${String(index + 1).padStart(2, "0")}`}
             </p>
             <h1 className="mt-4 font-display text-[clamp(2rem,6vw,4.25rem)] leading-[1] font-bold tracking-[-0.04em] text-balance text-ink">
               {p.title}

@@ -2,6 +2,8 @@ import type { MDXComponents } from "mdx/types";
 import { isValidElement, type ReactNode } from "react";
 import { ui } from "@/data/meta";
 import { isTodo } from "@/lib/todo";
+import { ArchitectureDiagram } from "@/components/viz/ArchitectureDiagram";
+import { TradeOffs } from "@/components/projects/TradeOffs";
 
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -21,6 +23,9 @@ const slug = (s: string) =>
  * user has not supplied; those never render. A section's missing facts show once as "Coming soon".
  */
 const components: MDXComponents = {
+  // Rendered from src/data, so a fact lives in one place (UI-2027 §2.2, §2.3).
+  Architecture: ArchitectureDiagram,
+  TradeOffs,
   h1: () => null, // the page renders the title from src/data
   h2: ({ children }) => (
     <h2 id={slug(textOf(children))} className="mt-14 mb-4 scroll-mt-24 font-display text-2xl font-semibold tracking-tight text-balance text-ink first:mt-0">

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { sections } from "../../src/data/meta";
-import { featuredProjects, projects } from "../../src/data/projects";
+import { caseStudyProjects, featuredProjects, projects } from "../../src/data/projects";
 import { profile } from "../../src/data/profile";
 import { THEMES, horizontalOverflow, prepare, trackErrors } from "./helpers";
 
@@ -28,12 +28,19 @@ for (const width of WIDTHS) {
   }
 }
 
-test("every featured project has a case study, unknown slugs 404", async ({ page, request }) => {
+test("every case study renders, flagships with architecture and trade-offs; unknown slugs 404", async ({ page, request }) => {
   await prepare(page);
-  for (const p of featuredProjects) {
+  for (const p of caseStudyProjects) {
     const res = await page.goto(`/projects/${p.slug}`);
     expect(res?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.title);
+    await expect(page.getByRole("heading", { level: 2, name: "What broke" })).toBeVisible();
+    if (p.architecture) {
+      const fig = page.getByRole("figure");
+      await expect(fig).toContainText(p.architecture.summary);
+      await expect(fig.locator(":scope > ol > li")).toHaveCount(p.architecture.nodes.length);
+    }
+    for (const t of p.tradeoffs ?? []) await expect(page.getByRole("heading", { level: 3, name: t.topic })).toBeVisible();
     expect(await page.locator("main").innerText()).not.toMatch(/TODO\(/);
     expect(await horizontalOverflow(page)).toBe(0);
   }
@@ -79,7 +86,7 @@ test("SEO surface: metadata, JSON-LD Person, OG image, robots, sitemap", async (
   expect(og.headers()["content-type"]).toBe("image/png");
   expect((await request.get("/robots.txt")).status()).toBe(200);
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  for (const p of featuredProjects) expect(sitemap).toContain(`/projects/${p.slug}`);
+  for (const p of caseStudyProjects) expect(sitemap).toContain(`/projects/${p.slug}`);
 });
 
 test("first screen: real stat counts after hydration, working resume control, role sub-line (UI-2027 §4)", async ({ page }) => {

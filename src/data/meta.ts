@@ -149,6 +149,7 @@ export const copy = {
     eyebrow: "The Intelligence Lab",
     status: "online",
     proofLabel: "What I have built",
+    otherLabel: "Other builds",
     factsLabel: "Quick facts",
   },
   about: {
@@ -176,13 +177,13 @@ export const copy = {
     usedIn: "Used in",
   },
   exhibits: {
-    title: { before: "Four systems,", accent: "explained", after: "." },
+    title: { before: "Three systems,", accent: "explained", after: "." },
     lead: "Each exhibit shows how one project works. The moving diagrams are illustrations, not screenshots.",
     exhibitLabel: "Exhibit",
     stackLabel: "Stack",
     linksLabel: "Links",
     proofLabel: "Measured",
-    alsoBuilt: "Also built",
+    alsoBuilt: "Other builds",
     /** Plain vertical list of every project, independent of the horizontal rail (UI-2027 §6.1). */
     allProjects: "View all projects",
   },
@@ -234,7 +235,7 @@ export const copy = {
   },
 } as const;
 
-/** Labels inside the four exhibit motion graphics. */
+/** Labels inside the exhibit motion graphics. */
 export const exhibitCopy = {
   rag: {
     tokens: ["The", "answer", "is", "built", "from", "retrieved", "passages,", "then", "graded."],
@@ -282,13 +283,27 @@ export const paletteCopy = {
 /** Case-study pages (/projects/[slug]). */
 export const caseStudyCopy = {
   eyebrow: "Case study",
-  back: "Back to the Exhibit Hall",
+  back: "Back to the projects",
   home: "Home",
   stack: "Stack",
   links: "Links",
   contents: "On this page",
-  sections: ["Problem", "Approach", "Architecture", "Evaluation", "What broke", "What I would change"],
+  sections: ["Problem", "Approach", "Architecture", "Evaluation", "Results", "What broke", "Trade-offs", "What I would change next"],
   open: "Read the case study",
+  /** Architecture diagram and trade-offs block (UI-2027 §2.2, §2.3). */
+  architecture: {
+    label: "Architecture",
+    toConfirm: "To confirm",
+    unconfirmedStage: "Not confirmed: this stage may not exist",
+    flowNote: "Stages in order",
+    componentsNote: "Parts of the system. How data moves between them is not confirmed yet.",
+  },
+  tradeoffs: {
+    decision: "Decision",
+    measured: "Measured alternative",
+    why: "Why",
+    notWritten: "Not written yet.",
+  },
   titleSuffix: "case study",
 } as const;
 

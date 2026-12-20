@@ -1,4 +1,6 @@
-{/* Case study. Facts only (CLAUDE.md FACTS); every missing fact is a TODO(you) line, which never renders. */}
+{/* Case study. Facts only (CLAUDE.md FACTS); every missing fact is a TODO(you) line, which never renders.
+    Section order (UI-2027 §2.4): Problem, Approach, Architecture, Evaluation, Results, What broke, Trade-offs,
+    What I would change next. Architecture and Trade-offs render from src/data/projects.ts. */}
 
 
 ## Problem
@@ -10,20 +12,29 @@
 
 - Two agents: JobSeeker searches Indeed and scores roles; JobSubmitter tailors the CV and submits.
 - TODO(you): tech stack, how roles are scored, how the CV is tailored.
+- TODO(you): confirm whether you approve each application before it is sent, and how Indeed's terms are respected. The site states neither until you confirm it.
 
 ## Architecture
 
-- TODO(you): architecture notes.
+<Architecture slug="job-agents" />
 
 ## Evaluation
 
 - Real applications are logged.
-- TODO(you): how outcomes are measured (no numbers until you confirm them).
+- TODO(you): task success rate and cost per task, with how many runs (no numbers until you confirm them).
+
+## Results
+
+- TODO(you): measured outcomes with their n and conditions.
 
 ## What broke
 
-- TODO(you): what broke and how you fixed it.
+- TODO(you): the thing that failed, why, what you did about it, what you would do differently.
 
-## What I would change
+## Trade-offs
+
+<TradeOffs slug="job-agents" />
+
+## What I would change next
 
 - TODO(you): what you would change next time.

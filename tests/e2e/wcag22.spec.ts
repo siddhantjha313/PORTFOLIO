@@ -5,6 +5,8 @@ import { horizontalOverflow, prepare } from "./helpers";
 
 // UI-2027 §6: WCAG 2.2 AA additions (2.4.11, 2.5.8), reflow, anchors, Home/End and the palette.
 
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 const FOCUSABLE =
   "a[href], button, input, select, textarea, [role=radio], [tabindex]:not([tabindex='-1'])";
 
@@ -95,7 +97,7 @@ test.describe("Exhibit Hall anchors and the all-projects list", () => {
     const list = page.getByRole("navigation", { name: "View all projects" });
     await expect(list.getByRole("link")).toHaveCount(featuredProjects.length + otherProjects.length);
     const target = featuredProjects[2];
-    await list.getByRole("link", { name: new RegExp(target.title.replace(/[+]/g, "\\+")) }).click();
+    await list.getByRole("link", { name: new RegExp(escapeRe(target.title)) }).click();
     await expect(page).toHaveURL(new RegExp(`#${projectAnchor(target)}$`));
     await expect(page.locator(`#${projectAnchor(target)}`)).toBeFocused();
     await expect(page.locator(`#exhibit-${target.slug}`)).toBeInViewport();
@@ -108,7 +110,7 @@ test.describe("Exhibit Hall anchors and the all-projects list", () => {
     await page.waitForLoadState("networkidle");
     await expect(page.locator("[data-pinned]")).toHaveCount(0);
     const target = otherProjects[0];
-    await page.getByRole("navigation", { name: "View all projects" }).getByRole("link", { name: new RegExp(target.title) }).click();
+    await page.getByRole("navigation", { name: "View all projects" }).getByRole("link", { name: new RegExp(escapeRe(target.title)) }).click();
     await expect(page.locator(`#${projectAnchor(target)}`)).toBeInViewport();
   });
 

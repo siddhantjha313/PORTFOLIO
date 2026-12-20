@@ -1,11 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { featuredProjects, projects } from "@/data/projects";
+import { caseStudyProjects, featuredProjects, otherProjects, projects } from "@/data/projects";
 import { profile } from "@/data/profile";
 import { skillGroups } from "@/data/skills";
 import { journey } from "@/data/journey";
-import { sections } from "@/data/meta";
+import { caseStudyCopy, sections } from "@/data/meta";
 import type { Link } from "@/data/types";
 
 const TODO = /TODO\(you\)/;
@@ -32,10 +32,40 @@ const allLinks: { owner: string; link: Link }[] = [
 ];
 
 describe("projects", () => {
-  it("has exactly four featured projects, each mapped to its own exhibit", () => {
-    expect(featuredProjects).toHaveLength(4);
-    const exhibits = featuredProjects.map((p) => p.exhibit);
-    expect(new Set(exhibits)).toEqual(new Set(["rag", "gym", "agents", "mcp"]));
+  it("has three flagships in UI-2027 order: RAG, job agents, gym tracker", () => {
+    expect(featuredProjects.map((p) => p.slug)).toEqual(["rag-llm-judge", "job-agents", "ai-gym-tracker"]);
+    expect(featuredProjects.map((p) => p.exhibit)).toEqual(["rag", "agents", "gym"]);
+  });
+
+  it("lists the flagships in the hero in the same order, then the other builds", () => {
+    expect(profile.proofPoints.map((p) => p.slug)).toEqual(featuredProjects.map((p) => p.slug));
+    for (const o of profile.otherBuilds) expect(otherProjects.some((p) => p.slug === o.slug), o.slug).toBe(true);
+  });
+
+  it("gives every flagship an architecture and a trade-off, with facts that are never TODOs", () => {
+    for (const p of featuredProjects) {
+      expect(p.architecture, p.slug).toBeDefined();
+      expect(p.tradeoffs?.length, p.slug).toBeGreaterThan(0);
+      expect(p.architecture!.summary, p.slug).not.toMatch(TODO);
+      for (const n of p.architecture!.nodes) {
+        for (const f of n.facts) expect(f, `${p.slug}: ${n.label}`).not.toMatch(TODO);
+        if (n.todo) expect(n.todo, `${p.slug}: ${n.label}`).toMatch(TODO);
+        // A stage with nothing confirmed must say what is missing.
+        if (n.facts.length === 0) expect(n.todo, `${p.slug}: ${n.label}`).toBeDefined();
+      }
+      for (const t of p.tradeoffs!) expect(t.topic, p.slug).not.toMatch(TODO);
+    }
+  });
+
+  it("has an MDX case study for every caseStudy project, with the UI-2027 section order", () => {
+    const order = ["Problem", "Approach", "Architecture", "Evaluation", "Results", "What broke", "Trade-offs", "What I would change next"];
+    expect(caseStudyCopy.sections).toEqual(order);
+    for (const p of caseStudyProjects) {
+      const mdx = readFileSync(`src/content/projects/${p.slug}.mdx`, "utf8");
+      const headings = [...mdx.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim());
+      expect(headings, p.slug).toEqual(order);
+    }
+    for (const p of featuredProjects) expect(p.caseStudy, p.slug).toBe(true);
   });
 
   it("has unique slugs", () => {

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { featuredProjects } from "../../src/data/projects";
 import { prepare } from "./helpers";
 
 test.use({ viewport: { width: 1280, height: 800 } });
@@ -65,8 +66,9 @@ test("tabbing into a later exhibit brings its panel into view (pinned hall)", as
   await prepare(page);
   await page.goto("/");
   await expect(page.locator("[data-pinned]")).toHaveCount(1);
-  const target = page.locator("#exhibit-n8n-claude-mcp");
-  const link = page.locator("article[aria-labelledby='exhibit-n8n-claude-mcp'] a").first();
+  const last = featuredProjects[featuredProjects.length - 1].slug;
+  const target = page.locator(`#exhibit-${last}`);
+  const link = page.locator(`article[aria-labelledby='exhibit-${last}'] a`).first();
   await link.focus();
   await page.waitForTimeout(400);
   await expect(link).toBeInViewport();

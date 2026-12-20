@@ -29,11 +29,48 @@ export type Metric =
 
 export type ExhibitKind = "rag" | "gym" | "agents" | "mcp";
 
+/**
+ * One box in an architecture diagram. `facts` are confirmed (from FACTS); `todo` names what is not
+ * confirmed yet and renders as "To confirm: …" (the TODO marker itself never renders).
+ * `unconfirmed` marks a whole stage that may not exist (dashed box), e.g. an optional reranker.
+ */
+export type ArchNode = {
+  label: string;
+  /** Which component or agent owns the stage, e.g. "JobSeeker". */
+  owner?: string;
+  facts: string[];
+  todo?: Todo;
+  unconfirmed?: boolean;
+};
+
+export type Architecture = {
+  /** "flow": stages in order, joined by arrows. "components": parts of the system, no data flow drawn. */
+  kind: "flow" | "components";
+  /** One-sentence text alternative, read before the list. Facts only. */
+  summary: string;
+  nodes: ArchNode[];
+  /** Where the whole thing runs, e.g. "Served by FastAPI". */
+  frame?: string;
+};
+
+/** A design decision: what was chosen, the measured alternative, and why. TODO until the owner writes it. */
+export type TradeOff = {
+  /** The question the decision answers. Phrased from facts only. */
+  topic: string;
+  decision: string | Todo;
+  measured: string | Todo;
+  why: string | Todo;
+};
+
 export type Project = {
   slug: string;
   title: string;
-  /** 4 featured (Exhibit Hall), the rest in the compact "also built" row. */
+  /** 3 flagships (Exhibit Hall, in this order), the rest in the compact "Other builds" row. */
   featured: boolean;
+  /** Has an MDX case study at src/content/projects/<slug>.mdx (served at /projects/<slug>). */
+  caseStudy?: boolean;
+  architecture?: Architecture;
+  tradeoffs?: TradeOff[];
   /** One line, outcome first. Must never contain a TODO for featured projects. */
   tagline: string;
   /** 2 to 3 factual bullets. */
