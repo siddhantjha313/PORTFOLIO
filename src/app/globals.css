@@ -193,30 +193,6 @@ html.theme-transition::view-transition-new(root) {
 
 /* ---------- Phase 4 motion layer (transform + opacity only; all static under reduced motion) ---------- */
 
-/* Kinetic headline: words rise out of a mask. Needs JS (html.js) so no-JS visitors get plain text. */
-.kinetic-mask {
-  display: inline-block;
-  overflow: clip;
-  overflow-clip-margin: 0.12em;
-  vertical-align: top;
-  padding-bottom: 0.06em;
-}
-.kinetic-word {
-  display: inline-block;
-}
-@media (prefers-reduced-motion: no-preference) {
-  html.js .kinetic-word {
-    animation: kinetic-rise 0.7s var(--ease-out-soft) both;
-    animation-delay: calc(80ms + var(--i, 0) * 55ms);
-  }
-}
-@keyframes kinetic-rise {
-  from {
-    transform: translateY(105%);
-    opacity: 0;
-  }
-}
-
 /* Reveal on scroll. Only elements JS marked as below the fold are ever hidden. */
 [data-reveal] {
   transition:
@@ -226,33 +202,6 @@ html.theme-transition::view-transition-new(root) {
 [data-reveal="hidden"] {
   opacity: 0;
   transform: translateY(24px);
-}
-
-/* Boot sequence (inside the hero status log). Only while html.boot is set; never covers content. */
-.boot-bar {
-  visibility: hidden;
-  transform-origin: left;
-}
-@media (prefers-reduced-motion: no-preference) {
-  html.boot .boot-line {
-    animation: boot-line 0.32s var(--ease-out-soft) both;
-    animation-delay: calc(150ms + var(--i, 0) * 380ms);
-  }
-  html.boot .boot-bar {
-    visibility: visible;
-    animation: boot-bar 1.4s cubic-bezier(0.5, 0, 0.3, 1) both;
-  }
-}
-@keyframes boot-line {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-@keyframes boot-bar {
-  from {
-    transform: scaleX(0);
-  }
 }
 
 /* Scroll progress: CSS scroll-driven animation (no JS). Hidden where unsupported or reduced motion. */

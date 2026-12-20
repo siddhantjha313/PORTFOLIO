@@ -11,7 +11,6 @@ test("reduced motion: no boot, no pin, no smooth scroll, everything static and v
   await expect(html).not.toHaveClass(/\blenis\b/);
   await expect(page.locator("[data-pinned]")).toHaveCount(0);
   await expect(page.locator('[data-reveal="hidden"]')).toHaveCount(0);
-  await expect(page.locator(".kinetic-word").first()).toHaveCSS("animation-name", "none");
 
   // All four exhibits are stacked and visible, each with its final frame.
   for (const p of featuredProjects) {

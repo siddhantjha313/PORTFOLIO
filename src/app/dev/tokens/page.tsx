@@ -104,7 +104,7 @@ function Panel({ theme, tokens }: { theme: ThemeName; tokens: Record<ThemeName, 
           Geist body text at 16px. Secondary copy uses --mute. <a className="text-ice underline underline-offset-4" href="#top">An --ice link</a> and{" "}
           <span className="text-accent-text">--accent-text</span>.
         </p>
-        <p className="font-mono text-xs tracking-wide text-mute uppercase">JetBrains Mono · status · boot log</p>
+        <p className="font-mono text-xs tracking-wide text-mute uppercase">JetBrains Mono · status · labels</p>
       </section>
 
       <section aria-label={`${theme} controls`} className="flex flex-wrap items-center gap-3">

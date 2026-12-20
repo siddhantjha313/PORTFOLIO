@@ -3,11 +3,10 @@ import type { Page } from "@playwright/test";
 export const THEMES = ["light", "dark"] as const;
 export type Theme = (typeof THEMES)[number];
 
-/** Skip the once-per-session intro and pin the theme choice before any page script runs. */
+/** Pin the theme choice before any page script runs. */
 export async function prepare(page: Page, theme?: Theme) {
   await page.addInitScript((t) => {
     try {
-      sessionStorage.setItem("il-booted", "1");
       if (t) localStorage.setItem("il-theme", t);
     } catch {}
   }, theme);

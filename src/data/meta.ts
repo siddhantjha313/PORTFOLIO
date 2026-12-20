@@ -51,10 +51,6 @@ export const ui = {
     tooltip: "Choose light, dark, or follow your system setting",
     paletteCommand: "Toggle theme",
   },
-  boot: {
-    lines: ["loading retrieval index…", "judge calibrated…", "online"],
-    ok: "ok",
-  },
   palette: {
     open: "Open command palette",
     placeholder: "Jump to a section or project…",
@@ -83,7 +79,7 @@ export const lifecycle = [
   {
     id: "hydrate",
     label: "Hydrate islands",
-    detail: "Only small client islands load JavaScript: theme toggle, command palette, neural field, Exhibit Hall and the playground.",
+    detail: "Only small client islands load JavaScript: theme toggle, command palette, Exhibit Hall, Eval Lab and the playground.",
   },
   {
     id: "web-vitals",

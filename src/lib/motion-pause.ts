@@ -2,8 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
-// "Pause animations" (WCAG 2.2.2): one switch for every self-running loop (neural field, exhibit
-// graphics, Eval Lab signal). Scroll-driven motion is user-controlled and is not affected.
+// "Pause animations" (WCAG 2.2.2): one switch for every self-running loop (exhibit graphics,
+// Eval Lab signal). Scroll-driven motion is user-controlled and is not affected.
 // Persisted in localStorage; works in memory when storage is blocked.
 const KEY = "il-motion";
 let paused: boolean | null = null;

@@ -3,7 +3,7 @@ import { Geist, Instrument_Serif, JetBrains_Mono, Unbounded } from "next/font/go
 import { ThemeProvider } from "@/components/shell/ThemeProvider";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { site, ui } from "@/data/meta";
-import { bootInitScript, themeInitScript } from "@/lib/theme";
+import { jsInitScript, themeInitScript } from "@/lib/theme";
 import { jsonLdScript, personJsonLd, siteUrl } from "@/lib/seo";
 import { profile } from "@/data/profile";
 import "./globals.css";
@@ -60,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${serif.variable} ${sans.variable} ${mono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript + bootInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript + jsInitScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(personJsonLd()) }} />
       </head>
       <body>

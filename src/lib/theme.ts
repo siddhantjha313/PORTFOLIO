@@ -9,7 +9,6 @@ export const THEME_CHOICES: readonly ThemeChoice[] = ["light", "dark", "system"]
 export const THEME_STORAGE_KEY = "il-theme";
 export const DARK_QUERY = "(prefers-color-scheme: dark)";
 export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-export const BOOT_SESSION_KEY = "il-booted";
 
 export function isThemeChoice(value: unknown): value is ThemeChoice {
   return value === "light" || value === "dark" || value === "system";
@@ -32,11 +31,7 @@ export const themeInitScript = `(function(){var c;try{c=localStorage.getItem(${J
 )}).matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")})();`;
 
 /**
- * Inline head script for the boot sequence: on the first visit of a session, with motion allowed,
- * on the home page it adds `boot` to <html> before first paint so the status-log sequence starts from the first frame.
- * Without JavaScript the class is never added, so the log shows its final state. It also adds `js`, which
- * gates CSS-only entrances (kinetic headline) so no-JS visitors get static text.
+ * Inline head script: adds `js` to <html> before first paint. CSS that needs JavaScript (for example the
+ * pinned Exhibit Hall's track styles) is gated on it, so visitors without JavaScript get the static page.
  */
-export const bootInitScript = `(function(){document.documentElement.classList.add("js");try{if(location.pathname==="/"&&!sessionStorage.getItem(${JSON.stringify(
-  BOOT_SESSION_KEY,
-)})&&!window.matchMedia(${JSON.stringify(REDUCED_MOTION_QUERY)}).matches){document.documentElement.classList.add("boot")}}catch(e){}})();`;
+export const jsInitScript = `document.documentElement.classList.add("js");`;

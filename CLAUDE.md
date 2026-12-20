@@ -2,7 +2,7 @@
 
 ## Project summary
 
-"The Intelligence Lab" is the 2027 AI/ML engineer portfolio of Siddhant Jha (B.Tech CSE AI/ML, KR Mangalam University, batch 2027), targeting fresher and internship roles in AI/ML, Generative AI, LLM engineering, full-stack and data science (Remote or Delhi NCR). It is a live AI mission-control console, not a brochure: skippable boot sequence, cursor-reactive neural field, kinetic hero headline "Turning intelligence into engineering.", a pinned horizontal Exhibit Hall (3 flagships since UI-2027 §2.1, each with its own motion graphic), Eval Lab, three Simulated playground demos, an "Under the Hood" scroll-driven diagram of how this site works, Ctrl/Cmd+K command palette, Recruiter Fast Lane, and a Light / Dark / System theme toggle. A recruiter should decide within about one second that Siddhant is worth contacting, and every claim must be true.
+"The Intelligence Lab" is the 2027 AI/ML engineer portfolio of Siddhant Jha (B.Tech CSE AI/ML, KR Mangalam University, batch 2027), targeting fresher and internship roles in AI/ML, Generative AI, LLM engineering, full-stack and data science (Remote or Delhi NCR). It is a live AI mission-control console, not a brochure: a static hero headline "Turning intelligence into engineering." beside a quiet drawing of the real RAG pipeline (boot sequence, neural-field canvas and decorative motion removed in UI-2027 §7), a pinned horizontal Exhibit Hall (3 flagships since UI-2027 §2.1, each with its own motion graphic), Eval Lab, three Simulated playground demos, an "Under the Hood" scroll-driven diagram of how this site works, Ctrl/Cmd+K command palette, Recruiter Fast Lane, and a Light / Dark / System theme toggle. A recruiter should decide within about one second that Siddhant is worth contacting, and every claim must be true.
 
 ## Source of truth
 
@@ -56,7 +56,7 @@ The old single-file HTML prototype is **discarded**: idea reference only. Never 
 | Display | Unbounded (variable) | Hero headline, section titles, big numbers |
 | Editorial accent | Instrument Serif Italic | One emphasized word per headline, pull quotes |
 | Body | Geist (fallback IBM Plex Sans) | Paragraphs, UI text |
-| Mono | JetBrains Mono | Labels, status bar, code, boot log |
+| Mono | JetBrains Mono | Labels, status bar, code |
 
 - Load with `next/font/google`; names use underscores (`Instrument_Serif`, `JetBrains_Mono`).
 - **Phase 2 result:** all four load and self-host, including **Unbounded** (no fallback needed). CSS variables: `--font-unbounded`, `--font-instrument-serif`, `--font-geist`, `--font-jetbrains-mono`; Tailwind: `font-display`, `font-serif`, `font-sans`, `font-mono`.
@@ -65,7 +65,7 @@ The old single-file HTML prototype is **discarded**: idea reference only. Never 
 
 ## Honesty rules
 
-- Content lives only in `src/data/*.ts` and `src/content/*.mdx`. **No user-visible string hard-coded in a component.** UI strings (boot log, palette commands, nav labels, "Simulated", "Illustration", button labels) live in `src/data/meta.ts`; demo copy and corpora live in `src/data/playground.ts`.
+- Content lives only in `src/data/*.ts` and `src/content/*.mdx`. **No user-visible string hard-coded in a component.** UI strings (palette commands, nav labels, "Simulated", "Illustration", button labels) live in `src/data/meta.ts`; demo copy and corpora live in `src/data/playground.ts`.
 - **Links are supplied by the user only. Never invent a URL**, not even a plausible-looking repo path.
 - **Metrics:** no metric is displayed until the user confirms it was measured. Until then render a `TODO(you)` placeholder and **no number**. This applies to the RAG kappa (gauge renders with no value) and every other metric.
 - **Resume (changed 2026-12-20 by `docs/UI-2027.md` §4.1):** no dead control. While `public/resume.pdf` is missing, the hero button reads "Read resume" and scrolls to the HTML resume (`#resume`); the Resume section shows no download button. A `TODO(you)` comment points at `public/resume.pdf`. Never link to a missing file. Once the file exists the hero button becomes "Resume" and the section shows "Download PDF", with no code change (build-time check). Hero CTAs: Work · Resume · GitHub.
@@ -95,7 +95,7 @@ The old single-file HTML prototype is **discarded**: idea reference only. Never 
 
 ## Stack
 
-Next.js App Router + TypeScript (server components by default; client islands only where needed) · Tailwind CSS v4 with `@theme` tokens · `motion` (`LazyMotion` + `m` from `motion/react-m`; features load lazily) for UI entrances/hover/toggle spring · `gsap` + ScrollTrigger for pinned and scrubbed scroll (loaded lazily via `loadGsap`/`useGsapEffect` in `src/lib/gsap.ts`; `@gsap/react` was removed in Phase 7) · native scrolling only (`lenis` removed 2026-12-20, UI-2027 §6.2) · Canvas 2D (neural field) and inline SVG (diagrams); no WebGL unless the budget allows · MDX case studies · `clsx` + `tailwind-merge` · Vitest · Playwright + `@axe-core/playwright` · Vercel deploy. Everything statically generated; no database. Dynamic import with `ssr: false` for canvas-heavy islands. Images via `next/image`. Pin exact versions only after install; do not copy version numbers from articles.
+Next.js App Router + TypeScript (server components by default; client islands only where needed) · Tailwind CSS v4 with `@theme` tokens · `motion` (`LazyMotion` + `m` from `motion/react-m`; features load lazily) for UI entrances/hover/toggle spring · `gsap` + ScrollTrigger for pinned and scrubbed scroll (loaded lazily via `loadGsap`/`useGsapEffect` in `src/lib/gsap.ts`; `@gsap/react` was removed in Phase 7) · native scrolling only (`lenis` removed 2026-12-20, UI-2027 §6.2) · inline SVG (diagrams; no canvas since UI-2027 §7.2); no WebGL unless the budget allows · MDX case studies · `clsx` + `tailwind-merge` · Vitest · Playwright + `@axe-core/playwright` · Vercel deploy. Everything statically generated; no database. Dynamic import with `ssr: false` for canvas-heavy islands. Images via `next/image`. Pin exact versions only after install; do not copy version numbers from articles.
 
 ### Motion rules
 Content complete and readable with no JavaScript and no animation. Animate transform and opacity only; 200 to 700 ms for UI. This means **never animate layout properties** (width, height, top, left, right, bottom, margin, padding).
@@ -103,7 +103,7 @@ Content complete and readable with no JavaScript and no animation. Animate trans
 1. `clip-path`: theme circular reveal. Reduced motion: instant swap.
 2. `stroke-dashoffset`: Journey timeline draw, pipeline paths. Reduced motion: fully drawn.
 3. `stroke` (colour/width on SVG strokes, e.g. kappa arc gauge fill). Reduced motion: final state.
-4. Text count-ups (CountUp). Reduced motion: final value shown; the final value is always in the HTML.
+4. Text count-ups. None remain since UI-2027 §7 (the About stats are plain numbers); if one returns, reduced motion shows the final value and the final value is always in the HTML.
 
 Every animation honors `prefers-reduced-motion` with a static equivalent. Exhibit Hall is a vertical stack on mobile and reduced motion (pin only inside `gsap.matchMedia`). Canvas pauses when the tab is hidden. No auto-playing video.
 
@@ -130,7 +130,7 @@ Create exactly this (the blueprint's root is `siddhant-portfolio/`; here the roo
 │  │  └─ projects/[slug]/page.tsx    MDX case study pages
 │  ├─ components/
 │  │  ├─ shell/
-│  │  │  Boot.tsx  Nav.tsx  SectionRail.tsx  ScrollProgress.tsx
+│  │  │  Nav.tsx  SectionRail.tsx  ScrollProgress.tsx
 │  │  │  CommandPalette.tsx  ThemeProvider.tsx  ThemeToggle.tsx
 │  │  │  FastLane.tsx  Footer.tsx   (SmoothScroll.tsx removed with Lenis)
 │  │  ├─ sections/
@@ -143,8 +143,8 @@ Create exactly this (the blueprint's root is `siddhant-portfolio/`; here the roo
 │  │  ├─ playground/
 │  │  │  RagExplorer.tsx  PromptLab.tsx  AgentSimulator.tsx  SimulatedBadge.tsx
 │  │  ├─ motion/
-│  │  │  NetworkCanvas.tsx  KineticHeadline.tsx  CountUp.tsx  Typewriter.tsx
-│  │  │  Reveal.tsx  Magnetic.tsx  TiltCard.tsx  Marquee.tsx
+│  │  │  Reveal.tsx  MotionToggle.tsx  MotionProvider.tsx   (UI-2027 §7 removed Boot, NetworkCanvas,
+│  │  │  KineticHeadline, CountUp, Magnetic, TiltCard, Typewriter, Marquee; headline is ui/Headline.tsx)
 │  │  ├─ viz/
 │  │  │  PipelineDiagram.tsx  KappaGauge.tsx  SkillConstellation.tsx
 │  │  │  LifecycleDiagram.tsx  SkeletonRep.tsx
@@ -181,9 +181,11 @@ UI-2027 §3 (credibility): every project has `repo` and `demo` (URL, `TODO(you)`
 
 Layout notes (Phase 3): the desktop section rail shows only at >= 1360px (narrower margins would overlap content); the mobile bottom dock shows below 768px; links to sections not yet built are omitted.
 
+UI-2027 §7 (clichés removed, 2026-12-20): no boot sequence (Boot.tsx, `html.boot`, `bootInitScript` deleted; the head script only adds `html.js`); the neural-field canvas is replaced by `viz/HeroPipeline.tsx`, a static aria-hidden SVG of the RAG stages read from `projects.ts` (lg and up, no JS, no animation); headline entrance, magnetic buttons, tilt card and count-up roll removed. Kept: theme toggle spring, Exhibit pin and graphics, the Eval Lab signal (the one signature interaction), Pause animations. Lighthouse (local prod, mobile, simulate, median of 3) before/after the canvas: Perf 92/92, LCP 3393/3414 ms, TBT 53/29 ms, CLS 0/0. The Phase 4 notes below about boot and the neural field are history.
+
 Naming: components PascalCase, hooks start with `use`, data files lowercase nouns, one component per file, no default exports from data files.
 
-Section order: Boot, Hero, About, Skill Map, Exhibit Hall (4 exhibits), Eval Lab, AI Playground (3 Simulated demos), Under the Hood, Journey, Resume, Contact.
+Section order: Hero, About, Skill Map, Exhibit Hall (4 exhibits), Eval Lab, AI Playground (3 Simulated demos), Under the Hood, Journey, Resume, Contact.
 
 ## Phases (one at a time; after each: `npm run build`, `npm test`, show changes, open desktop + 390px, wait for "continue")
 

@@ -84,10 +84,14 @@ test("Pause animations stops the looping graphics and persists (WCAG 2.2.2)", as
   await page.keyboard.press("Enter");
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
 
-  const frame = () => page.locator("canvas.neural-field").evaluate((c: HTMLCanvasElement) => c.toDataURL().length);
+  // The looping graphics are the exhibit motion graphics (the hero has no canvas since UI-2027 §7.2).
+  const graphic = page.locator("#exhibits svg").first();
+  await graphic.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(600);
+  const frame = () => graphic.evaluate((svg) => svg.outerHTML);
   const a = await frame();
-  await page.waitForTimeout(400);
-  expect(await frame()).toBe(a); // the neural field is still
+  await page.waitForTimeout(500);
+  expect(await frame()).toBe(a); // the exhibit graphic is still
 
   await page.reload();
   await expect(page.getByRole("button", { name: "Pause animations" })).toHaveAttribute("aria-pressed", "true");

@@ -53,18 +53,29 @@ test("works with JavaScript disabled", async ({ browser }) => {
   await page.goto("/");
   for (const s of sections) await expect(page.locator(`#${s.id}`)).toHaveCount(1);
   await expect(page.locator("html")).not.toHaveClass(/\bboot\b/);
-  await expect(page.locator(".kinetic-word").first()).toHaveCSS("opacity", "1");
+  await expect(page.locator("#hero-title")).toBeVisible();
   expect(await horizontalOverflow(page)).toBe(0);
   await context.close();
 });
 
-test("boot sequence plays in the hero log on a first visit and never covers the headline", async ({ page }) => {
+test("no boot sequence: a first visit goes straight to the headline (UI-2027 §7.1)", async ({ page }) => {
   await page.goto("/"); // fresh session, motion allowed
-  await expect(page.locator("html")).toHaveClass(/\bboot\b/);
+  await expect(page.locator("html")).not.toHaveClass(/\bboot\b/);
+  await expect(page.locator(".boot-line, .boot-bar")).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
-  await expect(page.locator("html")).not.toHaveClass(/\bboot\b/, { timeout: 4000 }); // ends by itself
-  await page.reload();
-  await expect(page.locator("html")).not.toHaveClass(/\bboot\b/); // once per session
+});
+
+test("hero is quiet: no canvas, no decorative motion, a static pipeline drawing (UI-2027 §7.2)", async ({ page }) => {
+  await prepare(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.locator("canvas")).toHaveCount(0);
+  const drawing = page.locator("#hero svg[viewBox]").first();
+  await expect(drawing.locator("..")).toHaveAttribute("aria-hidden", "true");
+  await expect(drawing.locator("animate, animateTransform, animateMotion")).toHaveCount(0);
+  const before = await drawing.evaluate((s) => s.outerHTML);
+  await page.waitForTimeout(500);
+  expect(await drawing.evaluate((s) => s.outerHTML)).toBe(before);
 });
 
 test("SEO surface: metadata, JSON-LD Person, OG image, robots, sitemap", async ({ page, request }) => {

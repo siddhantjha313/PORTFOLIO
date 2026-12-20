@@ -1,9 +1,7 @@
-import { Boot } from "@/components/shell/Boot";
-import { KineticHeadline } from "@/components/motion/KineticHeadline";
-import { Magnetic } from "@/components/motion/Magnetic";
 import { MotionToggle } from "@/components/motion/MotionToggle";
-import { NetworkCanvas } from "@/components/motion/NetworkCanvas";
 import { Button } from "@/components/ui/Button";
+import { Headline } from "@/components/ui/Headline";
+import { HeroPipeline } from "@/components/viz/HeroPipeline";
 import { copy, ui } from "@/data/meta";
 import { profile } from "@/data/profile";
 import { resumeAvailable } from "@/lib/resume";
@@ -27,23 +25,21 @@ export function Hero() {
       className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden pt-28 pb-14 md:pb-20"
     >
       <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10" />
-      <NetworkCanvas />
+      <HeroPipeline />
       <div className="mx-auto grid w-full max-w-[1200px] grid-cols-12 gap-x-6 px-5 md:px-8">
-        {/* Font-independent structure (no layout shift on the font swap): eyebrow + pause on one fixed-height
-            row, status log below it on phones and to the right from md. */}
-        <div className="col-span-12 mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        {/* Font-independent structure (no layout shift on the font swap): eyebrow + pause on one fixed-height row. */}
+        <div className="col-span-12 mb-10">
           <div className="flex min-h-11 items-center justify-between gap-4 md:justify-start">
             <p className="font-mono text-xs tracking-[0.14em] whitespace-nowrap text-mute uppercase">{copy.hero.eyebrow}</p>
             <MotionToggle />
           </div>
-          <Boot />
         </div>
 
         <h1 id="hero-title" className="col-span-12">
           <span translate="no" className="mb-5 block font-display text-[clamp(1.15rem,2.4vw,1.6rem)] font-semibold tracking-[-0.02em] text-ink">
             {profile.name}
           </span>
-          <KineticHeadline
+          <Headline
             className="block font-display text-[clamp(2.05rem,8.2vw,6.6rem)] leading-[0.96] font-bold tracking-[-0.045em] text-balance text-ink"
             breakAfter={[0, 1]} /* Turning / intelligence / into engineering. (stable height across the font swap) */
             parts={[
@@ -59,11 +55,9 @@ export function Hero() {
         </p>
 
         <div className="col-span-12 mt-8 flex flex-wrap gap-3">
-          <Magnetic>
-            <Button variant="primary" href="#exhibits">
-              {ui.buttons.work}
-            </Button>
-          </Magnetic>
+          <Button variant="primary" href="#exhibits">
+            {ui.buttons.work}
+          </Button>
           {/* TODO(you): add public/resume.pdf; this becomes "Resume" and opens the PDF with no code change.
               Until then it is a working control: it scrolls to the readable HTML resume. */}
           {hasResume ? (
@@ -72,11 +66,9 @@ export function Hero() {
             <Button href="#resume">{ui.buttons.readResume}</Button>
           )}
           {github && (
-            <Magnetic>
-              <Button href={github.href} external>
-                {ui.buttons.github}
-              </Button>
-            </Magnetic>
+            <Button href={github.href} external>
+              {ui.buttons.github}
+            </Button>
           )}
         </div>
 
