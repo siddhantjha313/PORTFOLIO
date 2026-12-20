@@ -1,19 +1,12 @@
 "use client";
 
-import type Lenis from "lenis";
-
-// Shared scroll target so the command palette and the skip/boot logic use Lenis when it runs,
-// and native scrolling (honouring scroll-padding-top) when it does not.
-let instance: Lenis | null = null;
-
-export function setLenis(l: Lenis | null) {
-  instance = l;
-}
+// Native scrolling only (Lenis was removed in UI-2027 §6.2): anchors, Home/End, Page Up/Down and
+// focus scrolling all behave as the browser intends, and scroll-padding keeps targets clear of the
+// fixed nav and the mobile dock.
 
 /** Jump to an absolute scroll position immediately (used by the pinned Exhibit Hall). */
 export function jumpTo(top: number) {
-  if (instance) instance.scrollTo(top, { immediate: true, force: true });
-  else window.scrollTo({ top, behavior: "instant" });
+  window.scrollTo({ top, behavior: "instant" });
 }
 
 /** Scroll to an element id, then move focus there for keyboard and screen-reader users. */
@@ -27,8 +20,7 @@ export function scrollToId(id: string) {
     history.replaceState(null, "", `#${id}`);
     return;
   }
-  if (instance) instance.scrollTo(el); // Lenis honours scroll-padding-top (5rem) like native
-  else el.scrollIntoView({ block: "start" });
+  el.scrollIntoView({ block: "start" });
   history.replaceState(null, "", `#${id}`);
   el.focus({ preventScroll: true });
 }

@@ -183,6 +183,8 @@ export const copy = {
     linksLabel: "Links",
     proofLabel: "Measured",
     alsoBuilt: "Also built",
+    /** Plain vertical list of every project, independent of the horizontal rail (UI-2027 §6.1). */
+    allProjects: "View all projects",
   },
   evalLab: {
     title: { before: "Measured, not", accent: "guessed", after: "." },

@@ -1,7 +1,6 @@
 // Composes the page in blueprint order.
 import { Nav } from "@/components/shell/Nav";
 import { ScrollProgress } from "@/components/shell/ScrollProgress";
-import { SmoothScroll } from "@/components/shell/SmoothScroll";
 import { SectionRail } from "@/components/shell/SectionRail";
 import { Footer } from "@/components/shell/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -23,7 +22,6 @@ export default function Page() {
   const railItems = sections.filter((s) => LIVE.includes(s.id)).map((s) => ({ id: s.id, label: s.label }));
   return (
     <>
-      <SmoothScroll />
       <Nav />
       <ScrollProgress />
       <SectionRail items={railItems} />

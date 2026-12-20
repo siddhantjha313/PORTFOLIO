@@ -12,7 +12,7 @@ Portfolio of **Siddhant Jha**, B.Tech CSE (AI/ML) at KR Mangalam University, bat
 
 ## Stack
 
-Next.js 16 (App Router, React Server Components, Cache Components), TypeScript, Tailwind CSS v4, GSAP + ScrollTrigger, Lenis, Motion, MDX case studies, Vitest, Playwright with axe-core. Everything is statically generated: no database, no runtime API.
+Next.js 16 (App Router, React Server Components, Cache Components), TypeScript, Tailwind CSS v4, GSAP + ScrollTrigger, Motion, MDX case studies, Vitest, Playwright with axe-core. Everything is statically generated: no database, no runtime API.
 
 ## Run it
 

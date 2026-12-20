@@ -83,13 +83,13 @@ export function Resume() {
           <p className="font-display text-2xl font-semibold tracking-tight text-ink">{profile.name}</p>
           <p className="mt-1 text-mute">{profile.role}</p>
           <p className="mt-2 font-mono text-xs break-all text-mute">
-            <a className="text-ice underline-offset-4 hover:underline" href={`mailto:${profile.email}`}>
+            <a className="inline-block py-1 text-ice underline-offset-4 hover:underline" href={`mailto:${profile.email}`}>
               {profile.email}
             </a>
             {profile.links.map((l) => (
               <span key={l.href}>
                 {" · "}
-                <a className="text-ice underline-offset-4 hover:underline" href={l.href} target="_blank" rel="noopener noreferrer">
+                <a className="inline-block py-1 text-ice underline-offset-4 hover:underline" href={l.href} target="_blank" rel="noopener noreferrer">
                   {l.label}
                 </a>
               </span>

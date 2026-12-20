@@ -118,8 +118,12 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    /* Fixed nav is 64px tall: anchors land below it. */
+    /* Fixed nav is 64px tall: anchors and focused controls land below it (WCAG 2.4.11). */
     scroll-padding-top: 5rem;
+    /* Below md the section dock (56px + safe area) covers the bottom edge: keep focus clear of it too. */
+    @media (width < 48rem) {
+      scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
     /* No double-tap zoom delay; pinch zoom stays available. Tap feedback comes from our own states. */
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
@@ -186,20 +190,6 @@ html.theme-transition::view-transition-new(root) {
   }
 }
 
-/* Lenis (smooth scroll): its recommended base rules. */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis:not(.lenis-autoToggle).lenis-stopped {
-  overflow: clip;
-}
-.lenis [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
-}
 
 /* ---------- Phase 4 motion layer (transform + opacity only; all static under reduced motion) ---------- */
 

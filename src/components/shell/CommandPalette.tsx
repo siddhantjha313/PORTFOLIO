@@ -245,7 +245,7 @@ export function CommandPalette() {
           {paletteCopy.instructions}
         </p>
 
-        <div id={`${uid}-list`} role="listbox" aria-label={paletteCopy.title} data-lenis-prevent className="max-h-[min(60vh,420px)] overflow-y-auto overscroll-contain p-2">
+        <div id={`${uid}-list`} role="listbox" aria-label={paletteCopy.title} className="max-h-[min(60vh,420px)] overflow-y-auto overscroll-contain p-2">
           {groups.map(({ g, items }) => (
             <div key={g} role="group" aria-labelledby={`${uid}-g-${g}`} className="py-1">
               <div id={`${uid}-g-${g}`} role="presentation" className="px-3 py-2 font-mono text-xs tracking-[0.14em] text-mute uppercase">

@@ -11,6 +11,7 @@ import { copy, eyebrowFor, pendingLink, ui } from "@/data/meta";
 import { featuredProjects, otherProjects } from "@/data/projects";
 import type { Project } from "@/data/types";
 import { isTodo } from "@/lib/todo";
+import { projectAnchor } from "@/lib/anchors";
 
 function figureFor(p: Project) {
   if (!p.exhibit) return null;
@@ -38,6 +39,26 @@ export function ExhibitHall() {
     <section id="exhibits" aria-labelledby="exhibits-title" className="py-24 md:py-32">
       <Section id="exhibits-intro" eyebrow={eyebrowFor("exhibits")} title={copy.exhibits.title} className="py-0 md:py-0" headingId="exhibits-title" as="div">
         <p className="max-w-[60ch] text-lg text-mute">{copy.exhibits.lead}</p>
+        {/* Every project in one visible vertical list, so none depends on the horizontal rail. */}
+        <nav aria-labelledby="all-projects-title" className="mt-10">
+          <h3 id="all-projects-title" className="mb-3 font-mono text-xs tracking-[0.14em] text-mute uppercase">
+            {copy.exhibits.allProjects}
+          </h3>
+          <ol className="divide-y divide-line border-y border-line">
+            {[...featuredProjects, ...otherProjects].map((p, i) => (
+              <li key={p.slug}>
+                <a
+                  href={`#${projectAnchor(p)}`}
+                  className="grid min-h-11 grid-cols-[2rem_1fr] items-baseline gap-x-4 py-2.5 text-ink underline-offset-4 hover:underline md:grid-cols-[2rem_17rem_1fr]"
+                >
+                  <span className="font-mono text-xs text-accent-text tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-medium">{p.title}</span>
+                  <span className="hidden text-sm text-mute md:block">{p.tagline}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
       </Section>
 
       <div className="mt-12">
@@ -52,7 +73,7 @@ export function ExhibitHall() {
         <h3 className="mb-4 font-mono text-xs tracking-[0.14em] text-mute uppercase">{copy.exhibits.alsoBuilt}</h3>
         <ul className="divide-y divide-line border-y border-line">
           {otherProjects.map((p) => (
-            <li key={p.slug} className="grid gap-3 py-5 md:grid-cols-12 md:items-center">
+            <li key={p.slug} id={projectAnchor(p)} tabIndex={-1} className="grid gap-3 py-5 md:grid-cols-12 md:items-center">
               <p className="font-display text-lg font-semibold tracking-tight text-ink md:col-span-3">{p.title}</p>
               <p className="text-mute md:col-span-6">{p.tagline}</p>
               <div className="flex flex-wrap gap-2 md:col-span-3 md:justify-end">

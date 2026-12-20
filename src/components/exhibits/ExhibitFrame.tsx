@@ -4,12 +4,16 @@ import { Chip } from "@/components/ui/Chip";
 import { caseStudyCopy, copy, exhibitCopy, pendingLink } from "@/data/meta";
 import type { Project } from "@/data/types";
 import { isTodo } from "@/lib/todo";
+import { projectAnchor } from "@/lib/anchors";
 
 /** Shared exhibit layout: number, title, tagline, links (above the fold), highlights, stack, proof, graphic. */
 export function ExhibitFrame({ project, index, figure }: { project: Project; index: number; figure: ReactNode }) {
   const id = `exhibit-${project.slug}`;
   return (
     <article
+      id={projectAnchor(project)}
+      tabIndex={-1}
+      data-exhibit-panel=""
       aria-labelledby={id}
       className="group-data-pinned/hall:flex group-data-pinned/hall:h-svh group-data-pinned/hall:w-full group-data-pinned/hall:shrink-0 group-data-pinned/hall:items-center group-data-pinned/hall:pt-16"
     >

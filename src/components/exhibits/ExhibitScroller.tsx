@@ -6,11 +6,26 @@ import { useGsapEffect } from "@/lib/gsap";
 
 /**
  * Pinned horizontal scroll for the Exhibit Hall. The server markup is a vertical stack (works
- * without JavaScript, on phones and under reduced motion). Only when this query matches AND the
- * pin has been created does `data-pinned` switch the CSS to a horizontal track, so a GSAP failure
- * can never hide an exhibit.
+ * without JavaScript, on phones, tablets and under reduced motion). Only when this query matches,
+ * every panel fits the viewport, AND the pin has been created does `data-pinned` switch the CSS to a
+ * horizontal track, so a GSAP failure or a short window can never hide part of an exhibit.
+ * The pin itself is created inside gsap.matchMedia, so under reduced motion there is no pin at all
+ * (never a frozen pin with only the tweens skipped).
  */
-export const PIN_QUERY = "(min-width: 768px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)";
+export const PIN_QUERY = "(min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)";
+
+/** Fixed nav height plus a little air: a pinned panel's content must fit below it. */
+const NAV_ALLOWANCE = 80;
+
+/** True when every panel's content fits one screen below the fixed nav (WCAG 2.4.11, 1.4.10). */
+function panelsFit(track: HTMLElement): boolean {
+  const room = window.innerHeight - NAV_ALLOWANCE;
+  return Array.from(track.children).every((panel) => {
+    const inner = panel.firstElementChild;
+    if (!inner) return true;
+    return Array.from(inner.children).every((c) => c.getBoundingClientRect().height <= room);
+  });
+}
 
 export function ExhibitScroller({ children }: { children: ReactNode }) {
   const viewport = useRef<HTMLDivElement>(null);
@@ -18,45 +33,112 @@ export function ExhibitScroller({ children }: { children: ReactNode }) {
 
   useGsapEffect(
     ({ gsap, ScrollTrigger }) => {
-      const mm = gsap.matchMedia();
+      let mm = gsap.matchMedia();
+      let pinned = false;
 
-      mm.add(PIN_QUERY, () => {
-        const vp = viewport.current;
-        const tr = track.current;
-        if (!vp || !tr) return;
-        vp.setAttribute("data-pinned", "");
-        const panels = Array.from(tr.children) as HTMLElement[];
-        const distance = () => Math.max(0, tr.scrollWidth - vp.clientWidth);
+      const build = () => {
+        mm = gsap.matchMedia();
+        mm.add(PIN_QUERY, () => {
+          const vp = viewport.current;
+          const tr = track.current;
+          if (!vp || !tr || !panelsFit(tr)) return;
+          vp.setAttribute("data-pinned", "");
+          pinned = true;
+          const panels = Array.from(tr.children) as HTMLElement[];
+          const distance = () => Math.max(0, tr.scrollWidth - vp.clientWidth);
 
-        const tween = gsap.to(tr, {
-          x: () => -distance(),
-          ease: "none", // required for a 1:1 scroll-to-position mapping
-          scrollTrigger: {
-            trigger: vp,
-            pin: true,
-            start: "top top",
-            end: () => `+=${distance()}`,
-            scrub: 0.5,
-            invalidateOnRefresh: true,
-          },
+          const tween = gsap.to(tr, {
+            x: () => -distance(),
+            ease: "none", // required for a 1:1 scroll-to-position mapping
+            scrollTrigger: {
+              trigger: vp,
+              pin: true,
+              start: "top top",
+              end: () => `+=${distance()}`,
+              scrub: 0.5,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          /** Page scroll position at which panel i is fully in view. */
+          const topFor = (i: number) => {
+            const st = tween.scrollTrigger;
+            if (!st || panels.length < 2) return st?.start ?? 0;
+            return st.start + (st.end - st.start) * (i / (panels.length - 1));
+          };
+          const indexOf = (node: Node | null) => (node ? panels.findIndex((p) => p === node || p.contains(node)) : -1);
+          const show = (i: number) => {
+            const top = topFor(i);
+            if (Math.abs(window.scrollY - top) <= 2) return;
+            jumpTo(top);
+            // Land immediately (no 0.5 s scrub catch-up), so the focused control is never off-screen.
+            ScrollTrigger.update();
+            tween.scrollTrigger?.getTween()?.progress(1);
+          };
+
+          // Keyboard: when focus moves into a panel that is off to the side, scroll to that panel.
+          const onFocusIn = (e: FocusEvent) => {
+            const i = indexOf(e.target as Node);
+            if (i >= 0) show(i);
+          };
+
+          // Real anchors (#project-rag): links, back/forward and a shared URL land on the right panel.
+          const panelForHash = () => {
+            const id = decodeURIComponent(location.hash.slice(1));
+            const el = id ? document.getElementById(id) : null;
+            return el ? indexOf(el) : -1;
+          };
+          const onClick = (e: MouseEvent) => {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const a = (e.target as Element).closest?.("a[href^='#']");
+            const id = a?.getAttribute("href")?.slice(1);
+            const el = id ? document.getElementById(id) : null;
+            const i = el ? indexOf(el) : -1;
+            if (i < 0) return;
+            e.preventDefault();
+            history.pushState(null, "", `#${id}`);
+            show(i);
+            panels[i].focus({ preventScroll: true });
+          };
+          const onHash = () => {
+            const i = panelForHash();
+            if (i >= 0) show(i);
+          };
+
+          vp.addEventListener("focusin", onFocusIn);
+          document.addEventListener("click", onClick);
+          window.addEventListener("hashchange", onHash);
+          window.addEventListener("popstate", onHash);
+          // A URL opened with #project-… : wait for the pin's measurements, then land on that panel.
+          if (panelForHash() >= 0) requestAnimationFrame(() => (ScrollTrigger.refresh(), onHash()));
+
+          return () => {
+            vp.removeEventListener("focusin", onFocusIn);
+            document.removeEventListener("click", onClick);
+            window.removeEventListener("hashchange", onHash);
+            window.removeEventListener("popstate", onHash);
+            vp.removeAttribute("data-pinned");
+            pinned = false;
+            gsap.set(tr, { clearProps: "transform" }); // leave exactly the server markup behind
+          };
         });
+      };
+      build();
 
-        // Keyboard: when focus moves into a panel that is off to the side, scroll to that panel.
-        const onFocusIn = (e: FocusEvent) => {
-          const st = tween.scrollTrigger;
-          const i = panels.findIndex((p) => p.contains(e.target as Node));
-          if (!st || i < 0 || panels.length < 2) return;
-          const top = st.start + (st.end - st.start) * (i / (panels.length - 1));
-          if (Math.abs(window.scrollY - top) > 2) jumpTo(top);
-        };
-        vp.addEventListener("focusin", onFocusIn);
-
-        return () => {
-          vp.removeEventListener("focusin", onFocusIn);
-          vp.removeAttribute("data-pinned");
-          gsap.set(tr, { clearProps: "transform" }); // leave exactly the server markup behind
-        };
-      });
+      // Resizing within the query can make a panel stop fitting (or start fitting): rebuild only then.
+      let timer = 0;
+      const onResize = () => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          const tr = track.current;
+          if (!tr || !window.matchMedia(PIN_QUERY).matches) return;
+          if (panelsFit(tr) !== pinned) {
+            mm.revert();
+            build();
+          }
+        }, 200);
+      };
+      window.addEventListener("resize", onResize);
 
       // Layout can change without a resize: web fonts arriving, or a theme switch.
       const refresh = () => ScrollTrigger.refresh();
@@ -65,6 +147,8 @@ export function ExhibitScroller({ children }: { children: ReactNode }) {
       document.fonts?.ready.then(refresh).catch(() => {});
 
       return () => {
+        window.clearTimeout(timer);
+        window.removeEventListener("resize", onResize);
         themeObserver.disconnect();
         mm.revert();
       };
