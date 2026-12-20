@@ -84,7 +84,7 @@ The old single-file HTML prototype is **discarded**: idea reference only. Never 
 - Experience: Data Analyst Intern, Elevance (Google Play Store EDA: Pandas, NumPy, Matplotlib, Seaborn, Jupyter).
 - Certifications: IBM (Coursera): Data Analysis Using Python; Big Data Engineering.
 - Targets: fresher and internship roles in AI/ML, Generative AI, LLM engineering, full-stack, data science; Remote and Delhi NCR. Location: Faridabad / Gurugram, India.
-- Contact: siddhantjha244@gmail.com, github.com/siddhantjha313-stack, linkedin.com/in/siddhant-jha-290046403. (No phone number.)
+- Contact: siddhantjha244@gmail.com, github.com/siddhantjha313 (corrected by the owner 2026-12-20; was siddhantjha313-stack), linkedin.com/in/siddhant-jha-290046403. (No phone number.)
 - P1 (flagship, featured): RAG Pipeline + LLM-as-Judge: TF-IDF/SVD, FAISS, SQLite, FastAPI; judge validated with Cohen's kappa (user confirmed 2026-12-20 that kappa was computed). Kappa value and label count: `TODO(you)`. No value is displayed until the user supplies it with its n.
 - P2 (featured): AI Gym Tracker: TensorFlow, OpenCV, FastAPI, PostgreSQL, Redis, Docker, React. Accuracy: `TODO(you): accuracy metric + dataset + how measured`. The PDF's figure is removed and never displayed.
 - P3 (featured): JobSeeker + JobSubmitter: two-agent system that searches Indeed, scores roles, tailors the CV, submits; real applications logged. **Human in the loop (user confirmed 2026-12-20):** after JobSeeker scores roles, Siddhant approves which go ahead; only then does JobSubmitter tailor the CV and submit. Framed as decision support. Compliance with Indeed's terms is **never claimed** (user decision 2026-12-20).

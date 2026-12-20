@@ -22,7 +22,7 @@ export const profile = {
   },
   email: "siddhantjha244@gmail.com",
   links: [
-    { label: "GitHub", href: "https://github.com/siddhantjha313-stack" },
+    { label: "GitHub", href: "https://github.com/siddhantjha313" },
     { label: "LinkedIn", href: "https://linkedin.com/in/siddhant-jha-290046403" },
   ] satisfies Link[],
   /**
