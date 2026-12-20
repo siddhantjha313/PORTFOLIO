@@ -2,7 +2,8 @@ import { MotionToggle } from "@/components/motion/MotionToggle";
 import { Button } from "@/components/ui/Button";
 import { Headline } from "@/components/ui/Headline";
 import { HeroPipeline } from "@/components/viz/HeroPipeline";
-import { copy, ui } from "@/data/meta";
+import { copy, ui, writingCopy } from "@/data/meta";
+import { latestPost } from "@/data/writing";
 import { profile } from "@/data/profile";
 import { resumeAvailable } from "@/lib/resume";
 import { projects } from "@/data/projects";
@@ -17,6 +18,7 @@ const anchorFor = (slug: string) => {
 export function Hero() {
   const github = profile.links.find((l) => l.label === "GitHub");
   const hasResume = resumeAvailable();
+  const latest = latestPost(); // linked only once a post exists (UI-2027 §8)
 
   return (
     <section
@@ -71,6 +73,15 @@ export function Hero() {
             </Button>
           )}
         </div>
+
+        {latest && (
+          <p className="col-span-12 mt-5 text-sm text-mute">
+            <span className="font-mono text-xs tracking-[0.14em] uppercase">{writingCopy.heroLatest}</span>{" "}
+            <a href={`/writing/${latest.slug}`} className="inline-flex min-h-11 items-center text-ink underline underline-offset-4 hover:text-accent-text">
+              {latest.title}
+            </a>
+          </p>
+        )}
 
         <div className="col-span-12 mt-14 border-t border-line pt-6">
           <h2 className="mb-4 font-mono text-xs tracking-[0.14em] text-mute uppercase">

@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { sections } from "../../src/data/meta";
+import { posts } from "../../src/data/writing";
 import { caseStudyProjects, featuredProjects, projects } from "../../src/data/projects";
 import { profile } from "../../src/data/profile";
 import { THEMES, horizontalOverflow, prepare, trackErrors } from "./helpers";
@@ -152,4 +153,24 @@ test("credibility surface: links row on every card, source line on every demo, c
   await expect(page).toHaveURL(/\/colophon$/);
   await expect(page.getByRole("heading", { level: 1, name: "Colophon" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Still missing" })).toBeVisible();
+});
+
+test("writing: honest empty state, real 404s, linked only once a post exists (UI-2027 §8)", async ({ page, request }) => {
+  const index = await request.get("/writing");
+  expect(index.status()).toBe(200);
+  for (const slug of ["__none__", "not-a-post"]) expect((await request.get(`/writing/${slug}`)).status()).toBe(404);
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  await prepare(page);
+  await page.goto("/");
+  if (posts.length === 0) {
+    expect(sitemap).not.toContain("/writing");
+    await expect(page.locator('a[href^="/writing"]')).toHaveCount(0);
+    await page.goto("/writing");
+    await expect(page.getByRole("heading", { level: 1, name: "Writing" })).toBeVisible();
+    await expect(page.getByText("Nothing published yet.")).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  } else {
+    expect(sitemap).toContain("/writing");
+    await expect(page.locator(`a[href="/writing/${posts[0].slug}"]`).first()).toBeVisible();
+  }
 });

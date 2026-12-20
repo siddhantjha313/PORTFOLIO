@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { colophonCopy, copy } from "@/data/meta";
+import { colophonCopy, copy, writingCopy } from "@/data/meta";
+import { posts } from "@/data/writing";
 
 export function Footer() {
   return (
@@ -12,6 +13,15 @@ export function Footer() {
           <Link href="/colophon" className="inline-flex min-h-6 items-center text-ink underline underline-offset-4 hover:text-accent-text">
             {colophonCopy.footerLink}
           </Link>
+          {/* /writing is linked only once a post exists (UI-2027 §8). */}
+          {posts.length > 0 && (
+            <>
+              {" · "}
+              <Link href="/writing" className="inline-flex min-h-6 items-center text-ink underline underline-offset-4 hover:text-accent-text">
+                {writingCopy.footerLink}
+              </Link>
+            </>
+          )}
         </p>
       </div>
     </footer>

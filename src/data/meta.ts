@@ -151,6 +151,18 @@ export const linkRowCopy = {
 } as const;
 
 /** /colophon (UI-2027 §3.4): how the site is built, what is real, illustrative, simulated, and still missing. */
+export const writingCopy = {
+  title: "Writing",
+  metaDescription: "Notes on building and evaluating LLM systems.",
+  back: "Home",
+  lead: "Notes on building and evaluating LLM systems.",
+  empty: "Nothing published yet.",
+  backToIndex: "All writing",
+  minutes: (n: number) => `${n} min read`,
+  footerLink: "Writing",
+  heroLatest: "Latest writing",
+} as const;
+
 export const colophonCopy = {
   title: "Colophon",
   metaDescription: "How this portfolio is built, what on it is real, what is illustrated or simulated, and what is still missing.",

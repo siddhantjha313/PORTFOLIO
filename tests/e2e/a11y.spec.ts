@@ -52,6 +52,13 @@ for (const theme of THEMES) {
       expect(blocking).toEqual([]);
     });
 
+    test(`writing page`, async ({ page }) => {
+      await prepare(page, theme);
+      await page.goto("/writing");
+      const { blocking } = await audit(page);
+      expect(blocking).toEqual([]);
+    });
+
     test(`case study page`, async ({ page }) => {
       await prepare(page, theme);
       await page.goto("/projects/rag-llm-judge");
